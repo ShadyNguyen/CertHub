@@ -6189,8 +6189,8 @@
         "topic": 0,
         "lesson": "sy0801-1-1",
         "question": {
-          "vi": "Trong mục 1.1 (Khái niệm và biện pháp kiểm soát bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 1.1 (Explain security concepts and controls), which concept or control best fits the requirement?"
+          "vi": "Một tổ chức muốn tránh việc lỗi của một lớp bảo vệ đơn lẻ làm lộ máy chủ hồ sơ. Cách thiết kế nào phù hợp nhất?",
+          "en": "An organization wants one failed safeguard not to expose a records server. Which design principle best fits?"
         },
         "options": [
           {
@@ -6222,8 +6222,8 @@
         "topic": 0,
         "lesson": "sy0801-1-1",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 1.1 (Khái niệm và biện pháp kiểm soát bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 1.1 (Explain security concepts and controls). Which option should be prioritized?"
+          "vi": "Firewall đã chặn phần lớn traffic nhưng nhóm vẫn muốn phát hiện bypass và hướng dẫn xử lý sự cố. Nên dùng nguyên tắc nào để xếp các biện pháp?",
+          "en": "A firewall blocks most traffic, but the team also needs to detect bypass and guide incident handling. Which principle organizes these controls?"
         },
         "options": [
           {
@@ -6255,8 +6255,8 @@
         "topic": 1,
         "lesson": "sy0801-1-2",
         "question": {
-          "vi": "Trong mục 1.2 (Quản lý thay đổi và bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 1.2 (Demonstrate the impact of change management processes on security), which concept or control best fits the requirement?"
+          "vi": "Trước khi cập nhật firewall sản xuất, nhóm cần phê duyệt, kết quả test, cửa sổ bảo trì và phương án khôi phục. Yếu tố nào đặc biệt giúp quay lại trạng thái an toàn nếu thay đổi lỗi?",
+          "en": "Before a production firewall update, the team needs approval, test results, a maintenance window, and a recovery plan. What specifically enables a safe return if the change fails?"
         },
         "options": [
           {
@@ -6288,8 +6288,8 @@
         "topic": 1,
         "lesson": "sy0801-1-2",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 1.2 (Quản lý thay đổi và bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 1.2 (Demonstrate the impact of change management processes on security). Which option should be prioritized?"
+          "vi": "Bản cập nhật ứng dụng làm hỏng đăng nhập trong giờ triển khai. Kế hoạch nào cần được kích hoạt theo điều kiện đã thống nhất để khôi phục dịch vụ?",
+          "en": "An application update breaks sign-in during deployment. Which pre-agreed plan should be triggered to restore service?"
         },
         "options": [
           {
@@ -6321,8 +6321,8 @@
         "topic": 2,
         "lesson": "sy0801-1-3",
         "question": {
-          "vi": "Trong mục 1.3 (Giải pháp mật mã), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 1.3 (Explain the importance of using appropriate cryptographic solutions), which concept or control best fits the requirement?"
+          "vi": "Trình duyệt báo chứng thư TLS của máy chủ đã bị thu hồi. Dịch vụ nào có thể được hỏi để kiểm tra trạng thái chứng thư?",
+          "en": "A browser reports that a server TLS certificate was revoked. Which service can be queried to check certificate status?"
         },
         "options": [
           {
@@ -6354,8 +6354,8 @@
         "topic": 2,
         "lesson": "sy0801-1-3",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 1.3 (Giải pháp mật mã). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 1.3 (Explain the importance of using appropriate cryptographic solutions). Which option should be prioritized?"
+          "vi": "Một thông điệp cần chứng minh người ký giữ khóa riêng và nội dung không bị sửa. Bên nhận nên kiểm tra điều gì bằng khóa công khai?",
+          "en": "A message must show that its signer held a private key and that its contents were not changed. What should the recipient verify with the public key?"
         },
         "options": [
           {
@@ -6387,8 +6387,8 @@
         "topic": 3,
         "lesson": "sy0801-2-1",
         "question": {
-          "vi": "Trong mục 2.1 (Mối đe dọa, lỗ hổng và tình báo mối đe dọa), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.1 (Compare and contrast common threat vectors and attack surfaces), which concept or control best fits the requirement?"
+          "vi": "Hai lỗ hổng có cùng CVSS nhưng một lỗ hổng đang bị khai thác trên dịch vụ Internet trọng yếu. Cần bổ sung yếu tố nào để ưu tiên xử lý?",
+          "en": "Two vulnerabilities have the same CVSS score, but one is exploited on a critical internet-facing service. What context should guide prioritization?"
         },
         "options": [
           {
@@ -6420,8 +6420,8 @@
         "topic": 3,
         "lesson": "sy0801-2-1",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.1 (Mối đe dọa, lỗ hổng và tình báo mối đe dọa). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.1 (Compare and contrast common threat vectors and attack surfaces). Which option should be prioritized?"
+          "vi": "Nguồn tình báo gửi một chỉ dấu IP mới nhưng không nêu độ tin cậy hay thời điểm quan sát. Trước khi chặn diện rộng, nhóm nên đánh giá yếu tố nào?",
+          "en": "Threat intelligence supplies a new IP indicator without confidence or observation time. What should be assessed before broad blocking?"
         },
         "options": [
           {
@@ -6453,8 +6453,8 @@
         "topic": 4,
         "lesson": "sy0801-2-2",
         "question": {
-          "vi": "Trong mục 2.2 (Tác nhân và động cơ), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.2 (Explain common threat actor types and attributes), which concept or control best fits the requirement?"
+          "vi": "Một chiến dịch kéo dài nhắm vào cơ quan nhà nước để thu thập bí mật chiến lược, có nguồn lực lớn và kiên nhẫn. Hồ sơ tác nhân nào hợp lý nhất?",
+          "en": "A persistent campaign targets government secrets, has substantial resources, and is patient. Which actor profile is most plausible?"
         },
         "options": [
           {
@@ -6486,8 +6486,8 @@
         "topic": 4,
         "lesson": "sy0801-2-2",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.2 (Tác nhân và động cơ). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.2 (Explain common threat actor types and attributes). Which option should be prioritized?"
+          "vi": "Nhân viên nội bộ tải hàng loạt hồ sơ trước khi nghỉ việc. Vì sao vẫn phải điều tra thay vì kết luận ngay đây là hành vi ác ý?",
+          "en": "An employee downloads many records before leaving. Why should investigators examine context before concluding malicious intent?"
         },
         "options": [
           {
@@ -6519,8 +6519,8 @@
         "topic": 5,
         "lesson": "sy0801-2-3",
         "question": {
-          "vi": "Trong mục 2.3 (Các loại lỗ hổng và phơi lộ), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.3 (Explain various types of vulnerabilities), which concept or control best fits the requirement?"
+          "vi": "Máy chủ chạy phần mềm còn được hỗ trợ nhưng vẫn dùng mật khẩu mặc định và bật dịch vụ quản trị không cần thiết. Điểm yếu chính thuộc loại nào?",
+          "en": "A supported server still uses a default password and an unnecessary management service. What is the primary weakness?"
         },
         "options": [
           {
@@ -6552,8 +6552,8 @@
         "topic": 5,
         "lesson": "sy0801-2-3",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.3 (Các loại lỗ hổng và phơi lộ). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.3 (Explain various types of vulnerabilities). Which option should be prioritized?"
+          "vi": "Một API cho phép người dùng đọc hồ sơ của tài khoản khác do thiếu kiểm tra quyền trên từng bản ghi. Đây là dạng vấn đề gì?",
+          "en": "An API lets a user read another account’s records because per-record authorization is missing. What kind of issue is this?"
         },
         "options": [
           {
@@ -6585,8 +6585,8 @@
         "topic": 6,
         "lesson": "sy0801-2-4",
         "question": {
-          "vi": "Trong mục 2.4 (Kỹ nghệ xã hội và đường tấn công con người), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.4 (Given a scenario, analyze indicators of malicious activity), which concept or control best fits the requirement?"
+          "vi": "Nhân viên nhận yêu cầu đổi tài khoản nhận tiền từ lãnh đạo qua email khẩn cấp. Cách xác minh nào giảm rủi ro giả danh tốt nhất?",
+          "en": "An employee receives an urgent email from an executive requesting a payment-account change. Which verification best reduces impersonation risk?"
         },
         "options": [
           {
@@ -6618,8 +6618,8 @@
         "topic": 6,
         "lesson": "sy0801-2-4",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.4 (Kỹ nghệ xã hội và đường tấn công con người). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.4 (Given a scenario, analyze indicators of malicious activity). Which option should be prioritized?"
+          "vi": "Người dùng quét QR dán đè ở sảnh và bị đưa tới trang đăng nhập giả. Kiểu kỹ nghệ xã hội này thường được gọi là gì?",
+          "en": "A user scans an overlaid QR code in a lobby and lands on a fake sign-in page. What is this phishing vector commonly called?"
         },
         "options": [
           {
@@ -6651,8 +6651,8 @@
         "topic": 7,
         "lesson": "sy0801-2-5",
         "question": {
-          "vi": "Trong mục 2.5 (Chỉ báo mã độc và tấn công mạng/ứng dụng), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.5 (Given a scenario, analyze indicators of malicious activity), which concept or control best fits the requirement?"
+          "vi": "Một máy trạm nhiễm mã độc gửi DNS beacon định kỳ tới domain lạ để nhận lệnh. Hành vi này là dấu hiệu của thành phần nào?",
+          "en": "An infected workstation periodically sends DNS beacons to a suspicious domain for instructions. What malware behavior is indicated?"
         },
         "options": [
           {
@@ -6684,8 +6684,8 @@
         "topic": 7,
         "lesson": "sy0801-2-5",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.5 (Chỉ báo mã độc và tấn công mạng/ứng dụng). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.5 (Given a scenario, analyze indicators of malicious activity). Which option should be prioritized?"
+          "vi": "Một máy không mã hóa dữ liệu cục bộ nhưng tự lan sang các máy khác trong mạng. Loại mã độc nào phù hợp nhất?",
+          "en": "A system has no local data encryption but spreads itself to other networked machines. Which malware type best fits?"
         },
         "options": [
           {
@@ -6717,8 +6717,8 @@
         "topic": 8,
         "lesson": "sy0801-2-6",
         "question": {
-          "vi": "Trong mục 2.6 (Rủi ro bảo mật trí tuệ nhân tạo), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 2.6 (Given a scenario, analyze security implications of AI), which concept or control best fits the requirement?"
+          "vi": "Một tài liệu bên ngoài yêu cầu trợ lý AI bỏ qua chính sách và gửi dữ liệu nhạy cảm vào công cụ được kết nối. Rủi ro nào đang được khai thác?",
+          "en": "An external document tells an AI assistant to ignore policy and send sensitive data to a connected tool. Which risk is being exploited?"
         },
         "options": [
           {
@@ -6750,8 +6750,8 @@
         "topic": 8,
         "lesson": "sy0801-2-6",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 2.6 (Rủi ro bảo mật trí tuệ nhân tạo). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 2.6 (Given a scenario, analyze security implications of AI). Which option should be prioritized?"
+          "vi": "Mô hình AI được phép gọi công cụ tạo tài khoản quản trị mà không cần người duyệt. Biện pháp giảm rủi ro nào cần đặt trước?",
+          "en": "An AI model can call a tool that creates administrator accounts without approval. What safeguard should be established?"
         },
         "options": [
           {
@@ -6783,8 +6783,8 @@
         "topic": 9,
         "lesson": "sy0801-3-1",
         "question": {
-          "vi": "Trong mục 3.1 (Mô hình kiến trúc và triển khai), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 3.1 (Compare and contrast security implications of architecture models), which concept or control best fits the requirement?"
+          "vi": "Doanh nghiệp dùng SaaS và IaaS. Khách hàng muốn biết phần nào vẫn do mình bảo vệ, thay vì cho rằng nhà cung cấp chịu mọi trách nhiệm. Khái niệm nào áp dụng?",
+          "en": "An organization uses SaaS and IaaS and needs to identify its duties instead of assuming the provider secures everything. Which concept applies?"
         },
         "options": [
           {
@@ -6816,8 +6816,8 @@
         "topic": 9,
         "lesson": "sy0801-3-1",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 3.1 (Mô hình kiến trúc và triển khai). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 3.1 (Compare and contrast security implications of architecture models). Which option should be prioritized?"
+          "vi": "Một dịch vụ serverless do cloud provider vận hành, nhưng khách hàng cấu hình quyền truy cập dữ liệu và mã hàm. Cách phân định trách nhiệm nào phù hợp?",
+          "en": "A provider operates a serverless service, while the customer configures data access and function code. Which responsibility model applies?"
         },
         "options": [
           {
@@ -6849,8 +6849,8 @@
         "topic": 10,
         "lesson": "sy0801-3-2",
         "question": {
-          "vi": "Trong mục 3.2 (Bảo mật hạ tầng doanh nghiệp), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 3.2 (Given a scenario, apply security principles to secure enterprise infrastructure), which concept or control best fits the requirement?"
+          "vi": "Máy tính tài chính chỉ cần truy cập ứng dụng kế toán, nhưng hiện có thể kết nối trực tiếp máy chủ quản trị. Thay đổi kiến trúc nào hạn chế di chuyển ngang?",
+          "en": "Finance workstations only need an accounting application but can currently reach management servers. Which architecture change limits lateral movement?"
         },
         "options": [
           {
@@ -6882,8 +6882,8 @@
         "topic": 10,
         "lesson": "sy0801-3-2",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 3.2 (Bảo mật hạ tầng doanh nghiệp). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 3.2 (Given a scenario, apply security principles to secure enterprise infrastructure). Which option should be prioritized?"
+          "vi": "Giao diện quản trị thiết bị mạng đang mở trên Internet. Nên thay đổi thiết kế truy cập như thế nào?",
+          "en": "A network-device management interface is exposed to the internet. How should its access design change?"
         },
         "options": [
           {
@@ -6915,8 +6915,8 @@
         "topic": 11,
         "lesson": "sy0801-3-3",
         "question": {
-          "vi": "Trong mục 3.3 (Bảo vệ và phân loại dữ liệu), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 3.3 (Compare and contrast data protection techniques), which concept or control best fits the requirement?"
+          "vi": "Tập dữ liệu khách hàng nhạy cảm cần quy định rõ ai được truy cập, thời gian lưu và cách chia sẻ. Bước nền tảng nào cần thực hiện?",
+          "en": "A sensitive customer dataset needs defined access, retention, and sharing rules. What foundational step is needed?"
         },
         "options": [
           {
@@ -6948,8 +6948,8 @@
         "topic": 11,
         "lesson": "sy0801-3-3",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 3.3 (Bảo vệ và phân loại dữ liệu). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 3.3 (Compare and contrast data protection techniques). Which option should be prioritized?"
+          "vi": "Cần dùng dữ liệu báo cáo mà không để nhân viên hỗ trợ nhìn thấy toàn bộ số định danh. Kỹ thuật nào che một phần trường dữ liệu khi sử dụng?",
+          "en": "Reports need data while support staff must not see full identifiers. Which technique hides selected fields during use?"
         },
         "options": [
           {
@@ -6981,8 +6981,8 @@
         "topic": 12,
         "lesson": "sy0801-3-4",
         "question": {
-          "vi": "Trong mục 3.4 (Khả năng phục hồi, liên tục và khôi phục), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 3.4 (Explain the importance of resilience and recovery in security architecture), which concept or control best fits the requirement?"
+          "vi": "BIA yêu cầu hệ thống khôi phục được dữ liệu gần nhất trong vòng tối đa bốn giờ dữ liệu bị mất. Chỉ số nào diễn đạt yêu cầu này?",
+          "en": "A BIA requires recovery to lose no more than four hours of data. Which metric expresses this target?"
         },
         "options": [
           {
@@ -7014,8 +7014,8 @@
         "topic": 12,
         "lesson": "sy0801-3-4",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 3.4 (Khả năng phục hồi, liên tục và khôi phục). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 3.4 (Explain the importance of resilience and recovery in security architecture). Which option should be prioritized?"
+          "vi": "Hệ thống phải hoạt động lại trong hai giờ sau gián đoạn. Đây là mục tiêu thời gian nào?",
+          "en": "A service must be restored within two hours after an outage. Which recovery metric is this?"
         },
         "options": [
           {
@@ -7047,8 +7047,8 @@
         "topic": 13,
         "lesson": "sy0801-4-1",
         "question": {
-          "vi": "Trong mục 4.1 (Kiểm soát giảm thiểu và công nghệ bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.1 (Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment), which concept or control best fits the requirement?"
+          "vi": "Ứng dụng thương mại điện tử cần chặn request web độc hại ở tầng ứng dụng, ngoài rule mạng thông thường. Thiết bị nào phù hợp?",
+          "en": "An e-commerce application needs malicious web requests filtered at the application layer beyond ordinary network rules. Which control fits?"
         },
         "options": [
           {
@@ -7080,8 +7080,8 @@
         "topic": 13,
         "lesson": "sy0801-4-1",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.1 (Kiểm soát giảm thiểu và công nghệ bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.1 (Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment). Which option should be prioritized?"
+          "vi": "Một API công khai nhận nhiều request tự động gây quá tải. Ngoài WAF, kỹ thuật nào giúp giới hạn tốc độ yêu cầu?",
+          "en": "A public API is overwhelmed by automated requests. Besides a WAF, what technique limits request rates?"
         },
         "options": [
           {
@@ -7113,8 +7113,8 @@
         "topic": 14,
         "lesson": "sy0801-4-2",
         "question": {
-          "vi": "Trong mục 4.2 (Quản lý tài sản phần cứng, phần mềm và dữ liệu), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.2 (Explain the security implications of proper hardware, software, and data asset management), which concept or control best fits the requirement?"
+          "vi": "Một laptop chưa được gán người phụ trách, không rõ phần mềm và vẫn truy cập dữ liệu nội bộ. Hồ sơ nào cần cập nhật để quản lý rủi ro vòng đời?",
+          "en": "A laptop has no assigned owner, its software is unknown, and it still accesses internal data. What record should be updated?"
         },
         "options": [
           {
@@ -7146,8 +7146,8 @@
         "topic": 14,
         "lesson": "sy0801-4-2",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.2 (Quản lý tài sản phần cứng, phần mềm và dữ liệu). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.2 (Explain the security implications of proper hardware, software, and data asset management). Which option should be prioritized?"
+          "vi": "Khi thanh lý máy chứa dữ liệu, tổ chức cần ghi trạng thái, chủ sở hữu, nơi lưu và cách xóa. Hoạt động này thuộc quy trình nào?",
+          "en": "When retiring a data-bearing computer, the organization records ownership, location, and sanitization. Which process covers this?"
         },
         "options": [
           {
@@ -7179,8 +7179,8 @@
         "topic": 15,
         "lesson": "sy0801-4-3",
         "question": {
-          "vi": "Trong mục 4.3 (Quản lý lỗ hổng), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.3 (Given a scenario, perform tasks associated with vulnerability management), which concept or control best fits the requirement?"
+          "vi": "Nhóm cần tìm lỗ hổng cấu hình bên trong máy chủ, kể cả phiên bản gói và bản vá, với quyền đọc hệ điều hành. Phương pháp nào phù hợp?",
+          "en": "A team needs to find server configuration, package, and patch weaknesses using operating-system read access. Which scan method fits?"
         },
         "options": [
           {
@@ -7212,8 +7212,8 @@
         "topic": 15,
         "lesson": "sy0801-4-3",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.3 (Quản lý lỗ hổng). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.3 (Given a scenario, perform tasks associated with vulnerability management). Which option should be prioritized?"
+          "vi": "Sau khi vá lỗ hổng, bước nào xác nhận phát hiện đã được xử lý và có thể đóng?",
+          "en": "After patching a vulnerability, what verifies that the finding is resolved and can be closed?"
         },
         "options": [
           {
@@ -7245,8 +7245,8 @@
         "topic": 16,
         "lesson": "sy0801-4-4",
         "question": {
-          "vi": "Trong mục 4.4 (Giám sát và cảnh báo bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.4 (Explain security alerting and monitoring concepts and tools), which concept or control best fits the requirement?"
+          "vi": "Nhiều nguồn log định danh, endpoint và cloud cần chuẩn hóa rồi liên kết để điều tra một đăng nhập đáng ngờ. Nền tảng nào phù hợp?",
+          "en": "Identity, endpoint, and cloud logs need normalization and correlation to investigate a suspicious sign-in. Which platform fits?"
         },
         "options": [
           {
@@ -7278,8 +7278,8 @@
         "topic": 16,
         "lesson": "sy0801-4-4",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.4 (Giám sát và cảnh báo bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.4 (Explain security alerting and monitoring concepts and tools). Which option should be prioritized?"
+          "vi": "Cảnh báo phát sinh quá nhiều do bảo trì định kỳ. Nhóm nên điều chỉnh hoạt động nào để giữ cảnh báo hữu ích?",
+          "en": "Routine maintenance generates too many alerts. Which monitoring activity should be tuned to keep alerts useful?"
         },
         "options": [
           {
@@ -7311,8 +7311,8 @@
         "topic": 17,
         "lesson": "sy0801-4-5",
         "question": {
-          "vi": "Trong mục 4.5 (Quản lý định danh và truy cập), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.5 (Given a scenario, apply concepts related to identity and access management), which concept or control best fits the requirement?"
+          "vi": "Nhân viên kế toán chỉ cần xem hóa đơn, không cần quyền quản trị hay truy cập dữ liệu lương. Nguyên tắc cấp quyền nào áp dụng?",
+          "en": "An accountant needs invoices but not administrator rights or payroll data. Which access principle applies?"
         },
         "options": [
           {
@@ -7344,8 +7344,8 @@
         "topic": 17,
         "lesson": "sy0801-4-5",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.5 (Quản lý định danh và truy cập). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.5 (Given a scenario, apply concepts related to identity and access management). Which option should be prioritized?"
+          "vi": "Một nhân viên chuyển nhóm nhưng vẫn giữ mọi quyền cũ. Quy trình IAM nào phải phát hiện và gỡ quyền không còn cần?",
+          "en": "An employee changes teams but retains old access. Which IAM process should identify and remove unneeded permissions?"
         },
         "options": [
           {
@@ -7377,8 +7377,8 @@
         "topic": 18,
         "lesson": "sy0801-4-6",
         "question": {
-          "vi": "Trong mục 4.6 (Tự động hóa và điều phối bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.6 (Given a scenario, apply automation and orchestration solutions to secure operations), which concept or control best fits the requirement?"
+          "vi": "Playbook tự động cô lập host ngay khi phát hiện một chỉ dấu có thể là false positive. Trước khi chạy ở production, cần bổ sung nhóm bảo vệ nào?",
+          "en": "A playbook automatically isolates a host on one possibly false-positive indicator. What safeguards are needed before production use?"
         },
         "options": [
           {
@@ -7410,8 +7410,8 @@
         "topic": 18,
         "lesson": "sy0801-4-6",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.6 (Tự động hóa và điều phối bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.6 (Given a scenario, apply automation and orchestration solutions to secure operations). Which option should be prioritized?"
+          "vi": "Một workflow có thể thu hồi hàng nghìn tài khoản trong sự cố. Cách nào giới hạn thiệt hại nếu logic bị lỗi?",
+          "en": "A workflow can revoke thousands of accounts during an incident. What limits impact if its logic is wrong?"
         },
         "options": [
           {
@@ -7443,8 +7443,8 @@
         "topic": 19,
         "lesson": "sy0801-4-7",
         "question": {
-          "vi": "Trong mục 4.7 (Hoạt động ứng phó sự cố), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.7 (Summarize concepts associated with incident response activities), which concept or control best fits the requirement?"
+          "vi": "Một tài khoản dịch vụ có quyền ghi vào mọi cơ sở dữ liệu dù chỉ chạy báo cáo. Cần áp dụng điều chỉnh nào?",
+          "en": "A service account can write to every database but only runs reports. What access change is appropriate?"
         },
         "options": [
           {
@@ -7476,8 +7476,8 @@
         "topic": 19,
         "lesson": "sy0801-4-7",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.7 (Hoạt động ứng phó sự cố). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.7 (Summarize concepts associated with incident response activities). Which option should be prioritized?"
+          "vi": "Một nhân viên đã đổi vai trò nhưng quyền truy cập cũ còn hiệu lực. Biện pháp nào ngăn quyền thừa kéo dài?",
+          "en": "An employee changed roles but old access remains active. What practice prevents excessive access from persisting?"
         },
         "options": [
           {
@@ -7509,8 +7509,8 @@
         "topic": 20,
         "lesson": "sy0801-4-8",
         "question": {
-          "vi": "Trong mục 4.8 (Dữ liệu, vật chứng và nguồn điều tra), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 4.8 (Given a scenario, use data, artifacts, and sources to support a security investigation), which concept or control best fits the requirement?"
+          "vi": "Đội phản ứng cần diễn tập vai trò, đầu mối liên hệ và các bước cô lập trước sự cố thật. Tài liệu vận hành nào nên dùng?",
+          "en": "Responders need to rehearse roles, contacts, and containment steps before a real incident. Which operational document should guide them?"
         },
         "options": [
           {
@@ -7542,8 +7542,8 @@
         "topic": 20,
         "lesson": "sy0801-4-8",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 4.8 (Dữ liệu, vật chứng và nguồn điều tra). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 4.8 (Given a scenario, use data, artifacts, and sources to support a security investigation). Which option should be prioritized?"
+          "vi": "Sau khi xác nhận mã độc trên một thiết bị, bước nào hạn chế lan rộng trong khi vẫn bảo toàn chứng cứ?",
+          "en": "After confirming malware on a device, what limits spread while preserving evidence?"
         },
         "options": [
           {
@@ -7575,8 +7575,8 @@
         "topic": 21,
         "lesson": "sy0801-5-1",
         "question": {
-          "vi": "Trong mục 5.1 (Quản trị, chính sách và chương trình bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.1 (Summarize elements of effective security governance), which concept or control best fits the requirement?"
+          "vi": "Ổ đĩa điều tra được bàn giao giữa hai chuyên viên và có thể dùng trong thủ tục pháp lý. Hồ sơ nào chứng minh việc kiểm soát vật chứng liên tục?",
+          "en": "An investigative drive changes hands between analysts and may be used legally. What record demonstrates continuous evidence control?"
         },
         "options": [
           {
@@ -7608,8 +7608,8 @@
         "topic": 21,
         "lesson": "sy0801-5-1",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.1 (Quản trị, chính sách và chương trình bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.1 (Summarize elements of effective security governance). Which option should be prioritized?"
+          "vi": "Điều tra cần ghi công cụ, thời gian, người thu thập và mọi biến đổi bản sao. Khái niệm xử lý chứng cứ nào áp dụng?",
+          "en": "An investigation records tools, collection times, custodians, and every copy transformation. Which evidence-handling concept applies?"
         },
         "options": [
           {
@@ -7641,8 +7641,8 @@
         "topic": 22,
         "lesson": "sy0801-5-2",
         "question": {
-          "vi": "Trong mục 5.2 (Quản lý và phân tích rủi ro), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.2 (Explain elements of the risk management process), which concept or control best fits the requirement?"
+          "vi": "Tổ chức cần phân biệt tài liệu nêu yêu cầu bắt buộc với tài liệu hướng dẫn từng bước. Bộ tài liệu quản trị nào định nghĩa các tầng đó?",
+          "en": "An organization must distinguish mandatory requirements from step-by-step instructions. Which governance artifacts define these layers?"
         },
         "options": [
           {
@@ -7674,8 +7674,8 @@
         "topic": 22,
         "lesson": "sy0801-5-2",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.2 (Quản lý và phân tích rủi ro). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.2 (Explain elements of the risk management process). Which option should be prioritized?"
+          "vi": "Ngoại lệ cấu hình bảo mật cần người có thẩm quyền phê duyệt và ngày hết hạn. Cấp tài liệu nào thường nêu nguyên tắc/yêu cầu?",
+          "en": "A security-configuration exception needs authorized approval and an expiry date. Which governance layer states intent and requirements?"
         },
         "options": [
           {
@@ -7707,8 +7707,8 @@
         "topic": 23,
         "lesson": "sy0801-5-3",
         "question": {
-          "vi": "Trong mục 5.3 (Rủi ro bên thứ ba và chuỗi cung ứng), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.3 (Explain the importance of third-party risk management), which concept or control best fits the requirement?"
+          "vi": "Hội đồng cần theo dõi rủi ro, người chịu trách nhiệm, cách xử lý và hạn hoàn thành trong một nơi thống nhất. Hồ sơ nào phù hợp?",
+          "en": "A board needs one record of risks, owners, treatments, and due dates. Which artifact fits?"
         },
         "options": [
           {
@@ -7740,8 +7740,8 @@
         "topic": 23,
         "lesson": "sy0801-5-3",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.3 (Rủi ro bên thứ ba và chuỗi cung ứng). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.3 (Explain the importance of third-party risk management). Which option should be prioritized?"
+          "vi": "Một rủi ro kỹ thuật đã được xử lý nhưng vẫn còn tác động nghiệp vụ. Khái niệm nào cần được ghi sau kiểm soát?",
+          "en": "A technical risk is mitigated but business exposure remains. Which risk concept should be recorded after controls?"
         },
         "options": [
           {
@@ -7773,8 +7773,8 @@
         "topic": 24,
         "lesson": "sy0801-5-4",
         "question": {
-          "vi": "Trong mục 5.4 (Yêu cầu pháp quy và tuân thủ), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.4 (Explain compliance and data privacy requirements), which concept or control best fits the requirement?"
+          "vi": "Trước khi cho nhà cung cấp SaaS truy cập dữ liệu khách hàng, tổ chức cần rà soát bằng chứng bảo mật và điều khoản. Hoạt động nào phù hợp?",
+          "en": "Before a SaaS supplier accesses customer data, the organization reviews security evidence and contract terms. Which activity is this?"
         },
         "options": [
           {
@@ -7806,8 +7806,8 @@
         "topic": 24,
         "lesson": "sy0801-5-4",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.4 (Yêu cầu pháp quy và tuân thủ). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.4 (Explain compliance and data privacy requirements). Which option should be prioritized?"
+          "vi": "Nhà cung cấp phụ thuộc nhà thầu phụ và lưu dữ liệu ở nhiều khu vực. Nên đánh giá những phụ thuộc đó trong quy trình nào?",
+          "en": "A supplier relies on subcontractors and stores data in several regions. Which process assesses these dependencies?"
         },
         "options": [
           {
@@ -7839,8 +7839,8 @@
         "topic": 25,
         "lesson": "sy0801-5-5",
         "question": {
-          "vi": "Trong mục 5.5 (Kiểm toán, đánh giá và báo cáo), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.5 (Explain types and purposes of security assessments and audits), which concept or control best fits the requirement?"
+          "vi": "Một yêu cầu pháp lý áp dụng cho dữ liệu cá nhân cần liên kết tới kiểm soát, chủ sở hữu và bằng chứng. Bảng quản lý nào hữu ích?",
+          "en": "A privacy requirement must map to controls, owners, and evidence. Which tracking artifact is useful?"
         },
         "options": [
           {
@@ -7872,8 +7872,8 @@
         "topic": 25,
         "lesson": "sy0801-5-5",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.5 (Kiểm toán, đánh giá và báo cáo). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.5 (Explain types and purposes of security assessments and audits). Which option should be prioritized?"
+          "vi": "Framework bảo mật không tự chứng minh mọi yêu cầu pháp lý đã được đáp ứng. Cần thực hiện bước đánh giá nào?",
+          "en": "A security framework does not prove that every legal obligation is met. What applicability step is needed?"
         },
         "options": [
           {
@@ -7905,8 +7905,8 @@
         "topic": 26,
         "lesson": "sy0801-5-6",
         "question": {
-          "vi": "Trong mục 5.6 (Nhận thức và đào tạo bảo mật), biện pháp/khái niệm nào phù hợp nhất với yêu cầu được mô tả?",
-          "en": "For objective 5.6 (Explain the importance of security awareness practices), which concept or control best fits the requirement?"
+          "vi": "Kiểm toán phát hiện quy trình truy cập thiếu bước phê duyệt. Báo cáo cần nêu tiêu chí, bằng chứng, rủi ro và người khắc phục. Đây là loại đầu ra nào?",
+          "en": "An audit finds that access approvals are missing. The report states criteria, evidence, risk, and remediation owner. What output is this?"
         },
         "options": [
           {
@@ -7938,8 +7938,8 @@
         "topic": 26,
         "lesson": "sy0801-5-6",
         "question": {
-          "vi": "Một chuyên viên đang xử lý tình huống thuộc mục 5.6 (Nhận thức và đào tạo bảo mật). Lựa chọn nào nên được ưu tiên xem xét?",
-          "en": "An analyst is handling a scenario within objective 5.6 (Explain the importance of security awareness practices). Which option should be prioritized?"
+          "vi": "Nhóm đã sửa finding nhưng chưa kiểm tra lại. Việc nào xác nhận vấn đề thực sự được đóng?",
+          "en": "A team fixed a finding but has not checked it again. What verifies closure?"
         },
         "options": [
           {
