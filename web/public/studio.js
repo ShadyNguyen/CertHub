@@ -11,6 +11,10 @@ function concepts(c,u){
  return [u.body,...qs.map(q=>T(q.question.vi+'\n\n'+q.explanation.vi,q.question.en+'\n\n'+q.explanation.en))];
 }
 function kind(c,u){
+ if(c.id==='security'&&u.detailed){
+ const map={'sy0801-1-1':'policy','sy0801-1-2':'process','sy0801-1-3':'security','sy0801-2-1':'decision','sy0801-2-2':'decision','sy0801-2-3':'security','sy0801-2-4':'policy','sy0801-2-5':'monitor','sy0801-2-6':'security','sy0801-3-1':'cloud','sy0801-3-2':'packet','sy0801-3-3':'policy','sy0801-3-4':'monitor','sy0801-4-1':'security','sy0801-4-2':'decision','sy0801-4-3':'monitor','sy0801-4-4':'monitor','sy0801-4-5':'cloud','sy0801-4-6':'policy','sy0801-4-7':'process','sy0801-4-8':'monitor','sy0801-5-1':'process','sy0801-5-2':'decision','sy0801-5-3':'policy','sy0801-5-4':'policy','sy0801-5-5':'monitor','sy0801-5-6':'process'};
+ return map[u.id]||'decision';
+ }
  if(c.id==='ccna'){
  const map={devices:'packet',cabling:'link',transport:'transport',ipv4:'subnet',vlsm:'subnet',ipv6:'ipv6',clients:'dhcp','wireless-rf':'wifi',virtualization:'cloud','mac-switching':'packet',vlan:'packet',trunk:'packet',intervlan:'packet',discovery:'packet',etherchannel:'link',stp:'stp','stp-guard':'stp','wlan-architecture':'wifi','wlan-security':'wifi','device-management':'policy',troubleshooting:'packet','route-table':'routes',static4:'routes',static6:'ipv6',ospfv2:'ospf','ospf-broadcast':'ospf',ospfv3:'ospf',fhrp:'fhrp',nat:'nat',ntp:'clock',dhcp:'dhcp',dns:'dns',snmp:'monitor',syslog:'monitor',qos:'qos',files:'policy','security-concepts':'policy',aaa:'policy',vpn:'packet',acl:'acl','snooping-dai':'security','port-security':'security',automation:'terraform','ai-network':'decision','rest-json':'api',ansible:'terminal',integration:'packet'};
  return map[u.id]||'decision';

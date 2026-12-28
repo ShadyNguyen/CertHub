@@ -27,8 +27,9 @@ Tham khảo mô hình chia khóa học thành modules và units trong Microsoft 
 - Phòng học tập trung, outline chương/bài có tiến độ, điều hướng bài trước/sau, sidebar thu gọn.
 - Bài giảng tương tác mở bằng tình huống và checklist nhiệm vụ cụ thể; lab trực tiếp trong bài, đọc kiến thức phía dưới.
 - Có bước guided lab, knowledge check và tổng kết; lưu vị trí học theo tài khoản.
-- 31 nhóm kịch bản/mô hình dùng lại cho 148 bài/chủ đề của 26 chứng chỉ, 488 câu hỏi seed, cả EN/VI. Mô phỏng không kết nối môi trường hệ thống thật. Checklist là tự đánh dấu, không phải chấm lab tự động.
-- CCNA chi tiết; 25 chứng chỉ khác vẫn là kiến thức nền tảng, chưa bao phủ hết syllabus thi chính thức. Không có video giả hoặc câu hỏi đề thi thật.
+- 31 nhóm kịch bản/mô hình dùng lại cho 171 bài/chủ đề của 26 chứng chỉ, 522 câu hỏi seed, cả EN/VI. Mô phỏng không kết nối môi trường hệ thống thật. Checklist là tự đánh dấu, không phải chấm lab tự động.
+- CCNA và CompTIA Security+ SY0-801 V8 có giáo trình ánh xạ theo toàn bộ mục tiêu thi. 24 chứng chỉ khác vẫn là kiến thức nền tảng, chưa bao phủ hết syllabus thi chính thức. Không có video giả hoặc câu hỏi đề thi thật.
+- Security+ SY0-801 V8 có 27 bài theo 27 mục tiêu chính thức, 54 câu hỏi tự biên soạn, bài tập tình huống và lời giải kỳ vọng song ngữ. Phần đề cương, tỉ trọng lĩnh vực và thông số bài thi được lưu trong `content/catalog.json`; script `scripts/seed-security801.mjs` dựng lại khóa học. API đồng bộ phiên bản nội dung khi khởi động mà không xóa tiến độ học hoặc lịch sử trả lời.
 
 ## Kiến trúc và mã nguồn
 - **Next.js 16 / React:** web/app là frontend shell, phát hành build Next và proxy API. Để giữ nội dung, mô phỏng và tính năng cũ, phần giao diện học tập hiện dùng engine HTML/JS kế thừa từ v4 trong web/public, được cải tiến bố cục và nhiệm vụ. Chưa chuyển tất cả component sang React/TypeScript.
