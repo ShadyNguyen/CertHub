@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: certhub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-certhub_local_dev}
+      POSTGRES_DB: certhub
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - certhub_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U certhub -d certhub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  certhub_pg:
