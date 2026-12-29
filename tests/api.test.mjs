@@ -14,7 +14,7 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/bootstrap')).status,401);
  for(const user of ['a','b']){const r=await call('/api/register',{method:'POST',data:{email:user+'@example.com',name:user,password:'Testpassword1'},user});assert.equal(r.status,201);assert.equal(r.body.user.role,user==='a'?'admin':'learner')}
  const cat=(await call('/api/bootstrap')).body.certifications;assert.equal(cat.length,29);
- assert.equal(cat.reduce((n,c)=>n+c.questions.length,0),595);
+ assert.equal(cat.reduce((n,c)=>n+c.questions.length,0),641);
  const security=cat.find(c=>c.id==='security');
  assert.equal(security.curriculum.lessons.length,27);
  assert.ok(security.curriculum.lessons.every(l=>l.lab.objective===l.objective&&l.checks.every(id=>security.questions.some(q=>q.id===id&&q.lesson===l.id))));
@@ -33,6 +33,11 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  const clickhouse=cat.find(c=>c.id==='clickhouse');
  assert.equal(clickhouse.lessons.length,10);
  assert.equal(clickhouse.questions.length,10);
+ assert.equal(clickhouse.handsOn.minutes,120);
+ assert.equal(clickhouse.handsOn.tasks.length,11);
+ assert.equal(cat.find(c=>c.id==='ccna').examProfile.minutes,120);
+ assert.equal(cat.find(c=>c.id==='networkplus').questions.length,38);
+ assert.equal(cat.find(c=>c.id==='cysa').examProfile.minutes,165);
  assert.ok(clickhouse.lessons.every(l=>l.task.en&&l.answer.vi));
  const clickhouseQuestion=clickhouse.questions[0];
  assert.equal((await call('/api/answer',{method:'POST',data:{questionId:clickhouseQuestion.id,choice:clickhouseQuestion.correct}})).body.answer.correct,true);
@@ -46,7 +51,7 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
   for(const [topic,lesson] of cert.lessons.entries()){
    if(!lesson.task)continue;
    for(const lang of ["en","vi"])for(const field of ["title","body","chapter","task","answer"])assert.ok(lesson[field][lang]);
-   assert.ok(cert.questions.some(q=>q.topic===topic&&q.question.en===lesson.task.en&&q.options[q.correct].vi===lesson.answer.vi));
+   assert.ok(cert.questions.some(q=>q.topic===topic&&(lesson.domain!==undefined||q.question.en===lesson.task.en&&q.options[q.correct].vi===lesson.answer.vi)));
   }
  }
  const itemOracle=oracle.questions[0];
@@ -64,12 +69,21 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/questions?cert=aws&size=5&page=1')).body.items.length,5);
  await initialize(db);
  const refreshed=(await call("/api/bootstrap")).body;
- assert.equal(refreshed.certifications.flatMap(c=>c.questions).length,596);
+ assert.equal(refreshed.certifications.flatMap(c=>c.questions).length,642);
  assert.equal(refreshed.progress.answers[archivedId].correct,true);
- assert.equal((await call('/api/questions?cert=security&size=100')).body.total,54);
+ assert.equal((await call('/api/questions?cert=security&size=100')).body.total,58);
  assert.equal(refreshed.progress.answers[clickhouseQuestion.id].correct,true);
  assert.equal(refreshed.progress.answers[q.id].correct,true);
  assert.equal(refreshed.progress.notes.ccna,"test");
+ const practice=cat.find(c=>c.id==='ccna').questions.find(q=>q.id==='ccna-exam-prep-1');
+ await db.query('DELETE FROM questions WHERE id=$1',[practice.id]);
+ assert.equal((await call('/api/admin/questions/import',{method:'POST',data:{questions:[practice]}})).status,201);
+ const imported=(await call('/api/certifications/ccna')).body.questions.find(q=>q.question.en===practice.question.en);
+ await initialize(db);
+ const candidates=(await call('/api/certifications/ccna')).body.questions.filter(q=>q.question.en===practice.question.en);
+ assert.equal(candidates.length,1);
+ assert.equal(candidates[0].id,imported.id);
+ assert.deepEqual(candidates[0].v2,practice.v2);
  await call('/api/logout',{method:'POST',data:{}});assert.equal((await call('/api/bootstrap')).status,401);
  assert.equal((await call('/api/login',{method:'POST',data:{email:'a@example.com',password:'Testpassword1'}})).status,200);
  assert.equal((await call('/api/progress')).body.progress.notes.ccna,'test');

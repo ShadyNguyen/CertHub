@@ -1,14 +1,14 @@
 # Rà soát mức sẵn sàng thi trên CertHub
 
-Ngày 29/12/2026. Phạm vi gồm CCNA và ba khóa CompTIA đang có trong danh mục. Đối chiếu phiên bản đề thi, mục chính, nội dung mẫu, số câu hỏi và dạng thực hành. Số mục được ánh xạ cho biết phạm vi ở cấp đề mục. Mức sẵn sàng còn phụ thuộc vào độ sâu của bài học và khả năng tự làm bài thực hành.
+Ngày 29/12/2026. Phạm vi gồm CCNA và ba khóa CompTIA đang có trong danh mục. Các số liệu dùng ngân hàng đi kèm mã nguồn. Mức sẵn sàng còn phụ thuộc vào độ sâu của bài học và khả năng tự làm bài thực hành.
 
 | Kỳ thi | Nội dung hiện có | Kết luận |
 | --- | --- | --- |
-| CCNA 200-301 v1.1 | 47 bài, 53/53 mã mục chính được ánh xạ và 47 câu gắn với bài. Ngân hàng CCNA có 68 câu dùng chung. | Có thể dùng làm lộ trình ôn chính. Cần thêm lab trên thiết bị hoặc trình mô phỏng và bài thi thử chưa từng làm. |
+| CCNA 200-301 v1.1 | 47 bài, 53/53 mã mục chính được ánh xạ. Ngân hàng CCNA có 80 câu dùng chung. | Có thể dùng làm lộ trình ôn chính. Cần thêm lab trên thiết bị hoặc trình mô phỏng và bài thi thử chưa từng làm. |
 | CCNA 200-301 v2.0 | 41 bài, 29/29 mã mục chính được ánh xạ và 41 câu gắn với bài. | Đã có lộ trình riêng. Cần thêm bài cấu hình và xử lý lỗi đầu cuối theo yêu cầu thực hành của v2.0. |
-| Security+ SY0-801 V8 | 27 bài, 27/27 mục chính, 54 câu luyện và 27 ca riêng có dữ kiện. | Đã chỉnh ánh xạ và đáp án. Cần luyện thêm PBQ với dữ kiện chưa từng gặp. |
-| Network+ N10-009 V9 | 11 bài, 23 câu. Bảy câu bổ sung có hai lựa chọn. | Kiến thức nền tảng. Cần mở rộng các mục vận hành, công cụ và xử lý lỗi mạng. |
-| CySA+ CS0-004 V4 | 9 bài, 21 câu. Năm câu bổ sung có hai lựa chọn. | Kiến thức nền tảng. Cần thêm bài phân tích log, đánh giá ưu tiên xử lý và viết báo cáo dựa trên dữ liệu. |
+| Security+ SY0-801 V8 | 27 bài, 27/27 mục chính, 58 câu luyện và 27 ca riêng có dữ kiện. | Đã chỉnh ánh xạ và đáp án. Cần luyện thêm PBQ với dữ kiện chưa từng gặp. |
+| Network+ N10-009 V9 | 16 bài và 38 câu, có thêm tình huống theo lĩnh vực. | Cần thực hành vận hành và xử lý lỗi trên thiết bị hoặc trình mô phỏng. |
+| CySA+ CS0-004 V4 | 14 bài và 36 câu, có thêm tình huống theo lĩnh vực. | Cần phân tích log, đánh giá ưu tiên xử lý và viết báo cáo dựa trên bộ dữ liệu hoàn chỉnh. |
 
 ## Đợt cập nhật nội dung và thực hành
 
@@ -27,4 +27,4 @@ Các ca mới có sơ đồ, dữ kiện, lựa chọn và lời giải kèm bư
 - **Network+.** Ưu tiên khắc phục lỗi, chiếm 24% đề cương. Cần mở rộng ngân hàng câu hỏi và chạy thêm bài trên thiết bị hoặc trình mô phỏng với cấu hình, số đếm và sơ đồ chưa từng gặp. [Đề cương N10-009](https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-network-n10-009-exam-objectives-%284-0%29-%281%29.pdf)
 - **CySA+.** Ưu tiên Security Operations, chiếm 34% đề cương. Cần thêm bài dùng công cụ phân tích trên tệp log/gói tin hoàn chỉnh và báo cáo đầu cuối theo mẫu dữ liệu chưa từng gặp. [Đề cương CS0-004 V4](https://assets.ctfassets.net/82ripq7fjls2/7Jv57l5txHwf8jLAOsJLJy/fbd613435dca8013df644cc765d8f212/CompTIA_CySA__CS0-004_Exam_Objectives_2.0.pdf)
 
-**Cách kiểm tra trước khi đăng ký thi.** Dùng đề cương đúng phiên bản, tự làm lab với dữ liệu mới và không xem đáp án, sau đó làm ít nhất hai đề thử độc lập có bấm giờ và có phần thực hành. Rà lại các chủ đề yếu sau mỗi lượt. Bài thi thử hiện tại của CertHub lấy trắc nghiệm từ ngân hàng đã học và tính một phút mỗi câu. Điểm phần trăm của lượt luyện tập dùng để theo dõi kiến thức, không quy đổi sang điểm thi chính thức.
+**Cách kiểm tra trước khi đăng ký thi.** Dùng đề cương đúng phiên bản, tự làm lab với dữ liệu mới và không xem đáp án, sau đó làm ít nhất hai đề thử độc lập có bấm giờ và có phần thực hành. CertHub lấy trắc nghiệm từ ngân hàng đang học, áp dụng tỉ trọng và thời lượng theo hồ sơ kỳ thi nếu có. Đề thực hành ClickHouse kéo dài 120 phút, có 11 nhiệm vụ và lời giải tự đối chiếu. Điểm luyện tập dùng để theo dõi kiến thức và kỹ năng.

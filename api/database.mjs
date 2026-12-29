@@ -1,4 +1,5 @@
 import pg from 'pg';
+import {examCertifications} from '../content/exam-prep.mjs';
 import {readFile} from 'node:fs/promises';
 const schemaUrl=new URL('./migrations/001_init.sql',import.meta.url), catalogUrl=new URL('../content/catalog.json',import.meta.url);
 export const createPg=()=>{
@@ -24,18 +25,6 @@ export async function initialize(db){
    for(const [n,f] of flashcards.entries())await tx.query('INSERT INTO flashcards VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[f.id,c.id,n,JSON.stringify(f)]);
    if(curriculum){const {lessons:course,...rest}=curriculum;await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT DO NOTHING',[c.id,JSON.stringify(rest)]);for(const [n,l] of course.entries())await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[c.id+':'+l.id,c.id,n,JSON.stringify(l)])}
   }
-  // Idempotent content sync keeps existing deployments current without touching learner progress.
-  const security=seed.find(c=>c.id==='security');
-  if(security?.curriculum){
-   const {lessons:course,...curriculum}=security.curriculum;
-   const meta={...security};delete meta.lessons;delete meta.questions;delete meta.flashcards;delete meta.curriculum;
-   await tx.query('UPDATE certifications SET json=$2 WHERE id=$1',['security',JSON.stringify(meta)]);
-   await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT(cert_id) DO UPDATE SET json=EXCLUDED.json',['security',JSON.stringify(curriculum)]);
-   await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id NOT LIKE 'import-%' AND id <> ALL($1::text[]) AND NOT (json @> '{\"archived\":true}')",[security.questions.map(q=>q.id)]);
-   for(const [n,l] of security.lessons.entries())await tx.query('INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json',['security-'+n,'security',n,JSON.stringify(l)]);
-   for(const [n,l] of course.entries())await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',['security:'+l.id,'security',n,JSON.stringify(l)]);
-   for(const [n,q] of security.questions.entries())await tx.query('INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET topic=EXCLUDED.topic,sort=EXCLUDED.sort,json=EXCLUDED.json',[q.id,'security',q.topic,n,JSON.stringify(q)]);
-  }
   const additions = Object.assign({}, ...await Promise.all(["oracle-dba", "networking", "foundations"].map(async name => JSON.parse(await readFile(new URL("../content/"+name+".json", import.meta.url), "utf8")))));
   for (const [id, entry] of Object.entries(additions)) {
    const base = seed.find(c => c.id === id);
@@ -46,6 +35,39 @@ export async function initialize(db){
     await tx.query("INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE lessons.json IS DISTINCT FROM EXCLUDED.json", [id+"-"+topic, id, topic, JSON.stringify(lesson)]);
     const question = {id:key, cert:id, topic, question:lesson.task, options:[lesson.answer, alternative], correct:0, explanation:lesson.body};
     await tx.query("INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE questions.json IS DISTINCT FROM EXCLUDED.json", [key, id, topic, (base?.questions.length || 0) + index, JSON.stringify(question)]);
+   }
+  }
+  // Keep seed updates and admin imports serialized without replacing their question IDs.
+  await tx.query('SELECT pg_advisory_xact_lock(843028)');
+  for (const cert of examCertifications(seed)) {
+   const {id, lessons, questions, flashcards, curriculum, ...metadata}=cert;
+   const sort=seed.findIndex(item=>item.id===id);
+   await tx.query('INSERT INTO certifications VALUES($1,CASE WHEN $2::int < 0 THEN (SELECT COALESCE(max(sort)+1,0) FROM certifications) ELSE $2 END,$3) ON CONFLICT(id) DO UPDATE SET json=certifications.json || EXCLUDED.json',[id,sort,JSON.stringify({id,...metadata})]);
+   for (const [n,lesson] of lessons.entries()) {
+    await tx.query('INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=lessons.json || EXCLUDED.json',[id+'-'+n,id,n,JSON.stringify(lesson)]);
+   }
+   if (curriculum) {
+    const {lessons:course,...details}=curriculum;
+    await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT(cert_id) DO UPDATE SET json=EXCLUDED.json',[id,JSON.stringify(details)]);
+    for (const [n,lesson] of course.entries()) {
+     await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',[id+':'+lesson.id,id,n,JSON.stringify(lesson)]);
+    }
+   }
+   if (id==='security') {
+    await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id NOT LIKE 'import-%' AND id <> ALL($1::text[]) AND COALESCE(json->>'archived','false')<>'true'",[questions.map(q=>q.id)]);
+   }
+   if (id==='clickhouse') {
+    await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='clickhouse' AND id LIKE 'clickhouse-check-%' AND COALESCE(json->>'archived','false')<>'true'");
+    await tx.query("UPDATE lessons SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='clickhouse' AND id='clickhouse-10' AND json->>'id'='collapse' AND COALESCE(json->>'archived','false')<>'true'");
+    await tx.query("UPDATE curriculum SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='clickhouse' AND COALESCE(json->>'archived','false')<>'true'");
+   }
+   for (const [n,question] of questions.entries()) {
+    let questionId=question.id;
+    if (id!=='security' && questionId.includes('-exam-prep-')) {
+     const existing=await tx.query("SELECT id FROM questions WHERE cert_id=$1 AND json->'question'->>'en'=$2 AND id LIKE 'import-%' ORDER BY sort,id LIMIT 1",[id,question.question.en]);
+     questionId=existing.rows[0]?.id ?? questionId;
+    }
+    await tx.query('INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET topic=EXCLUDED.topic,sort=EXCLUDED.sort,json=EXCLUDED.json',[questionId,id,question.topic,n,JSON.stringify({...question,id:questionId})]);
    }
   }
   for(const [cert,labs] of Object.entries(practicalLabs)){
@@ -62,7 +84,9 @@ export async function initialize(db){
 const unpack=r=>r.rows.map(x=>x.json);
 export const getQuestion=async(db,id)=>(await db.query('SELECT json FROM questions WHERE id=$1',[id])).rows[0]?.json||null;
 export async function catalog(db){
- const [certs,lessons,questions,flashcards,curriculum,course]=await Promise.all(['certifications','lessons','questions','flashcards','curriculum','course_lessons'].map(t=>db.query(t==='questions'?"SELECT * FROM questions WHERE COALESCE(json->>'archived','false')<>'true' ORDER BY sort":'SELECT * FROM '+t+(t==='curriculum'?'':' ORDER BY sort'))));
+ const [certs,lessons,questions,flashcards,curriculum,course]=await Promise.all(['certifications','lessons','questions','flashcards','curriculum','course_lessons'].map(t=>db.query('SELECT * FROM '+t+
+  (['lessons','questions','curriculum'].includes(t)?" WHERE COALESCE(json->>'archived','false')<>'true'":'')+
+  (t==='curriculum'?'':' ORDER BY sort'))));
  const group=r=>{const m=new Map();for(const row of r.rows){if(!m.has(row.cert_id))m.set(row.cert_id,[]);m.get(row.cert_id).push(row.json)}return m};
  const L=group(lessons),Q=group(questions),F=group(flashcards),C=group(course),R=new Map(curriculum.rows.map(r=>[r.cert_id,r.json]));
  return unpack(certs).map(c=>({...c,lessons:L.get(c.id)||[],questions:Q.get(c.id)||[],flashcards:F.get(c.id)||[],...(R.has(c.id)?{curriculum:{...R.get(c.id),lessons:C.get(c.id)||[]}}:{})}));
