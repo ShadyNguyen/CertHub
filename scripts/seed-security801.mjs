@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { reviewSecurity } from '../content/exam-prep.mjs';
 
 const objectives = [
 ['1.1','Security concepts and controls','Khái niệm và biện pháp kiểm soát bảo mật','Explain security concepts and controls',
@@ -357,7 +358,7 @@ const questionFor=(l,i,n)=>{
  const wrong=[0,1,2].map(k=>distractorPool[(i*5+n*7+k*9)%distractorPool.length]);
  const choices=[[answer,answerVi],...wrong],correct=(i+n*2)%4,ordered=choices.slice(correct).concat(choices.slice(0,correct)),opts=ordered.map(([en,vi])=>({en,vi}));
  const [vi,en]=prompts[i][n];
- return {id:l.id+'-q'+(n+1),cert:'security',topic:i,lesson:l.id,question:{vi,en},options:opts,correct,explanation:{vi:`${answerVi} là lựa chọn phù hợp nhất trong ngữ cảnh mục tiêu ${l.objective}. Khi làm đề tình huống, đối chiếu yêu cầu, phạm vi và bằng chứng trước khi chọn; các phương án khác phục vụ mục tiêu bảo mật khác.`,en:`${answer} best fits objective ${l.objective}. For scenario questions, compare the requirement, scope, and evidence before selecting; the other options address different security goals.`}};
+ return {id:l.id+'-q'+(n+1),cert:'security',topic:i,lesson:l.id,question:{vi,en},options:opts,correct:ordered.indexOf(choices[0]),explanation:{vi:`${answerVi} là lựa chọn phù hợp nhất trong ngữ cảnh mục tiêu ${l.objective}. Khi làm đề tình huống, đối chiếu yêu cầu, phạm vi và bằng chứng trước khi chọn; các phương án khác phục vụ mục tiêu bảo mật khác.`,en:`${answer} best fits objective ${l.objective}. For scenario questions, compare the requirement, scope, and evidence before selecting; the other options address different security goals.`}};
 };
 const questions=lessons.flatMap((l,i)=>[questionFor(l,i,0),questionFor(l,i,1)]);
 const examSource='https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf';
@@ -372,5 +373,6 @@ cert.source=examSource;
 cert.curriculum=curriculum;
 cert.lessons=lessons.map(l=>({title:l.title,body:l.body}));
 cert.questions=questions;
+Object.assign(cert,reviewSecurity(cert));
 await writeFile(path,JSON.stringify(catalog,null,2)+'\n');
-console.log(`Updated Security+ SY0-801 V8: ${lessons.length} lessons, ${questions.length} original practice checks.`);
+console.log(`Updated Security+ SY0-801 V8: ${lessons.length} lessons, ${cert.questions.length} reviewed practice checks.`);

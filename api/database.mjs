@@ -1,4 +1,5 @@
 import pg from 'pg';
+import {examCertifications} from '../content/exam-prep.mjs';
 import {readFile} from 'node:fs/promises';
 const schemaUrl=new URL('./migrations/001_init.sql',import.meta.url), catalogUrl=new URL('../content/catalog.json',import.meta.url);
 export const createPg=()=>{
@@ -21,16 +22,33 @@ export async function initialize(db){
    for(const [n,f] of flashcards.entries())await tx.query('INSERT INTO flashcards VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[f.id,c.id,n,JSON.stringify(f)]);
    if(curriculum){const {lessons:course,...rest}=curriculum;await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT DO NOTHING',[c.id,JSON.stringify(rest)]);for(const [n,l] of course.entries())await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[c.id+':'+l.id,c.id,n,JSON.stringify(l)])}
   }
-  // Idempotent content sync keeps existing deployments current without touching learner progress.
-  const security=seed.find(c=>c.id==='security');
-  if(security?.curriculum){
-   const {lessons:course,...curriculum}=security.curriculum;
-   const meta={...security};delete meta.lessons;delete meta.questions;delete meta.flashcards;delete meta.curriculum;
-   await tx.query('UPDATE certifications SET json=$2 WHERE id=$1',['security',JSON.stringify(meta)]);
-   await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT(cert_id) DO UPDATE SET json=EXCLUDED.json',['security',JSON.stringify(curriculum)]);
-   await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id NOT LIKE 'sy0801-%'");
-   for(const [n,l] of course.entries())await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',['security:'+l.id,'security',n,JSON.stringify(l)]);
-   for(const [n,q] of security.questions.entries())await tx.query('INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET topic=EXCLUDED.topic,sort=EXCLUDED.sort,json=EXCLUDED.json',[q.id,'security',q.topic,n,JSON.stringify(q)]);
+  // Keep seed updates and admin imports serialized without replacing their question IDs.
+  await tx.query('SELECT pg_advisory_xact_lock(843028)');
+  for (const cert of examCertifications(seed)) {
+   const {id, lessons, questions, flashcards, curriculum, ...metadata}=cert;
+   const sort=seed.findIndex(item=>item.id===id);
+   await tx.query('INSERT INTO certifications VALUES($1,CASE WHEN $2::int < 0 THEN (SELECT COALESCE(max(sort)+1,0) FROM certifications) ELSE $2 END,$3) ON CONFLICT(id) DO UPDATE SET json=certifications.json || EXCLUDED.json',[id,sort,JSON.stringify({id,...metadata})]);
+   for (const [n,lesson] of lessons.entries()) {
+    await tx.query('INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',[id+'-'+n,id,n,JSON.stringify(lesson)]);
+   }
+   if (curriculum) {
+    const {lessons:course,...details}=curriculum;
+    await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT(cert_id) DO UPDATE SET json=EXCLUDED.json',[id,JSON.stringify(details)]);
+    for (const [n,lesson] of course.entries()) {
+     await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',[id+':'+lesson.id,id,n,JSON.stringify(lesson)]);
+    }
+   }
+   if (id==='security') {
+    await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id LIKE 'security-q%'");
+   }
+   for (const [n,question] of questions.entries()) {
+    let questionId=question.id;
+    if (id!=='security' && questionId.includes('-exam-prep-')) {
+     const existing=await tx.query("SELECT id FROM questions WHERE cert_id=$1 AND json->'question'->>'en'=$2 AND id LIKE 'import-%' ORDER BY sort,id LIMIT 1",[id,question.question.en]);
+     questionId=existing.rows[0]?.id ?? questionId;
+    }
+    await tx.query('INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET topic=EXCLUDED.topic,sort=EXCLUDED.sort,json=EXCLUDED.json',[questionId,id,question.topic,n,JSON.stringify({...question,id:questionId})]);
+   }
   }
   await tx.query("INSERT INTO metadata VALUES('seed-v5','1') ON CONFLICT DO NOTHING");
  });
