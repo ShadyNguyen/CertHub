@@ -420,15 +420,18 @@ function renderStudioLearn(c,u){
   btn('Mở bài lab','Open lab','studio-tab','secondary','data-id="practice"')+'</aside>':'');
 }
 function renderLabBlocks(text,lang){
- return '<div class="lesson-lab-blocks" lang="'+lang+'">'+Studio.labBlocks(text).map(({type,text})=>type?
-  '<figure class="lesson-code"><figcaption><span>'+type+'</span>'+btn('Sao chép','Copy','studio-copy-code','secondary')+'</figcaption>'+
-  '<pre tabindex="0" aria-label="'+type+'"><code>'+esc(text)+'</code></pre></figure>':
-  conceptPoints(text,lang)
- ).join('')+'</div>';
+ const blocks=Studio.labBlocks(text),steps=[];
+ for(const block of blocks){
+  if(!block.type){steps.push({type:'Ghi chú',text:block.text});continue}
+  const lines=block.type==='SQL'?block.text.split(/(?<=;)(?:\s*\n|\s*$)/).map(s=>s.trim()).filter(Boolean):block.type==='PowerShell'?block.text.split('\n').map(s=>s.trim()).filter(Boolean):[block.text];
+  for(const line of lines)steps.push({type:block.type,text:line});
+ }
+ return '<ol class="lesson-lab-steps" lang="'+lang+'">'+steps.map(({type,text},i)=>'<li class="lesson-lab-step"><div class="lesson-lab-step-head"><span class="lesson-lab-step-number">'+(i+1)+'</span><div><b>'+esc(type==='SQL'?(text.match(/^(CREATE\s+\w+|USE|SHOW\s+\w+|SELECT|INSERT\s+INTO|DELETE\s+FROM|DESCRIBE\s+\w+|EXPLAIN)/i)?.[0]||type):type)+'</b><small>'+(type==='SQL'?tr('Chạy câu lệnh này trong clickhouse-client','Run this statement in clickhouse-client'):type==='PowerShell'?tr('Chạy lệnh này trong PowerShell','Run this command in PowerShell'):tr('Đối chiếu kết quả mong đợi','Compare with the expected result'))+'</small></div></div>'+(type==='Ghi chú'?conceptPoints(text,lang):'<figure class="lesson-code"><figcaption><span>'+type+'</span>'+btn('Sao chép','Copy','studio-copy-code','secondary')+'</figcaption><pre tabindex="0" aria-label="'+type+'"><code>'+esc(text)+'</code></pre></figure>')+'</li>').join('')+'</ol>';
 }
 function renderEvidenceLab(lab){
  const correct=labChoice===lab.correct;
  return '<section class="evidence-lab lesson-assignment" aria-labelledby="evidence-title"><header><h3 id="evidence-title">'+tr('Phân tích dữ kiện','Analyze the evidence')+'</h3><small>'+esc(lab.objective)+'</small></header>'+
+  '<figure class="lesson-diagram evidence-flow"><figcaption>'+tr('Trình tự thực hiện','Work through these steps')+'</figcaption><ol>'+lab.flow.map(item=>'<li>'+val(item)+'</li>').join('')+'</ol></figure>'+
   '<dl class="evidence-grid">'+lab.evidence.map(row=>'<div><dt>'+val(row.label)+'</dt><dd>'+val(row.value)+'</dd></div>').join('')+'</dl>'+
   '<fieldset><legend>'+val(lab.prompt)+'</legend><div class="options">'+lab.options.map((option,i)=>
   '<button class="option '+(labChoice===i?(correct?'correct':'wrong'):'')+'" data-action="lab-decision" data-i="'+i+'" aria-pressed="'+(i===labChoice)+'">'+val(option)+'</button>'

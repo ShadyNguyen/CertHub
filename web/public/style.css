@@ -117,6 +117,7 @@
 .lesson-code .btn{padding:4px 9px;font-size:.75rem}
 .lesson-code pre{max-width:100%;overflow:auto;padding:13px 12px;margin:0;font:400 .84rem/1.55 ui-monospace,Consolas,monospace;tab-size:4}
 .lesson-code pre:focus-visible{outline-offset:-2px}
+.lesson-lab-steps{counter-reset:lab-step;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}.lesson-lab-step{min-width:0;border:1px solid #d5e5de;background:#fff;border-radius:12px;padding:13px 14px}.lesson-lab-step-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}.lesson-lab-step-number{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#dff2e9;color:#17634c;font-weight:750}.lesson-lab-step-head b,.lesson-lab-step-head small{display:block}.lesson-lab-step-head b{color:#174b3a}.lesson-lab-step-head small{margin-top:2px;color:#65796f;font-size:.8rem}.lesson-lab-step .lesson-code{margin:0}.lesson-lab-step .concept-points{margin-top:8px}
 @media(max-width:900px){.lesson-diagram ol{flex-direction:column;gap:18px}.lesson-diagram li{flex:auto}.lesson-diagram li:not(:last-child)::after{top:auto;bottom:-13px;right:auto;left:18px;transform:rotate(135deg)}}
 @media(max-width:540px){.lesson-concepts header{gap:8px}.lesson-assignment .studio-learn-actions{flex-wrap:wrap}.concept-points li{padding-block:8px}}
 
