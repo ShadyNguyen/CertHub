@@ -1,0 +1,813 @@
+{
+  "ccna": {
+    "wlan-security": {
+      "objective": "v1.1 2.9, 5.10 · v2.0 1.5, 2.2",
+      "flow": [
+        {"vi":"Tạo WLAN","en":"Create WLAN"},
+        {"vi":"Gắn VLAN","en":"Map VLAN"},
+        {"vi":"Xác minh máy khách","en":"Verify client"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Yêu cầu","en":"Requirement"},"value":{"vi":"CertLab-Guest · VLAN 30 · WPA2 Personal/AES","en":"CertLab-Guest · VLAN 30 · WPA2 Personal/AES"}},
+        {"label":{"vi":"WLC hiện tại","en":"Current WLC"},"value":{"vi":"VLAN 10 · WPA2 Enterprise · Disabled","en":"VLAN 10 · WPA2 Enterprise · Disabled"}}
+      ],
+      "prompt": {"vi":"Cần sửa GUI WLC thế nào?","en":"What changes belong in the WLC GUI?"},
+      "options": [
+        {"vi":"Gắn VLAN 30, chọn WPA2 Personal/AES, đặt PSK lab và bật WLAN","en":"Map VLAN 30, set WPA2 Personal/AES and a lab PSK, then enable WLAN"},
+        {"vi":"Chỉ ẩn SSID","en":"Hide the SSID only"},
+        {"vi":"Giữ Enterprise và thử PSK ở máy khách","en":"Keep Enterprise and try a PSK at the client"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Trong WLC lab, chỉnh policy hoặc interface VLAN 30 và WPA2 Personal/AES. Xác minh PSK đúng nhận IP mạng khách, PSK sai bị từ chối, và mạng khách bị giới hạn theo chính sách.","en":"On the lab WLC, change the policy or interface to VLAN 30 and WPA2 Personal/AES. Verify the correct PSK gets a guest address, a wrong PSK fails, and guest access follows policy."}
+    },
+    "ospfv3": {
+      "objective": "v2.0 3.3",
+      "flow": [
+        {"vi":"So hai đầu","en":"Compare both ends"},
+        {"vi":"Sửa area","en":"Align area"},
+        {"vi":"Đọc láng giềng","en":"Verify adjacency"}
+      ],
+      "evidence": [
+        {"label":{"vi":"R1 Gi0/0","en":"R1 Gi0/0"},"value":{"vi":"ipv6 ospf 10 area 0 · Router ID 1.1.1.1","en":"ipv6 ospf 10 area 0 · Router ID 1.1.1.1"}},
+        {"label":{"vi":"R2 Gi0/0","en":"R2 Gi0/0"},"value":{"vi":"ipv6 ospf 20 area 1 · Router ID 2.2.2.2","en":"ipv6 ospf 20 area 1 · Router ID 2.2.2.2"}},
+        {"label":{"vi":"Link","en":"Link"},"value":{"vi":"up/up · IPv6 link-local reachable","en":"up/up · IPv6 link-local reachable"}}
+      ],
+      "prompt": {"vi":"Thay đổi nào phù hợp?","en":"Which change fits?"},
+      "options": [
+        {"vi":"Đổi process ID R2 thành 10, giữ area 1","en":"Change R2 process ID to 10, keep area 1"},
+        {"vi":"Chuyển cổng R2 vào area 0 trong process 20","en":"Move R2's interface to area 0 in process 20"},
+        {"vi":"Đặt cùng router ID","en":"Use the same router ID"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Process ID mang ý nghĩa cục bộ. Trên R2 lab, dùng ipv6 ospf 20 area 0, rồi kiểm tra show ipv6 ospf neighbor, show ipv6 route ospf và ping đích IPv6.","en":"Process IDs are local. On lab R2, apply ipv6 ospf 20 area 0, then check show ipv6 ospf neighbor, show ipv6 route ospf, and ping an IPv6 destination."}
+    },
+    "dhcp": {
+      "objective": "v1.1 4.6 · v2.0 1.7",
+      "flow": [
+        {"vi":"Discover","en":"Discover"},
+        {"vi":"DHCP relay","en":"DHCP relay"},
+        {"vi":"ACK","en":"ACK"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Client VLAN 20","en":"Client VLAN 20"},"value":{"vi":"Discover, không có Offer","en":"Discover, no Offer"}},
+        {"label":{"vi":"SVI VLAN 20","en":"SVI VLAN 20"},"value":{"vi":"192.0.2.1/24 · helper = none","en":"192.0.2.1/24 · helper = none"}},
+        {"label":{"vi":"Server subnet khác","en":"Server on remote subnet"},"value":{"vi":"198.51.100.10 · scope 192.0.2.0/24, còn IP","en":"198.51.100.10 · scope 192.0.2.0/24, addresses available"}}
+      ],
+      "prompt": {"vi":"Cấu hình relay ở đâu?","en":"Where should the relay go?"},
+      "options": [
+        {"vi":"Máy khách","en":"Client"},
+        {"vi":"Uplink Internet","en":"Internet uplink"},
+        {"vi":"SVI VLAN 20 hướng máy khách","en":"Client-facing VLAN 20 SVI"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Trên SVI lab, đặt ip helper-address 198.51.100.10. Kiểm tra định tuyến hai chiều, đủ DORA, địa chỉ IP, mask, gateway và lease.","en":"On the lab SVI, set ip helper-address 198.51.100.10. Verify routing both ways, DORA, address, mask, gateway and lease."}
+    },
+    "troubleshooting": {
+      "objective": "v2.0 2.4",
+      "flow": [
+        {"vi":"Đọc ARP","en":"Inspect ARP"},
+        {"vi":"So bảng VLAN","en":"Compare VLANs"},
+        {"vi":"Kiểm tra ping","en":"Retest ping"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Host A","en":"Host A"},"value":{"vi":"192.0.2.11/24 → ARP who-has 192.0.2.22 · no reply","en":"192.0.2.11/24 → ARP who-has 192.0.2.22 · no reply"}},
+        {"label":{"vi":"SW1 Gi0/1 (A)","en":"SW1 Gi0/1 (A)"},"value":{"vi":"up · access VLAN 20","en":"up · access VLAN 20"}},
+        {"label":{"vi":"SW1 Gi0/2 (B)","en":"SW1 Gi0/2 (B)"},"value":{"vi":"up · access VLAN 30","en":"up · access VLAN 30"}}
+      ],
+      "prompt": {"vi":"Hai máy phải ở VLAN 20. Bước nào hợp lý?","en":"Both hosts belong in VLAN 20. What should you do?"},
+      "options": [
+        {"vi":"Gán Gi0/2 vào VLAN 20 rồi thử ARP và ping","en":"Put Gi0/2 in VLAN 20, then retest ARP and ping"},
+        {"vi":"Đổi mask sang /16","en":"Change the mask to /16"},
+        {"vi":"Thêm default route ở router","en":"Add a router default route"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Kiểm tra show interfaces switchport và show mac address-table vlan 20. ARP không đi qua ranh giới VLAN. Sau khi sửa cổng lab, xác nhận ARP reply và ICMP reply.","en":"Check show interfaces switchport and show mac address-table vlan 20. ARP does not cross VLAN boundaries. Verify ARP and ICMP replies after correcting the lab port."}
+    }
+  },
+  "security": {
+    "sy0801-1-1": {
+      "objective": "1.1",
+      "flow": [
+        {"vi":"Xếp kiểm soát","en":"Layer controls"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Hồ sơ nhạy cảm","en":"Sensitive records"},"value":{"vi":"Firewall deny; SIEM alert; IR playbook","en":"Firewall deny; SIEM alert; IR playbook"}}
+      ],
+      "prompt": {"vi":"Phân loại ba biện pháp.","en":"Classify the three safeguards."},
+      "options": [
+        {"vi":"Mã hóa → sao lưu → kiểm toán","en":"Encrypt → back up → audit"},
+        {"vi":"Cả ba chỉ phát hiện","en":"All three detect only"},
+        {"vi":"Ngăn ngừa → phát hiện → hướng dẫn xử lý","en":"Prevent → detect → guide response"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Rule chặn ngăn truy cập. SIEM báo sự kiện. Playbook hướng dẫn xử lý.","en":"The rule prevents access, SIEM detects events, and the playbook guides response."}
+    },
+    "sy0801-1-2": {
+      "objective": "1.2",
+      "flow": [
+        {"vi":"Thay đổi có kiểm chứng","en":"Verify changes"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Bản triển khai 21:00","en":"21:00 deployment"},"value":{"vi":"Login test 12/12 → 0/12; rollback tested","en":"Login test 12/12 → 0/12; rollback tested"}}
+      ],
+      "prompt": {"vi":"Nên làm gì khi chạm ngưỡng quay lui?","en":"What action follows the rollback threshold?"},
+      "options": [
+        {"vi":"Kích hoạt rollback đã duyệt và chạy lại test","en":"Use approved rollback and rerun tests"},
+        {"vi":"Mở thêm quyền tùy ý","en":"Widen permissions ad hoc"},
+        {"vi":"Chờ đến hết ca","en":"Wait until shift ends"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Quay lui, xác nhận đăng nhập được khôi phục và lưu kết quả ticket.","en":"Roll back, verify sign-in recovery, and record test outcomes."}
+    },
+    "sy0801-1-3": {
+      "objective": "1.3",
+      "flow": [
+        {"vi":"Kiểm tra chứng thư","en":"Verify certificates"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Portal nội bộ","en":"Internal portal"},"value":{"vi":"TLS certificate: revoked · hostname matches","en":"TLS certificate: revoked · hostname matches"}}
+      ],
+      "prompt": {"vi":"Đâu là quyết định xác minh phù hợp?","en":"What is the appropriate verification decision?"},
+      "options": [
+        {"vi":"Tắt kiểm tra trạng thái","en":"Disable revocation checks"},
+        {"vi":"Dừng tin cậy chứng thư, thay mới và xác minh chuỗi, tên máy, trạng thái","en":"Reject it, replace it, then validate chain, hostname and status"},
+        {"vi":"Chấp nhận vì tên máy khớp","en":"Accept because hostname matches"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Tên máy khớp là một điều kiện. Trạng thái thu hồi khiến chứng thư không còn đáng tin.","en":"Hostname matching is one check. Revocation invalidates trust in the certificate."}
+    },
+    "sy0801-2-1": {
+      "objective": "2.1",
+      "flow": [
+        {"vi":"Ưu tiên có bối cảnh","en":"Prioritize with context"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Cùng CVSS","en":"Same CVSS"},"value":{"vi":"A: private, access limited · B: public critical service · credible exploitation report","en":"A: private, access limited · B: public critical service · credible exploitation report"}}
+      ],
+      "prompt": {"vi":"Yếu tố nào đưa B lên trước?","en":"What moves B up the queue?"},
+      "options": [
+        {"vi":"Mức phơi lộ, tài sản trọng yếu và độ tin cậy của tình báo","en":"Exposure, criticality and reliable threat intelligence"},
+        {"vi":"Chỉ mã CVE mới hơn","en":"Only the newer CVE number"},
+        {"vi":"Tên dịch vụ ngắn hơn","en":"Shorter service name"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"CVE định danh, CVSS mô tả mức nghiêm trọng kỹ thuật. Bối cảnh giúp quyết định ưu tiên thực tế.","en":"CVE identifies the issue and CVSS describes technical severity. Context determines practical priority."}
+    },
+    "sy0801-2-2": {
+      "objective": "2.2",
+      "flow": [
+        {"vi":"Đánh giá động cơ","en":"Assess motivation"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Dấu vết nội bộ","en":"Internal evidence"},"value":{"vi":"Employee account · 200 reports exported · pending change ticket","en":"Employee account · 200 reports exported · pending change ticket"}}
+      ],
+      "prompt": {"vi":"Bạn kết luận gì từ tài khoản và lượt tải?","en":"What can you conclude?"},
+      "options": [
+        {"vi":"Bỏ qua vì tài khoản hợp lệ","en":"Ignore it because the account is valid"},
+        {"vi":"Chưa xác định động cơ, cần đối chiếu ticket và danh tính","en":"Intent is unknown; verify the ticket and identity"},
+        {"vi":"Chắc chắn là gián điệp","en":"It is definitely espionage"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Tài khoản hợp lệ vẫn có thể bị dùng sai hoặc bị chiếm. Đối chiếu phạm vi công việc và log định danh.","en":"Legitimate accounts can be misused or compromised. Verify job scope and identity logs."}
+    },
+    "sy0801-2-3": {
+      "objective": "2.3",
+      "flow": [
+        {"vi":"Phân loại đường tiếp cận","en":"Classify vectors"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Ba nguồn báo cáo","en":"Three reports"},"value":{"vi":"A: QR on poster · B: maintenance via VPN · C: unexpected supplier update","en":"A: QR on poster · B: maintenance via VPN · C: unexpected supplier update"}}
+      ],
+      "prompt": {"vi":"Ghép đường tiếp cận cho A, B, C.","en":"Match each report to its delivery vector."},
+      "options": [
+        {"vi":"Thiết bị đầu cuối → hình ảnh → vị trí vật lý","en":"Endpoint → image → physical"},
+        {"vi":"Chuỗi cung ứng → hình ảnh → tín hiệu RF","en":"Supply chain → image → radio signal"},
+        {"vi":"Hình ảnh → truy cập từ xa → chuỗi cung ứng","en":"Image → remote access → supply chain"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"QR thuộc nhóm hình ảnh, VPN thuộc truy cập từ xa, cập nhật bên thứ ba thuộc chuỗi cung ứng. Xác minh từng kênh bằng hồ sơ được duyệt.","en":"QR is image-based, VPN is remote access, and third-party updates are supply-chain delivery. Verify each with approved records."}
+    },
+    "sy0801-2-4": {
+      "objective": "2.4",
+      "flow": [
+        {"vi":"Xếp lỗi và mức phơi lộ","en":"Classify weakness and exposure"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Kho tài liệu mẫu","en":"Sample document storage"},"value":{"vi":"Object storage: public read · credentials stale · data classified internal","en":"Object storage: public read · credentials stale · data classified internal"}}
+      ],
+      "prompt": {"vi":"Đâu là điểm yếu và bề mặt?","en":"Which weakness and surface are shown?"},
+      "options": [
+        {"vi":"Cấu hình đọc công khai và thông tin xác thực cũ; bề mặt là kho object storage","en":"Public read and stale credentials; object storage is the surface"},
+        {"vi":"Chắc chắn đã có mã độc","en":"Malware is confirmed"},
+        {"vi":"Chỉ là giao thức vật lý","en":"It is solely a physical protocol"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Giới hạn quyền đọc, thu hồi định danh cũ theo quy trình và kiểm tra quyền với tài khoản được và không được phép. Chưa có chứng cứ truy cập chỉ từ cấu hình.","en":"Restrict reads, retire stale credentials through the approved process, and test permitted and denied access. Configuration alone does not establish access."}
+    },
+    "sy0801-2-5": {
+      "objective": "2.5",
+      "flow": [
+        {"vi":"Đọc chỉ dấu gian lận","en":"Read fraud indicators"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Thanh toán mẫu","en":"Sample payment"},"value":{"vi":"New bank details · urgent request · sender domain mismatch","en":"New bank details · urgent request · sender domain mismatch"}}
+      ],
+      "prompt": {"vi":"Bước nào phù hợp với bằng chứng?","en":"Which action fits the evidence?"},
+      "options": [
+        {"vi":"Chuyển tiền trước, mở sự cố sau","en":"Pay first, investigate later"},
+        {"vi":"Tạm dừng giao dịch, xác minh liên hệ đã biết và lưu email","en":"Pause payment, verify through a known contact, and retain the email"},
+        {"vi":"Trả lời vào chính chuỗi email để duyệt","en":"Approve by replying in the same thread"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Chênh lệch tên miền và yêu cầu gấp đáng để xác minh ngoài kênh; ghi nguyên văn yêu cầu và kết quả xác minh.","en":"Domain mismatch and urgency warrant out-of-band verification. Preserve the request and verification outcome."}
+    },
+    "sy0801-2-6": {
+      "objective": "2.6",
+      "flow": [
+        {"vi":"Kiểm soát đầu ra AI","en":"Control AI output"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Trợ lý hồ sơ","en":"Records assistant"},"value":{"vi":"Output includes unverified action + personal data","en":"Output includes unverified action + personal data"}}
+      ],
+      "prompt": {"vi":"Cách xử lý an toàn?","en":"What is the safe response?"},
+      "options": [
+        {"vi":"Cho phép tự thực thi ngay","en":"Allow immediate execution"},
+        {"vi":"Lưu bản đầy đủ vào kênh công khai","en":"Log the full record publicly"},
+        {"vi":"Dừng hành động, xác minh nguồn, giới hạn dữ liệu và quyền","en":"Hold the action, verify provenance, and restrict data and permissions"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Giảm dữ liệu đầu vào và bắt buộc người duyệt cho hành động có hệ quả. Kiểm tra lại quyền tool và nhật ký.","en":"Minimize inputs and require approval for consequential actions. Check tool permissions and logging."}
+    },
+    "sy0801-3-1": {
+      "objective": "3.1",
+      "flow": [
+        {"vi":"Phân công trách nhiệm","en":"Assign responsibility"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Lưu trữ cloud","en":"Cloud storage"},"value":{"vi":"Provider manages hardware · customer manages access policies","en":"Provider manages hardware · customer manages access policies"}}
+      ],
+      "prompt": {"vi":"Ai sửa policy dữ liệu của khách?","en":"Who corrects the customer's data policy?"},
+      "options": [
+        {"vi":"Không bên nào chịu trách nhiệm","en":"Neither party"},
+        {"vi":"Đội khách hàng chịu trách nhiệm cấu hình quyền","en":"The customer team owns its access configuration"},
+        {"vi":"Chỉ nhà cung cấp","en":"Only the provider"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Theo mô hình dịch vụ đã nêu, nhà cung cấp bảo vệ hạ tầng và khách hàng chịu trách nhiệm cấu hình quyền dữ liệu.","en":"Under this service model the provider secures infrastructure and the customer owns data access configuration."}
+    },
+    "sy0801-3-2": {
+      "objective": "3.2",
+      "flow": [
+        {"vi":"Kiểm tra phân đoạn","en":"Validate segmentation"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Mạng khách và máy kế toán","en":"Guest and finance networks"},"value":{"vi":"Guest → internet: allowed · Guest → finance: allowed","en":"Guest → internet: allowed · Guest → finance: allowed"}}
+      ],
+      "prompt": {"vi":"Kiểm tra sau thay đổi nào hợp lý?","en":"Which post-change validation is appropriate?"},
+      "options": [
+        {"vi":"Tắt cả mạng khách","en":"Disable guest access entirely"},
+        {"vi":"Mở mọi luồng vào finance","en":"Allow all inbound finance flows"},
+        {"vi":"Chặn khách sang finance, xác minh Internet còn dùng được","en":"Block guest-to-finance and verify internet access remains"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Kiểm thử chính sách cả luồng được phép lẫn bị chặn. Ghi đối chiếu theo vùng và đích.","en":"Verify both allowed and denied flows and record source zones and destinations."}
+    },
+    "sy0801-3-3": {
+      "objective": "3.3",
+      "flow": [
+        {"vi":"Chọn dạng bảo vệ dữ liệu","en":"Protect the data"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Xuất báo cáo cho bên phân tích","en":"Analytics export"},"value":{"vi":"Analysts need trends · no individual identifiers required","en":"Analysts need trends · no individual identifiers required"}}
+      ],
+      "prompt": {"vi":"Biện pháp nào phù hợp?","en":"Which safeguard fits?"},
+      "options": [
+        {"vi":"Xuất dữ liệu đã tổng hợp và giới hạn quyền","en":"Export aggregated data with limited access"},
+        {"vi":"Giữ mã cá nhân rõ trong tệp chia sẻ","en":"Keep readable personal identifiers in the shared file"},
+        {"vi":"Chỉ đổi tên tệp","en":"Rename the file only"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Chia sẻ mức chi tiết tối thiểu, kiểm tra lại dữ liệu đầu ra không còn định danh cần bảo vệ.","en":"Share the minimum detail required and verify protected identifiers are absent."}
+    },
+    "sy0801-3-4": {
+      "objective": "3.4",
+      "flow": [
+        {"vi":"So mốc khôi phục","en":"Compare recovery objectives"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Dịch vụ đặt hàng","en":"Order service"},"value":{"vi":"RPO 15 min · latest restorable checkpoint 60 min before failure","en":"RPO 15 min · latest restorable checkpoint 60 min before failure"}}
+      ],
+      "prompt": {"vi":"Chỉ tiêu nào bị vi phạm?","en":"Which objective is missed?"},
+      "options": [
+        {"vi":"Không vi phạm vì có bản sao","en":"No miss because a backup exists"},
+        {"vi":"RPO, có thể mất 60 phút dữ liệu","en":"RPO, up to 60 minutes of data may be lost"},
+        {"vi":"Chỉ RTO, dù chưa biết thời gian khôi phục","en":"RTO only, though recovery duration is unknown"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Đo khoảng mất dữ liệu khi khôi phục. Chạy restore test và điều chỉnh tần suất backup hoặc replication.","en":"Measure the recovery data gap. Test restoration and adjust backup or replication frequency."}
+    },
+    "sy0801-4-1": {
+      "objective": "4.1",
+      "flow": [
+        {"vi":"Xác minh cấu hình giảm thiểu","en":"Verify mitigation"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Máy trạm quản trị","en":"Administrative workstation"},"value":{"vi":"Managed endpoints policy; one device has outdated build and EDR disabled","en":"Managed endpoints policy; one device has outdated build and EDR disabled"}}
+      ],
+      "prompt": {"vi":"Biện pháp ưu tiên?","en":"What is the priority measure?"},
+      "options": [
+        {"vi":"Bỏ máy ra khỏi danh mục","en":"Remove it from inventory"},
+        {"vi":"Chỉ đổi hình nền cảnh báo","en":"Change the warning wallpaper only"},
+        {"vi":"Giới hạn truy cập, cập nhật và xác minh EDR hoạt động","en":"Restrict access, update and verify EDR is healthy"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Xác minh lại phiên bản, telemetry và việc thiết bị đủ điều kiện truy cập trước khi gỡ hạn chế.","en":"Verify version, telemetry and device eligibility before removing restrictions."}
+    },
+    "sy0801-4-2": {
+      "objective": "4.2",
+      "flow": [
+        {"vi":"Theo dõi vòng đời","en":"Track lifecycle"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Máy chủ ngừng phục vụ","en":"Retired server"},"value":{"vi":"Service off · disk still holds sensitive records · listed as active","en":"Service off · disk still holds sensitive records · listed as active"}}
+      ],
+      "prompt": {"vi":"Sau khi phê duyệt, cần làm gì?","en":"After approval, what should happen?"},
+      "options": [
+        {"vi":"Xử lý dữ liệu theo retention, xác minh xóa và cập nhật inventory","en":"Apply retention, verify sanitization and update inventory"},
+        {"vi":"Chỉ tắt máy","en":"Power it off only"},
+        {"vi":"Cắm lại vào mạng để tránh mất trạng thái","en":"Reconnect it to preserve state"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Chốt mã tài sản, người duyệt, trạng thái lưu giữ hay hủy dữ liệu và bằng chứng xóa trước khi bàn giao.","en":"Record asset ID, approval, retain/dispose decision and sanitization evidence before handoff."}
+    },
+    "sy0801-4-3": {
+      "objective": "4.3",
+      "flow": [
+        {"vi":"Xác minh sau khi vá","en":"Retest remediation"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Hai máy cùng sản phẩm","en":"Two hosts with the same product"},"value":{"vi":"A: approved patch installed · B: version unconfirmed · scans stale","en":"A: approved patch installed · B: version unconfirmed · scans stale"}}
+      ],
+      "prompt": {"vi":"Khi nào đóng finding?","en":"When can the finding close?"},
+      "options": [
+        {"vi":"Khi một máy được vá","en":"As soon as one host is patched"},
+        {"vi":"Sau khi kiểm tra lại phiên bản và finding trên từng máy","en":"After host-by-host version and finding validation"},
+        {"vi":"Khi ticket được gán người xử lý","en":"When the ticket gets an owner"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Thu bản ghi phiên bản và kết quả quét lại, giữ mở máy chưa có bằng chứng.","en":"Collect version evidence and retest results; keep unresolved hosts open."}
+    },
+    "sy0801-4-4": {
+      "objective": "4.4",
+      "flow": [
+        {"vi":"Phân biệt thiếu log","en":"Differentiate missing logs"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Bảng SIEM","en":"SIEM dashboard"},"value":{"vi":"No alerts · agent last seen two days ago","en":"No alerts · agent last seen two days ago"}}
+      ],
+      "prompt": {"vi":"Bạn xác minh gì trước?","en":"What should you check first?"},
+      "options": [
+        {"vi":"Ghi rằng hệ thống không có sự cố","en":"Record that there were no incidents"},
+        {"vi":"Tắt quy tắc cảnh báo","en":"Disable alert rules"},
+        {"vi":"Kết nối agent, ingest và timestamp từ nguồn","en":"Agent connectivity, ingestion and source timestamps"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Sự im lặng khi nguồn mất kết nối chưa phản ánh hoạt động. Gửi sự kiện kiểm thử được duyệt và xác nhận đủ chuỗi thu thập.","en":"Silence from a disconnected source says little about activity. Send an approved test event and verify the ingest chain."}
+    },
+    "sy0801-4-5": {
+      "objective": "4.5",
+      "flow": [
+        {"vi":"Rà quyền theo vai trò","en":"Review role-based access"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Nhân viên chuyển bộ phận","en":"Employee changes departments"},"value":{"vi":"Old role: payroll write · new role: sales read","en":"Old role: payroll write · new role: sales read"}}
+      ],
+      "prompt": {"vi":"Điều chỉnh quyền gì?","en":"What should change?"},
+      "options": [
+        {"vi":"Cấp sales read theo duyệt và thu payroll write","en":"Grant approved sales read and revoke payroll write"},
+        {"vi":"Giữ cả hai để thuận tiện","en":"Keep both for convenience"},
+        {"vi":"Cấp thêm admin khi chuyển","en":"Grant admin during the transition"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Đối chiếu quyền hiệu lực trên từng ứng dụng. Kiểm tra đọc sales được và ghi payroll bị từ chối, lưu vết phê duyệt.","en":"Review effective app permissions. Verify sales read works and payroll write is blocked, and preserve approvals."}
+    },
+    "sy0801-4-6": {
+      "objective": "4.6",
+      "flow": [
+        {"vi":"Đặt giới hạn tự động hóa","en":"Scope automation"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Playbook đóng tài khoản","en":"Account suspension playbook"},"value":{"vi":"One low-confidence alert could suspend 500 accounts","en":"One low-confidence alert could suspend 500 accounts"}}
+      ],
+      "prompt": {"vi":"Điều kiện nào phù hợp?","en":"What guardrail fits?"},
+      "options": [
+        {"vi":"Cho chạy hàng loạt ngay","en":"Run immediately at scale"},
+        {"vi":"Yêu cầu xác nhận, giới hạn tài khoản, thử dry-run và có rollback","en":"Require approval, limit accounts, dry-run and prepare rollback"},
+        {"vi":"Mở rộng quyền để chạy nhanh hơn","en":"Expand privileges to make it faster"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Đặt ngưỡng tin cậy và phạm vi tối đa; ghi quyết định, thử báo cáo tác động và phương án khôi phục.","en":"Set confidence and scope limits, log decisions, and test impact reporting and recovery."}
+    },
+    "sy0801-4-7": {
+      "objective": "4.7",
+      "flow": [
+        {"vi":"Khoanh vùng sự cố","en":"Contain an incident"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Máy trạm bất thường","en":"Suspicious workstation"},"value":{"vi":"EDR alert · host uplink active · logs still available","en":"EDR alert · host uplink active · logs still available"}}
+      ],
+      "prompt": {"vi":"Hành động phù hợp ở giai đoạn khoanh vùng?","en":"What fits the containment phase?"},
+      "options": [
+        {"vi":"Xóa ổ đĩa ngay","en":"Wipe immediately"},
+        {"vi":"Mở rộng kết nối cho cả VLAN","en":"Open access across the VLAN"},
+        {"vi":"Cô lập theo playbook và bảo toàn log","en":"Isolate per playbook and preserve logs"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Cô lập có kiểm soát; lập dòng thời gian, giữ log và xác minh phạm vi trước khi tái kết nối.","en":"Isolate in a controlled way, build a timeline, preserve logs, and verify scope before reconnecting."}
+    },
+    "sy0801-4-8": {
+      "objective": "4.8",
+      "flow": [
+        {"vi":"Ghép dòng thời gian","en":"Build a timeline"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Hai múi giờ","en":"Two time zones"},"value":{"vi":"Firewall 09:00 UTC · endpoint 16:00 UTC+7 · same session ID","en":"Firewall 09:00 UTC · endpoint 16:00 UTC+7 · same session ID"}}
+      ],
+      "prompt": {"vi":"Chuẩn hóa thế nào?","en":"How should the events be normalized?"},
+      "options": [
+        {"vi":"Cả hai là 09:00 UTC nếu đồng hồ chính xác","en":"Both are 09:00 UTC if clocks are accurate"},
+        {"vi":"Endpoint muộn hơn 7 giờ","en":"Endpoint occurred seven hours later"},
+        {"vi":"Đổi log gốc sang giờ địa phương rồi xóa bản gốc","en":"Overwrite the originals in local time"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Giữ giá trị gốc, múi giờ và bản chuẩn hóa. Kiểm tra đồng bộ đồng hồ trước khi kết luận thứ tự.","en":"Retain originals, offsets and normalized values. Check clock sync before inferring order."}
+    },
+    "sy0801-5-1": {
+      "objective": "5.1",
+      "flow": [
+        {"vi":"Xác định văn bản quản trị","en":"Identify governance artifacts"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Quy định quản lý mật khẩu","en":"Password governance"},"value":{"vi":"Policy states goal · standard sets minimum · runbook explains rollout","en":"Policy states goal · standard sets minimum · runbook explains rollout"}}
+      ],
+      "prompt": {"vi":"Độ dài tối thiểu nên nằm ở đâu?","en":"Where should minimum length be stated?"},
+      "options": [
+        {"vi":"Tiêu chuẩn có thể đo được","en":"Measurable standard"},
+        {"vi":"Chỉ trong log triển khai","en":"Deployment log only"},
+        {"vi":"Trong phiếu miễn trừ chung","en":"General exception request"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Chính sách nêu mục tiêu, tiêu chuẩn quy định mức tối thiểu, quy trình mô tả cách áp dụng.","en":"Policy states the goal, the standard gives the minimum, and procedures describe rollout."}
+    },
+    "sy0801-5-2": {
+      "objective": "5.2",
+      "flow": [
+        {"vi":"Theo dõi rủi ro còn lại","en":"Track residual risk"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Hệ thống phụ thuộc cũ","en":"Legacy dependency"},"value":{"vi":"Compensating segmentation · vendor fix next quarter","en":"Compensating segmentation · vendor fix next quarter"}}
+      ],
+      "prompt": {"vi":"Ghi gì trong sổ rủi ro?","en":"What belongs in the risk register?"},
+      "options": [
+        {"vi":"Chỉ tên nhà cung cấp","en":"Supplier name only"},
+        {"vi":"Chủ sở hữu, rủi ro còn lại, biện pháp và ngày rà lại","en":"Owner, residual risk, mitigation and review date"},
+        {"vi":"Chỉ nhãn đã khắc phục","en":"A resolved label only"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Đánh giá ảnh hưởng còn tồn tại sau phân đoạn, ghi người có thẩm quyền chấp nhận và ngày xem xét lại.","en":"Assess remaining exposure after segmentation, record who can accept it and set a review date."}
+    },
+    "sy0801-5-3": {
+      "objective": "5.3",
+      "flow": [
+        {"vi":"Thẩm định nhà cung cấp","en":"Assess a supplier"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Dịch vụ SaaS","en":"SaaS service"},"value":{"vi":"Subprocessor hosts customer data · no incident notice window noted","en":"Subprocessor hosts customer data · no incident notice window noted"}}
+      ],
+      "prompt": {"vi":"Yêu cầu gì trước khi phê duyệt?","en":"What should be requested before approval?"},
+      "options": [
+        {"vi":"Chỉ mẫu giao diện","en":"A UI screenshot only"},
+        {"vi":"Giả định mọi bên có cùng tiêu chuẩn","en":"Assume every party uses the same controls"},
+        {"vi":"Danh sách bên xử lý phụ, vị trí và điều khoản thông báo sự cố","en":"Subprocessors, locations and notification terms"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Xác minh phạm vi hợp đồng, bằng chứng kiểm soát và quy trình khi chấm dứt dịch vụ.","en":"Verify contractual scope, control evidence and the service exit process."}
+    },
+    "sy0801-5-4": {
+      "objective": "5.4",
+      "flow": [
+        {"vi":"Theo dõi yêu cầu riêng tư","en":"Track privacy requirements"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Dữ liệu cá nhân mẫu","en":"Sample personal data"},"value":{"vi":"Retention requirement approved · no control owner assigned","en":"Retention requirement approved · no control owner assigned"}}
+      ],
+      "prompt": {"vi":"Tạo đầu ra nào?","en":"What artifact should you create?"},
+      "options": [
+        {"vi":"Ma trận yêu cầu → kiểm soát → chủ sở hữu → bằng chứng","en":"Requirement → control → owner → evidence matrix"},
+        {"vi":"Chỉ ảnh trang cài đặt","en":"A settings screenshot only"},
+        {"vi":"Chỉ danh sách nhân sự","en":"A staff list only"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Xác định căn cứ áp dụng theo nội bộ, liên kết biện pháp lưu/xóa, chủ sở hữu và lịch kiểm chứng.","en":"Record applicability, retention/deletion controls, ownership and validation schedule."}
+    },
+    "sy0801-5-5": {
+      "objective": "5.5",
+      "flow": [
+        {"vi":"Đóng finding kiểm toán","en":"Close an audit finding"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Mẫu cấp quyền","en":"Access approval sample"},"value":{"vi":"Original sample: 4/10 missing approvals · ticket marked fixed","en":"Original sample: 4/10 missing approvals · ticket marked fixed"}}
+      ],
+      "prompt": {"vi":"Bằng chứng đóng phù hợp?","en":"What evidence supports closure?"},
+      "options": [
+        {"vi":"Lời hứa cập nhật năm sau","en":"A promise to update next year"},
+        {"vi":"Mẫu sau sửa có phê duyệt hợp lệ và kiểm thử lại","en":"A valid post-fix approval sample and retest"},
+        {"vi":"Trạng thái ticket là đủ","en":"Ticket status alone"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Lưu tiêu chí, mẫu trước/sau, kết quả kiểm tra lại và người xác nhận.","en":"Record criteria, before/after samples, retest results and the verifier."}
+    },
+    "sy0801-5-6": {
+      "objective": "5.6",
+      "flow": [
+        {"vi":"Đo hiệu quả đào tạo","en":"Measure training impact"},
+        {"vi":"Đối chiếu bằng chứng","en":"Compare evidence"},
+        {"vi":"Xác minh quyết định","en":"Validate decision"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Đào tạo phishing","en":"Phishing awareness"},"value":{"vi":"100% completed · median report time 9 hours","en":"100% completed · median report time 9 hours"}}
+      ],
+      "prompt": {"vi":"Đo thêm gì để biết hành vi cải thiện?","en":"What measures behavioral improvement?"},
+      "options": [
+        {"vi":"Số slide đã xem","en":"Slide views only"},
+        {"vi":"Chỉ tỷ lệ hoàn tất","en":"Completion percentage alone"},
+        {"vi":"Tỷ lệ và thời gian báo cáo chính xác trong diễn tập được duyệt","en":"Correct reporting rate and time in an approved exercise"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Dùng bài diễn tập được duyệt, so số lần báo đúng và thời gian báo. Đánh giá theo vai trò và ưu tiên hỗ trợ.","en":"Use approved exercises to compare timely and accurate reports. Evaluate by role and target support."}
+    }
+  },
+  "networkplus": {
+    "topic-10": {
+      "objective": "5.2",
+      "flow": [
+        {"vi":"So mức tăng CRC","en":"Compare CRC deltas"},
+        {"vi":"Thử cáp tốt","en":"Swap in known-good cable"},
+        {"vi":"Đo lại","en":"Remeasure"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Gi0/8 09:00","en":"Gi0/8 09:00"},"value":{"vi":"CRC 14 · up/up","en":"CRC 14 · up/up"}},
+        {"label":{"vi":"Gi0/8 09:05","en":"Gi0/8 09:05"},"value":{"vi":"CRC 214 · mất gói","en":"CRC 214 · packet loss"}}
+      ],
+      "prompt": {"vi":"Thử nghiệm nào giúp khoanh vùng cáp?","en":"Which test helps isolate cabling?"},
+      "options": [
+        {"vi":"Đổi DNS","en":"Change DNS"},
+        {"vi":"Đổi dây tốt đã biết rồi đo CRC dưới tải tương tự","en":"Use a known-good cable and compare CRC under similar load"},
+        {"vi":"Kết luận cổng tốt vì đang up","en":"Declare the port healthy because it is up"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"Đo số lỗi mới trong cùng khoảng thời gian và thử ping. Nếu lỗi vẫn tăng, đối chiếu đầu nối, phần cứng cổng và duplex.","en":"Compare new errors over the same interval and test ping. If they persist, inspect terminations, port hardware and duplex."}
+    },
+    "topic-1": {
+      "objective": "5.2",
+      "flow": [
+        {"vi":"Đọc ngân sách","en":"Check budget"},
+        {"vi":"So công suất","en":"Compare demand"},
+        {"vi":"Kiểm tra AP","en":"Verify AP"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Nguồn switch","en":"Switch power"},"value":{"vi":"120 W total · 108 W allocated","en":"120 W total · 108 W allocated"}},
+        {"label":{"vi":"AP mới","en":"New AP"},"value":{"vi":"25 W requested · power denied · chuẩn tương thích","en":"25 W requested · power denied · standard compatible"}}
+      ],
+      "prompt": {"vi":"Nguyên nhân hợp lý nhất là gì?","en":"What is the most likely cause?"},
+      "options": [
+        {"vi":"Sai VLAN","en":"Wrong VLAN"},
+        {"vi":"Lỗi DNS","en":"DNS failure"},
+        {"vi":"Còn 12 W, thấp hơn 25 W","en":"12 W remains, less than 25 W"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Phân bổ lại nguồn trong lab hoặc dùng PSE phù hợp, rồi kiểm tra công suất cấp, AP khởi động và máy khách kết nối.","en":"Reallocate lab power or use a suitable PSE, then verify power allocation, AP startup and client attachment."}
+    },
+    "topic-7": {
+      "objective": "5.4",
+      "flow": [
+        {"vi":"Đo RF","en":"Measure RF"},
+        {"vi":"So kênh","en":"Compare channels"},
+        {"vi":"Đo lại retries","en":"Retest retries"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Khu vực","en":"Area"},"value":{"vi":"AP-A / AP-B · 2.4 GHz · channel 1 · 20 MHz","en":"AP-A / AP-B · 2.4 GHz · channel 1 · 20 MHz"}},
+        {"label":{"vi":"Giờ cao điểm","en":"Busy hour"},"value":{"vi":"RSSI −51 dBm · utilization 92% · retries 31%","en":"RSSI −51 dBm · utilization 92% · retries 31%"}},
+        {"label":{"vi":"Khảo sát","en":"Survey"},"value":{"vi":"Kênh 6 ít tải","en":"Channel 6 lightly loaded"}}
+      ],
+      "prompt": {"vi":"Thử gì trước?","en":"What should you try first?"},
+      "options": [
+        {"vi":"Chuyển một AP sang kênh 6 và đo lại","en":"Move one AP to channel 6 and remeasure"},
+        {"vi":"Tăng công suất cả hai AP tối đa","en":"Maximize both AP transmit powers"},
+        {"vi":"Đổi DNS","en":"Change DNS"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"RSSI tốt nhưng tải kênh cao gợi ý tranh chấp. Giữ độ rộng kênh và so utilization, retry, throughput trước và sau trong điều kiện tải tương tự.","en":"Good RSSI and high utilization suggest contention. Keep channel width unchanged and compare utilization, retries, and throughput under comparable load."}
+    },
+    "topic-8": {
+      "objective": "3.1, 5.3, 5.5",
+      "flow": [
+        {"vi":"Ping IP","en":"Ping address"},
+        {"vi":"Thử DNS","en":"Test DNS"},
+        {"vi":"Khôi phục baseline","en":"Restore baseline"}
+      ],
+      "evidence": [
+        {"label":{"vi":"ping 192.0.2.20","en":"ping 192.0.2.20"},"value":{"vi":"4/4 replies","en":"4/4 replies"}},
+        {"label":{"vi":"DNS client","en":"DNS client"},"value":{"vi":"192.0.2.50 timeout","en":"192.0.2.50 timeout"}},
+        {"label":{"vi":"Đối chứng","en":"Control"},"value":{"vi":"nslookup app.lab.example 192.0.2.53 → 192.0.2.20","en":"nslookup app.lab.example 192.0.2.53 → 192.0.2.20"}}
+      ],
+      "prompt": {"vi":"DNS chuẩn là .53. Hành động nào phù hợp?","en":"Approved DNS is .53. What action fits?"},
+      "options": [
+        {"vi":"Đổi IP máy chủ","en":"Change the server address"},
+        {"vi":"Khôi phục DNS chuẩn, xác minh phân giải và truy cập","en":"Restore approved DNS and verify resolution and access"},
+        {"vi":"Thay cáp vì ping thành công","en":"Replace cabling because ping succeeds"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"IP đã thông. Xác minh cài đặt client/DHCP, truy vấn A bằng bộ phân giải mặc định, mở ứng dụng theo tên và ghi lại kết quả.","en":"IP reachability works. Verify client/DHCP settings, query A through the default resolver, open the app by name, and record results."}
+    }
+  },
+  "cysa": {
+    "topic-4": {
+      "objective": "1.2, 1.3",
+      "flow": [
+        {"vi":"Chuẩn hóa giờ","en":"Normalize timestamps"},
+        {"vi":"Ghép nguồn","en":"Correlate sources"},
+        {"vi":"Quyết định ưu tiên","en":"Set priority"}
+      ],
+      "evidence": [
+        {"label":{"vi":"09:12 UTC · IdP","en":"09:12 UTC · IdP"},"value":{"vi":"U17 new device","en":"U17 new device"}},
+        {"label":{"vi":"09:14 UTC · EDR","en":"09:14 UTC · EDR"},"value":{"vi":"M21 của U17 · tiến trình bất thường","en":"U17's M21 · unusual process"}},
+        {"label":{"vi":"09:17 UTC · Proxy","en":"09:17 UTC · Proxy"},"value":{"vi":"M21 → unknown destination · 480 MB","en":"M21 → unknown destination · 480 MB"}}
+      ],
+      "prompt": {"vi":"Kết luận nào hợp lý?","en":"What conclusion fits?"},
+      "options": [
+        {"vi":"Đóng vì chưa biết nội dung","en":"Close because content is unknown"},
+        {"vi":"Xác nhận đã lộ hồ sơ khách hàng","en":"Confirm customer data was stolen"},
+        {"vi":"Tăng ưu tiên, giữ log và xác minh dữ liệu, phạm vi","en":"Escalate, preserve logs, and verify contents and scope"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Ba nguồn làm tăng mức nghi ngờ. Dung lượng truyền chưa xác nhận được nội dung. Ghi khóa liên kết, giờ UTC và xem xét khoanh vùng theo playbook.","en":"Three sources raise suspicion. Byte count does not confirm the contents. Record correlation keys and UTC times, and assess containment using the playbook."}
+    },
+    "topic-5": {
+      "objective": "1.3",
+      "flow": [
+        {"vi":"Đọc SYN","en":"Inspect SYN"},
+        {"vi":"Đọc phản hồi","en":"Read the reply"},
+        {"vi":"Đối chiếu log","en":"Check service logs"}
+      ],
+      "evidence": [
+        {"label":{"vi":"10:00:00.001","en":"10:00:00.001"},"value":{"vi":"192.0.2.17 → 198.51.100.9:443 · SYN","en":"192.0.2.17 → 198.51.100.9:443 · SYN"}},
+        {"label":{"vi":"10:00:00.006","en":"10:00:00.006"},"value":{"vi":"198.51.100.9:443 → 192.0.2.17 · RST,ACK","en":"198.51.100.9:443 → 192.0.2.17 · RST,ACK"}}
+      ],
+      "prompt": {"vi":"Có thể xác nhận gì từ hai gói?","en":"What do these packets establish?"},
+      "options": [
+        {"vi":"Có lần thử TCP bị từ chối trước khi thiết lập phiên","en":"A TCP attempt was refused before a session was established"},
+        {"vi":"Dữ liệu đã được truyền qua HTTPS","en":"Data was sent over HTTPS"},
+        {"vi":"Cả hai máy đều nhiễm mã độc","en":"Both hosts are infected"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"RST,ACK phản hồi SYN trước khi bắt tay hoàn thành. Đối chiếu hướng và thời gian với log, kiểm tra riêng xem có phiên khác đã thành công hay không.","en":"RST,ACK answers the SYN before the handshake completes. Compare direction and time with logs and separately check whether any other sessions succeeded."}
+    },
+    "topic-6": {
+      "objective": "2.2, 2.3",
+      "flow": [
+        {"vi":"Đọc điểm","en":"Read severity"},
+        {"vi":"Xét bối cảnh","en":"Assess context"},
+        {"vi":"Gán deadline","en":"Assign deadlines"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Finding A","en":"Finding A"},"value":{"vi":"CVSS 9.8 · isolated · compensating control verified","en":"CVSS 9.8 · isolated · compensating control verified"}},
+        {"label":{"vi":"Finding B","en":"Finding B"},"value":{"vi":"CVSS 8.1 · public critical service · reported active exploitation","en":"CVSS 8.1 · public critical service · reported active exploitation"}}
+      ],
+      "prompt": {"vi":"Mục nào trước?","en":"Which goes first?"},
+      "options": [
+        {"vi":"A vì CVSS luôn quyết định","en":"A because CVSS always decides"},
+        {"vi":"B, rồi theo dõi A theo lịch","en":"B, then track A on its own schedule"},
+        {"vi":"B và bỏ qua A vĩnh viễn","en":"B and ignore A indefinitely"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"B có đường tiếp cận thực tế và ảnh hưởng nghiệp vụ lớn. Xác minh phiên bản, gán chủ xử lý, kiểm tra bản vá hoặc biện pháp giảm thiểu và theo dõi A.","en":"B is reachable and business-critical. Verify affected versions, assign ownership, confirm patch or mitigation, and keep A tracked."}
+    },
+    "topic-8": {
+      "objective": "4.1, 4.2",
+      "flow": [
+        {"vi":"Tách dữ kiện và giả thuyết","en":"Separate facts and hypotheses"},
+        {"vi":"Viết theo người đọc","en":"Tailor the report"},
+        {"vi":"Chốt lần kiểm tra tới","en":"Set next validation"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Đã xác nhận","en":"Confirmed"},"value":{"vi":"Endpoint isolated · SIEM logs preserved","en":"Endpoint isolated · SIEM logs preserved"}},
+        {"label":{"vi":"Chưa rõ","en":"Unknown"},"value":{"vi":"Dữ liệu có rời hệ thống hay không","en":"Whether data left the environment"}},
+        {"label":{"vi":"Mốc tới","en":"Next update"},"value":{"vi":"12:00 UTC","en":"12:00 UTC"}}
+      ],
+      "prompt": {"vi":"Báo cáo gì?","en":"How should you report it?"},
+      "options": [
+        {"vi":"Khẳng định đã mất dữ liệu","en":"Assert data was stolen"},
+        {"vi":"Chỉ gửi ảnh màn hình cho quản lý","en":"Send leadership only a screenshot"},
+        {"vi":"Báo trạng thái, điều chưa rõ và giờ cập nhật; gửi kỹ thuật bằng chứng và bước xác minh","en":"Report status, uncertainty and update time; send responders evidence and validation steps"}
+      ],
+      "correct": 2,
+      "answer": {"vi":"Quản lý cần tác động và quyết định. Người xử lý cần tài sản, mốc UTC, log gốc, phạm vi và kiểm tra tiếp theo.","en":"Leadership needs impact and decisions. Responders need assets, UTC timestamps, raw evidence, scope and next checks."}
+    }
+  },
+  "clickhouse": {
+    "topic-5": {
+      "objective": "Materialized views",
+      "flow": [
+        {"vi":"Nạp cũ","en":"Existing rows"},
+        {"vi":"Tạo view","en":"Create view"},
+        {"vi":"Nạp mới","en":"New insert"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Trước khi tạo view","en":"Before view creation"},"value":{"vi":"events · tenant 7 · 12:00 · 4 rows","en":"events · tenant 7 · 12:00 · 4 rows"}},
+        {"label":{"vi":"Sau khi tạo view","en":"After view creation"},"value":{"vi":"INSERT · tenant 7 · 12:00 · 3 rows","en":"INSERT · tenant 7 · 12:00 · 3 rows"}}
+      ],
+      "prompt": {"vi":"Bảng tổng hợp đọc được bao nhiêu lượt nếu chưa nạp bù?","en":"What is the rollup count without a backfill?"},
+      "options": [
+        {"vi":"7 lượt","en":"7 events"},
+        {"vi":"3 lượt","en":"3 events"},
+        {"vi":"4 lượt","en":"4 events"}
+      ],
+      "correct": 1,
+      "answer": {"vi":"View gia tăng xử lý 3 dòng mới. Đặt mốc nạp bù rõ ràng để cộng 4 dòng cũ đúng một lần, rồi đối chiếu với nguồn.","en":"The incremental view consumes the 3 new rows. Set a clear backfill boundary to count the 4 older rows once, then reconcile with the source."}
+    },
+    "topic-9": {
+      "objective": "Hands-on capstone",
+      "flow": [
+        {"vi":"Đọc dữ liệu mới","en":"Read fresh input"},
+        {"vi":"Tổng hợp","en":"Aggregate"},
+        {"vi":"Đối chiếu","en":"Reconcile"}
+      ],
+      "evidence": [
+        {"label":{"vi":"Tenant 8 · 10:00 UTC","en":"Tenant 8 · 10:00 UTC"},"value":{"vi":"30 ms, 60 ms, 90 ms","en":"30 ms, 60 ms, 90 ms"}},
+        {"label":{"vi":"Tenant 8 · 10:01 UTC","en":"Tenant 8 · 10:01 UTC"},"value":{"vi":"100 ms, 140 ms","en":"100 ms, 140 ms"}},
+        {"label":{"vi":"Yêu cầu","en":"Requirement"},"value":{"vi":"Số lượt và độ trễ trung bình từng phút","en":"Count and average latency per minute"}}
+      ],
+      "prompt": {"vi":"Báo cáo nào khớp?","en":"Which report matches?"},
+      "options": [
+        {"vi":"10:00 → (3, 60); 10:01 → (2, 120)","en":"10:00 → (3, 60); 10:01 → (2, 120)"},
+        {"vi":"10:00 → (3, 180); 10:01 → (2, 240)","en":"10:00 → (3, 180); 10:01 → (2, 240)"},
+        {"vi":"10:00 → (2, 60); 10:01 → (3, 120)","en":"10:00 → (2, 60); 10:01 → (3, 120)"}
+      ],
+      "correct": 0,
+      "answer": {"vi":"Thử lại trên bảng lab riêng với toStartOfMinute, count và avg; kiểm tra tổng 5 dòng trước và sau khi gom. Thay một giá trị và dự đoán lại trước khi chạy.","en":"Repeat in a separate lab table with toStartOfMinute, count and avg. Reconcile all five rows before and after grouping, then change an input and predict again."}
+    }
+  }
+}

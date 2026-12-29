@@ -1,0 +1,524 @@
+{
+  "id": "clickhouse",
+  "code": "Certified Developer",
+  "name": "ClickHouse Certified Developer",
+  "vendor": "ClickHouse",
+  "category": "Data",
+  "level": {
+    "vi": "Trung cấp",
+    "en": "Intermediate"
+  },
+  "symbol": "CH",
+  "color": "#6b5200",
+  "bg": "#fff4bf",
+  "desc": {
+    "vi": "Luyện thi thực hành bằng clickhouse-client. Mô hình dữ liệu, nạp tệp, truy vấn phân tích, tối ưu, xóa và cập nhật. Đề chính thức làm trên ClickHouse trong 120 phút bằng tiếng Anh.",
+    "en": "Hands-on preparation using clickhouse-client. Practice modeling, file ingestion, analytics, optimization, deletes, and updates. The official English exam runs for 120 minutes on ClickHouse."
+  },
+  "source": "https://clickhouse.com/learn/certification",
+  "lessons": [
+    {
+      "chapter": {
+        "vi": "1. Mô hình dữ liệu",
+        "en": "1. Data modeling"
+      },
+      "title": {
+        "vi": "Tạo bảng MergeTree cho sự kiện",
+        "en": "Create a MergeTree events table"
+      },
+      "body": {
+        "vi": "ClickHouse lưu từng cột riêng và phù hợp với việc đọc vài cột trên nhiều dòng. MergeTree sắp xếp dữ liệu bên trong từng part theo ORDER BY. Chỉ mục chính thưa giúp bỏ qua các granule theo tiền tố khóa. Khóa chính không ép duy nhất. Dùng LowCardinality cho nhãn ít giá trị, UInt32 cho mã dương và DateTime với múi giờ rõ ràng. Chọn phân vùng theo nhu cầu quản lý dữ liệu, tránh dùng mã khách hàng làm phân vùng nếu có nhiều khách.",
+        "en": "ClickHouse stores columns independently and suits workloads that read a few columns across many rows. MergeTree sorts within each part by ORDER BY. Its sparse primary index can skip granules using a key prefix. The key does not enforce uniqueness. Use LowCardinality for repeating labels, UInt32 for positive IDs, and DateTime with an explicit timezone. Partition for data management, avoiding one partition per customer at high cardinality."
+      },
+      "task": {
+        "vi": "Khởi động ClickHouse thử nghiệm với Docker. Chạy hai lệnh dưới đây rồi dùng clickhouse-client cho toàn bộ khóa. Tạo database certhub_ch_lab và bảng events có mã khách UInt32, thời điểm UTC, tên sự kiện và độ trễ không âm. Truy vấn chính lọc khách trước rồi lọc theo thời gian. Dùng database riêng cho lab và giữ container đang chạy giữa các bài.\ndocker run -d --name certhub-clickhouse-lab clickhouse/clickhouse-server:25.8\ndocker exec -it certhub-clickhouse-lab clickhouse-client",
+        "en": "Start a disposable ClickHouse instance with Docker. Run the commands below and use clickhouse-client throughout. Create database certhub_ch_lab and an events table with a UInt32 tenant ID, UTC timestamp, event name, and non-negative latency. The main query filters tenant first and then time. Use this dedicated lab database and keep the container running between lessons.\ndocker run -d --name certhub-clickhouse-lab clickhouse/clickhouse-server:25.8\ndocker exec -it certhub-clickhouse-lab clickhouse-client"
+      },
+      "answer": {
+        "vi": "CREATE DATABASE IF NOT EXISTS certhub_ch_lab;\nUSE certhub_ch_lab;\nCREATE TABLE events (tenant_id UInt32, ts DateTime('UTC'), event LowCardinality(String), ms UInt32) ENGINE = MergeTree ORDER BY (tenant_id, ts);\nSHOW CREATE TABLE events;\nKiểm tra engine, thứ tự khóa và kiểu từng cột. Chạy lại USE khi mở phiên CLI mới.",
+        "en": "CREATE DATABASE IF NOT EXISTS certhub_ch_lab;\nUSE certhub_ch_lab;\nCREATE TABLE events (tenant_id UInt32, ts DateTime('UTC'), event LowCardinality(String), ms UInt32) ENGINE = MergeTree ORDER BY (tenant_id, ts);\nSHOW CREATE TABLE events;\nVerify the engine, key order and column types. Repeat USE in any new CLI session."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "1. Mô hình dữ liệu",
+        "en": "1. Data modeling"
+      },
+      "title": {
+        "vi": "Tạo và truy vấn Dictionary",
+        "en": "Create and query a Dictionary"
+      },
+      "body": {
+        "vi": "Dictionary giữ ánh xạ theo khóa và phù hợp cho tra cứu tên khách hàng từ mã. Nguồn có thể là bảng ClickHouse. Layout HASHED phù hợp với khóa số đơn, LIFETIME kiểm soát việc nạp lại. Dùng dictGetOrDefault nếu báo cáo cần giá trị rõ ràng cho mã chưa có.",
+        "en": "A dictionary maps keys to attributes and is useful for looking up tenant names. A ClickHouse table can be the source. HASHED suits a simple numeric key and LIFETIME controls reloads. Use dictGetOrDefault when an explicit fallback is needed."
+      },
+      "task": {
+        "vi": "Tạo bảng tên khách với hai dòng, dựng Dictionary, rồi kiểm tra cả mã đã có và mã chưa có.",
+        "en": "Create a two-row tenant names table, build a dictionary, then check an existing and a missing key."
+      },
+      "answer": {
+        "vi": "CREATE TABLE tenant_names (tenant_id UInt64, name String) ENGINE = MergeTree ORDER BY tenant_id;\nINSERT INTO tenant_names VALUES (1, 'North'), (2, 'South');\nCREATE DICTIONARY tenants_dict (tenant_id UInt64, name String DEFAULT 'Unknown') PRIMARY KEY tenant_id SOURCE(CLICKHOUSE(DB 'certhub_ch_lab' TABLE 'tenant_names')) LAYOUT(HASHED()) LIFETIME(0);\nSELECT dictGetOrDefault('certhub_ch_lab.tenants_dict', 'name', toUInt64(1), 'Unknown'), dictGetOrDefault('certhub_ch_lab.tenants_dict', 'name', toUInt64(99), 'Unknown');\nKết quả North và Unknown. LIFETIME(0) tắt tự làm mới cho lab. Dùng SYSTEM RELOAD DICTIONARY certhub_ch_lab.tenants_dict sau khi đổi nguồn.",
+        "en": "CREATE TABLE tenant_names (tenant_id UInt64, name String) ENGINE = MergeTree ORDER BY tenant_id;\nINSERT INTO tenant_names VALUES (1, 'North'), (2, 'South');\nCREATE DICTIONARY tenants_dict (tenant_id UInt64, name String DEFAULT 'Unknown') PRIMARY KEY tenant_id SOURCE(CLICKHOUSE(DB 'certhub_ch_lab' TABLE 'tenant_names')) LAYOUT(HASHED()) LIFETIME(0);\nSELECT dictGetOrDefault('certhub_ch_lab.tenants_dict', 'name', toUInt64(1), 'Unknown'), dictGetOrDefault('certhub_ch_lab.tenants_dict', 'name', toUInt64(99), 'Unknown');\nExpect North and Unknown. LIFETIME(0) disables periodic refresh in this lab. Use SYSTEM RELOAD DICTIONARY certhub_ch_lab.tenants_dict after a source change."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "2. Nạp dữ liệu",
+        "en": "2. Data ingestion"
+      },
+      "title": {
+        "vi": "Nhập CSV, TSV và chuyển đổi khi nạp",
+        "en": "Load CSV and TSV with transformations"
+      },
+      "body": {
+        "vi": "FORMAT đọc dữ liệu theo định dạng khai báo. CSV có header dùng CSVWithNames, TSV dùng TabSeparated. Chèn vào bảng staging nếu cần kiểm tra và chuẩn hóa trước khi chép. INSERT SELECT cần khớp danh sách cột đích và kiểu kết quả. Gửi lại cùng một tệp vào bảng MergeTree có thể tạo dòng trùng.",
+        "en": "FORMAT interprets input according to the specified format. Use CSVWithNames for CSV headers and TabSeparated for TSV. Stage data when validation or normalization is needed. INSERT SELECT must match target columns and result types. Sending the same file again into a MergeTree table can create duplicates."
+      },
+      "task": {
+        "vi": "Từ terminal Windows, tạo events.csv UTF-8 với ba dòng bên dưới. Nạp qua stdin, chèn một hàng TSV riêng, rồi ép tên sự kiện về chữ thường khi chuyển staging sang events. Chạy các lệnh Docker từ thư mục chứa file.\ntenant_id,ts,event,ms\n1,2026-01-01 00:00:10,PAGE,100\n1,2026-01-01 00:00:20,BUY,200",
+        "en": "In your Windows terminal, create a UTF-8 events.csv with the three lines below. Stream it via stdin, add a separate TSV row, then lowercase event names when copying from staging to events. Run the Docker commands from the file's directory.\ntenant_id,ts,event,ms\n1,2026-01-01 00:00:10,PAGE,100\n1,2026-01-01 00:00:20,BUY,200"
+      },
+      "answer": {
+        "vi": "CREATE TABLE staging (tenant_id UInt32, ts DateTime('UTC'), event String, ms UInt32) ENGINE = Memory;\nPowerShell: Get-Content events.csv | docker exec -i certhub-clickhouse-lab clickhouse-client --query \"INSERT INTO certhub_ch_lab.staging FORMAT CSVWithNames\"\nPowerShell: \"2`t2026-01-01 00:01:10`tPAGE`t300\" | docker exec -i certhub-clickhouse-lab clickhouse-client --query \"INSERT INTO certhub_ch_lab.staging FORMAT TabSeparated\"\nINSERT INTO events (tenant_id, ts, event, ms) SELECT tenant_id, ts, lowerUTF8(event), ms FROM staging;\nSELECT tenant_id, event, ms FROM events ORDER BY ts;\nChạy CREATE, INSERT SELECT và SELECT trong clickhouse-client. Kiểm tra ba dòng, tên page, buy, page và độ trễ 100, 200, 300.",
+        "en": "CREATE TABLE staging (tenant_id UInt32, ts DateTime('UTC'), event String, ms UInt32) ENGINE = Memory;\nPowerShell: Get-Content events.csv | docker exec -i certhub-clickhouse-lab clickhouse-client --query \"INSERT INTO certhub_ch_lab.staging FORMAT CSVWithNames\"\nPowerShell: \"2`t2026-01-01 00:01:10`tPAGE`t300\" | docker exec -i certhub-clickhouse-lab clickhouse-client --query \"INSERT INTO certhub_ch_lab.staging FORMAT TabSeparated\"\nINSERT INTO events (tenant_id, ts, event, ms) SELECT tenant_id, ts, lowerUTF8(event), ms FROM staging;\nSELECT tenant_id, event, ms FROM events ORDER BY ts;\nRun CREATE, INSERT SELECT and SELECT in clickhouse-client. Expect three rows with page, buy, page and latencies 100, 200, 300."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "2. Nạp dữ liệu",
+        "en": "2. Data ingestion"
+      },
+      "title": {
+        "vi": "Đọc Parquet từ kho đối tượng",
+        "en": "Read Parquet from object storage"
+      },
+      "body": {
+        "vi": "Hàm bảng s3 đọc đối tượng trực tiếp. ClickHouse có thể suy ra schema Parquet, nhưng nên xem schema và chọn cột cần dùng trước khi chèn. NOSIGN dùng cho bucket public. Với bucket riêng, dùng môi trường lab được cấp quyền và cấu hình thông tin xác thực riêng.",
+        "en": "The s3 table function reads objects directly. ClickHouse can infer a Parquet schema, but inspect it and select needed columns before inserting. NOSIGN is for public buckets. For private buckets, use an authorized lab and separately configured credentials."
+      },
+      "task": {
+        "vi": "Dùng một tệp Parquet public của bộ dữ liệu taxi. Xem schema, lấy tối đa 100 quãng đường hợp lệ sang bảng riêng và đếm kết quả. Bài này cần mạng từ ClickHouse server đến S3.",
+        "en": "Use a public Parquet file from the taxi dataset. Inspect the schema, copy at most 100 valid distances into a separate table, and count the results. This lesson needs networking from the ClickHouse server to S3."
+      },
+      "answer": {
+        "vi": "DESCRIBE TABLE s3('https://datasets-documentation.s3.eu-west-3.amazonaws.com/nyc-taxi/clickhouse-academy/nyc_taxi_2009-2010.parquet', NOSIGN, 'Parquet');\nCREATE TABLE taxi_distances (distance Float64) ENGINE = MergeTree ORDER BY distance;\nINSERT INTO taxi_distances SELECT assumeNotNull(trip_distance) FROM s3('https://datasets-documentation.s3.eu-west-3.amazonaws.com/nyc-taxi/clickhouse-academy/nyc_taxi_2009-2010.parquet', NOSIGN, 'Parquet') WHERE trip_distance > 0 LIMIT 100;\nSELECT count(), min(distance) FROM taxi_distances;\nDự kiến 100 dòng và khoảng cách nhỏ nhất lớn hơn 0. Bộ lọc loại NULL trước khi chuyển sang kiểu đích không nullable.",
+        "en": "DESCRIBE TABLE s3('https://datasets-documentation.s3.eu-west-3.amazonaws.com/nyc-taxi/clickhouse-academy/nyc_taxi_2009-2010.parquet', NOSIGN, 'Parquet');\nCREATE TABLE taxi_distances (distance Float64) ENGINE = MergeTree ORDER BY distance;\nINSERT INTO taxi_distances SELECT assumeNotNull(trip_distance) FROM s3('https://datasets-documentation.s3.eu-west-3.amazonaws.com/nyc-taxi/clickhouse-academy/nyc_taxi_2009-2010.parquet', NOSIGN, 'Parquet') WHERE trip_distance > 0 LIMIT 100;\nSELECT count(), min(distance) FROM taxi_distances;\nExpect 100 rows and a positive minimum. The filter removes NULL before conversion to the non-nullable target."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "3. Phân tích dữ liệu",
+        "en": "3. Data analysis"
+      },
+      "title": {
+        "vi": "Lọc và tổng hợp theo cửa sổ thời gian",
+        "en": "Filter and aggregate time buckets"
+      },
+      "body": {
+        "vi": "WHERE lọc hàng trước khi gom nhóm. Dùng positionCaseInsensitive để tìm chuỗi con và toStartOfInterval để đặt mốc thời gian. count, min, max, sum và avg trả các thống kê khác nhau. uniqExact đếm số giá trị khác nhau chính xác. quantileExact giữ nhiều trạng thái hơn các hàm phân vị xấp xỉ.",
+        "en": "WHERE filters rows before grouping. Use positionCaseInsensitive for substring matching and toStartOfInterval to find bucket boundaries. count, min, max, sum and avg yield different statistics. uniqExact counts distinct values exactly. quantileExact retains more state than approximate quantile functions."
+      },
+      "task": {
+        "vi": "Trả thống kê hàng phút cho tenant 1. Sau đó viết truy vấn riêng đếm sự kiện có chữ page, không phân biệt hoa thường.",
+        "en": "Report per-minute metrics for tenant 1, then write a separate case-insensitive count of event names containing page."
+      },
+      "answer": {
+        "vi": "SELECT toStartOfInterval(ts, INTERVAL 1 MINUTE) AS minute, count() AS rows, min(ms), max(ms), sum(ms), avg(ms), uniqExact(event), quantileExact(0.95)(ms) FROM events WHERE tenant_id = 1 GROUP BY minute ORDER BY minute;\nSELECT count() FROM events WHERE tenant_id = 1 AND positionCaseInsensitive(event, 'page') > 0;\nPhút đầu có hai sự kiện, tổng 300, trung bình 150, hai tên khác nhau. Truy vấn thứ hai trả 1.",
+        "en": "SELECT toStartOfInterval(ts, INTERVAL 1 MINUTE) AS minute, count() AS rows, min(ms), max(ms), sum(ms), avg(ms), uniqExact(event), quantileExact(0.95)(ms) FROM events WHERE tenant_id = 1 GROUP BY minute ORDER BY minute;\nSELECT count() FROM events WHERE tenant_id = 1 AND positionCaseInsensitive(event, 'page') > 0;\nThe first minute has two events, sum 300, mean 150, and two distinct names. The second query returns 1."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "4. Tối ưu truy vấn",
+        "en": "4. Query optimization"
+      },
+      "title": {
+        "vi": "Materialized view lọc và đếm theo phút",
+        "en": "Materialized views for filtering and minute counts"
+      },
+      "body": {
+        "vi": "Materialized view gia tăng chạy khi block mới được insert. View không tự xử lý những dòng đã tồn tại và không phản chiếu thao tác xóa ở bảng nguồn. Một view có thể chuyển riêng các sự kiện chậm sang bảng đích. Với bộ đếm gia tăng, dùng SummingMergeTree và sum ở truy vấn đọc để gộp các part chưa merge.",
+        "en": "An incremental materialized view runs when new blocks are inserted. It does not process old rows automatically or reflect source deletes. One view can route slow events to a target table. For incremental counters, use SummingMergeTree and sum at query time to combine unmerged parts."
+      },
+      "task": {
+        "vi": "Tạo một view lọc lượt trên 200 ms và một view đếm theo khách theo phút. Sau khi tạo hai view, chèn hai lần vào cùng một phút rồi kiểm tra cả hai bảng đích.",
+        "en": "Create one view for events above 200 ms and a second view for per-tenant minute counts. After creating them, insert twice for the same minute and inspect both targets."
+      },
+      "answer": {
+        "vi": "CREATE TABLE slow_events AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nCREATE MATERIALIZED VIEW slow_mv TO slow_events AS SELECT tenant_id, ts, event, ms FROM events WHERE ms > 200;\nCREATE TABLE minute_counts (tenant_id UInt32, minute DateTime('UTC'), hits UInt64) ENGINE = SummingMergeTree ORDER BY (tenant_id, minute);\nCREATE MATERIALIZED VIEW minute_mv TO minute_counts AS SELECT tenant_id, toStartOfMinute(ts) AS minute, count() AS hits FROM events GROUP BY tenant_id, minute;\nINSERT INTO events VALUES (1, '2026-01-01 00:02:01', 'page', 250);\nINSERT INTO events VALUES (1, '2026-01-01 00:02:02', 'buy', 50);\nSELECT count() FROM slow_events;\nSELECT tenant_id, minute, sum(hits) FROM minute_counts GROUP BY tenant_id, minute;\nView lọc giữ một dòng. Bộ đếm trả 2 cho tenant 1 trong phút 00:02. Nếu cần dữ liệu cũ, nạp bù trực tiếp theo mốc thời gian đã thống nhất để tránh đếm hai lần.",
+        "en": "CREATE TABLE slow_events AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nCREATE MATERIALIZED VIEW slow_mv TO slow_events AS SELECT tenant_id, ts, event, ms FROM events WHERE ms > 200;\nCREATE TABLE minute_counts (tenant_id UInt32, minute DateTime('UTC'), hits UInt64) ENGINE = SummingMergeTree ORDER BY (tenant_id, minute);\nCREATE MATERIALIZED VIEW minute_mv TO minute_counts AS SELECT tenant_id, toStartOfMinute(ts) AS minute, count() AS hits FROM events GROUP BY tenant_id, minute;\nINSERT INTO events VALUES (1, '2026-01-01 00:02:01', 'page', 250);\nINSERT INTO events VALUES (1, '2026-01-01 00:02:02', 'buy', 50);\nSELECT count() FROM slow_events;\nSELECT tenant_id, minute, sum(hits) FROM minute_counts GROUP BY tenant_id, minute;\nThe filtered view stores one row. The counter reports 2 for tenant 1 at 00:02. Backfill directly with an agreed cutoff if old data is needed, to avoid counting it twice."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "4. Tối ưu truy vấn",
+        "en": "4. Query optimization"
+      },
+      "title": {
+        "vi": "Projection, skipping index và EXPLAIN",
+        "en": "Projections, skipping indexes and EXPLAIN"
+      },
+      "body": {
+        "vi": "Projection duy trì bố cục khác bên trong bảng, đổi chi phí ghi và lưu trữ để hỗ trợ một mẫu truy vấn khác. minmax ghi cực trị theo block; chỉ bỏ qua được block nếu điều kiện nằm ngoài khoảng. Trên bảng nhỏ, không thấy lợi ích là bình thường. Dùng EXPLAIN để xem đường đọc được chọn, không suy từ tốc độ của một lần chạy.",
+        "en": "A projection maintains an alternative layout within the table, trading writes and storage for another query pattern. A minmax index records per-block bounds, skipping only blocks that cannot match. A small table may show no gain. Inspect the chosen read path with EXPLAIN instead of inferring it from one duration measurement."
+      },
+      "task": {
+        "vi": "Tạo bảng 65.536 dòng từ numbers với ts tăng dần và độ trễ cũng tăng dần. Thêm projection theo kind và chỉ mục minmax theo ms. So sánh EXPLAIN cho lọc ms và lọc kind.",
+        "en": "Create 65,536 rows from numbers with increasing ts and latency. Add a kind-ordered projection and an ms minmax index. Compare EXPLAIN for filters on ms and kind."
+      },
+      "answer": {
+        "vi": "CREATE TABLE perf_events (ts DateTime('UTC'), kind String, ms UInt32, INDEX ms_range ms TYPE minmax GRANULARITY 1, PROJECTION by_kind (SELECT * ORDER BY kind)) ENGINE = MergeTree ORDER BY ts;\nINSERT INTO perf_events SELECT toDateTime(1767225600 + number, 'UTC'), if(number % 2 = 0, 'page', 'buy'), toUInt32(number) FROM numbers(65536);\nEXPLAIN indexes = 1 SELECT count() FROM perf_events WHERE ms >= 65000 SETTINGS optimize_use_projections = 0;\nEXPLAIN projections = 1 SELECT ts, ms FROM perf_events WHERE kind = 'buy' ORDER BY kind LIMIT 10;\nĐối chiếu Granules trước và sau chỉ mục cho lọc ms. Kiểm tra by_kind đã được chọn hay bị bỏ qua cho lọc kind. Việc tạo projection không buộc bộ tối ưu sử dụng nó.",
+        "en": "CREATE TABLE perf_events (ts DateTime('UTC'), kind String, ms UInt32, INDEX ms_range ms TYPE minmax GRANULARITY 1, PROJECTION by_kind (SELECT * ORDER BY kind)) ENGINE = MergeTree ORDER BY ts;\nINSERT INTO perf_events SELECT toDateTime(1767225600 + number, 'UTC'), if(number % 2 = 0, 'page', 'buy'), toUInt32(number) FROM numbers(65536);\nEXPLAIN indexes = 1 SELECT count() FROM perf_events WHERE ms >= 65000 SETTINGS optimize_use_projections = 0;\nEXPLAIN projections = 1 SELECT ts, ms FROM perf_events WHERE kind = 'buy' ORDER BY kind LIMIT 10;\nCompare granules before and after the index for the ms filter. Check whether by_kind was selected or skipped for kind. Defining a projection does not force the optimizer to use it."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "5. Cập nhật và khử trùng lặp",
+        "en": "5. Updates and deduplication"
+      },
+      "title": {
+        "vi": "Xóa nhẹ trên dữ liệu thử nghiệm",
+        "en": "Lightweight deletes on lab data"
+      },
+      "body": {
+        "vi": "DELETE FROM trên MergeTree đánh dấu dòng bị xóa và các lần đọc sau bỏ qua dòng đó khi thao tác hoàn thành. Không dùng việc biến mất khỏi SELECT làm bằng chứng dữ liệu đã bị xóa vật lý khỏi đĩa. Đếm đúng tập cần xóa trước và đối chiếu tổng số hàng sau đó.",
+        "en": "A MergeTree DELETE FROM marks matching rows so completed deletes are excluded from later reads. Absence from SELECT is not evidence of immediate physical removal. Count the exact target set first and reconcile total rows afterward."
+      },
+      "task": {
+        "vi": "Tạo bản sao events riêng, đếm sự kiện buy của tenant 1, xóa đúng tập đó và xác minh page vẫn còn.",
+        "en": "Copy events to a dedicated table, count tenant 1 buy events, delete that exact set, and verify that page events remain."
+      },
+      "answer": {
+        "vi": "CREATE TABLE events_disposable AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nINSERT INTO events_disposable SELECT * FROM events;\nSELECT count() FROM events_disposable WHERE tenant_id = 1 AND event = 'buy';\nDELETE FROM events_disposable WHERE tenant_id = 1 AND event = 'buy' SETTINGS lightweight_deletes_sync = 1;\nSELECT countIf(tenant_id = 1 AND event = 'buy'), countIf(event = 'page') FROM events_disposable;\nSau các bài trước, dự kiến hai dòng buy bị xóa và ba dòng page còn lại.",
+        "en": "CREATE TABLE events_disposable AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nINSERT INTO events_disposable SELECT * FROM events;\nSELECT count() FROM events_disposable WHERE tenant_id = 1 AND event = 'buy';\nDELETE FROM events_disposable WHERE tenant_id = 1 AND event = 'buy' SETTINGS lightweight_deletes_sync = 1;\nSELECT countIf(tenant_id = 1 AND event = 'buy'), countIf(event = 'page') FROM events_disposable;\nAfter the earlier labs, expect two buy rows removed and three page rows remaining."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "5. Cập nhật và khử trùng lặp",
+        "en": "5. Updates and deduplication"
+      },
+      "title": {
+        "vi": "Upsert theo phiên bản và cập nhật bằng dấu",
+        "en": "Versioned upserts and sign-based updates"
+      },
+      "body": {
+        "vi": "ReplacingMergeTree dùng toàn bộ khóa sắp xếp để nhận phiên bản của cùng bản ghi. Cột version phân giải bản ghi đến lệch thứ tự, FINAL áp dụng logic lúc đọc. Với CollapsingMergeTree, ghi hàng Sign = -1 cho trạng thái cũ cùng khóa rồi ghi Sign = 1 với trạng thái mới. Tính tổng có dấu để đọc số liệu trước khi merge.",
+        "en": "ReplacingMergeTree uses the full sorting key to identify versions of a record. The version column resolves out-of-order arrival and FINAL applies replacement at read time. With CollapsingMergeTree, write a Sign = -1 for the old state at the same key and a Sign = 1 for the new state. Use signed sums to read totals before merges."
+      },
+      "task": {
+        "vi": "Cập nhật mức hạn ngạch từ 100 lên 180 bằng hai engine. Cho phiên bản cũ đến sau ở bảng Replacing. Trong bảng Collapsing, ghi hàng bù chính xác rồi xác minh cả số bản ghi và hạn ngạch có dấu.",
+        "en": "Change a quota from 100 to 180 using both engines. Deliver the old version last in the Replacing table. In Collapsing, write the matching cancellation and verify the signed row count and quota."
+      },
+      "answer": {
+        "vi": "CREATE TABLE quota_latest (tenant_id UInt64, version UInt64, quota Int64) ENGINE = ReplacingMergeTree(version) ORDER BY tenant_id;\nINSERT INTO quota_latest VALUES (1, 2, 180), (1, 1, 100);\nSELECT tenant_id, version, quota FROM quota_latest FINAL;\nCREATE TABLE quota_deltas (tenant_id UInt64, quota Int64, sign Int8) ENGINE = CollapsingMergeTree(sign) ORDER BY tenant_id;\nINSERT INTO quota_deltas VALUES (1, 100, 1), (1, 100, -1), (1, 180, 1);\nSELECT tenant_id, sum(sign), sum(sign * quota) FROM quota_deltas GROUP BY tenant_id HAVING sum(sign) > 0;\nBảng đầu trả version 2, hạn ngạch 180. Bảng thứ hai trả tổng sign 1 và hạn ngạch 180.",
+        "en": "CREATE TABLE quota_latest (tenant_id UInt64, version UInt64, quota Int64) ENGINE = ReplacingMergeTree(version) ORDER BY tenant_id;\nINSERT INTO quota_latest VALUES (1, 2, 180), (1, 1, 100);\nSELECT tenant_id, version, quota FROM quota_latest FINAL;\nCREATE TABLE quota_deltas (tenant_id UInt64, quota Int64, sign Int8) ENGINE = CollapsingMergeTree(sign) ORDER BY tenant_id;\nINSERT INTO quota_deltas VALUES (1, 100, 1), (1, 100, -1), (1, 180, 1);\nSELECT tenant_id, sum(sign), sum(sign * quota) FROM quota_deltas GROUP BY tenant_id HAVING sum(sign) > 0;\nThe first table returns version 2 and quota 180. The second returns a sign total of 1 and quota 180."
+      }
+    },
+    {
+      "chapter": {
+        "vi": "6. Bài thực hành tổng hợp",
+        "en": "6. Practical capstone"
+      },
+      "title": {
+        "vi": "Giao bài phân tích có kiểm tra kết quả",
+        "en": "Deliver an analytics task with acceptance checks"
+      },
+      "body": {
+        "vi": "Hãy luyện từ yêu cầu đầu vào đến kết quả kiểm tra được. Ghi lại lệnh, số lượng hàng sau khi nạp, kết quả từng phút và lý do lựa chọn khóa. Thi thử trong một database mới, tự làm trước khi xem ví dụ, rồi thử đổi dữ liệu đầu vào để tránh học thuộc.",
+        "en": "Practice from requirements to verifiable output. Record commands, loaded row totals, per-minute results and key rationale. Rehearse in a new database, solve before reviewing the example, and vary the input to avoid memorizing outputs."
+      },
+      "task": {
+        "vi": "Trong 40 phút, tạo bản sao bảng events riêng, nạp hai sự kiện tenant 7 ở phút 00:00 (20, 40 ms) và một sự kiện ở 00:01 (90 ms). Báo cáo số dòng và độ trễ bình quân. Thêm một lượt 30 ms ở phút 00:01 rồi xác minh lại. Lặp lại với view đếm gia tăng từ bài 6, tạo view trước khi chèn.",
+        "en": "In 40 minutes, create a separate events-shaped table and load tenant 7 with 20 and 40 ms in minute 00:00 and 90 ms in 00:01. Report counts and average latency. Add 30 ms in 00:01 and verify again. Repeat with the incremental count view pattern from lesson 6, creating the view before inserts."
+      },
+      "answer": {
+        "vi": "CREATE TABLE capstone_events AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nINSERT INTO capstone_events VALUES (7, '2026-01-02 00:00:05', 'page', 20), (7, '2026-01-02 00:00:11', 'buy', 40), (7, '2026-01-02 00:01:00', 'page', 90);\nSELECT toStartOfMinute(ts) AS minute, count(), avg(ms) FROM capstone_events WHERE tenant_id = 7 GROUP BY minute ORDER BY minute;\nINSERT INTO capstone_events VALUES (7, '2026-01-02 00:01:15', 'page', 30);\nChạy lại SELECT. Phút 00:00 giữ 2 dòng, trung bình 30. Phút 00:01 đổi từ (1, 90) sang (2, 60). Tổng hai phút là 4 dòng và bảng tổng hợp phải cho mỗi phút 2 dòng nguồn.",
+        "en": "CREATE TABLE capstone_events AS events ENGINE = MergeTree ORDER BY (tenant_id, ts);\nINSERT INTO capstone_events VALUES (7, '2026-01-02 00:00:05', 'page', 20), (7, '2026-01-02 00:00:11', 'buy', 40), (7, '2026-01-02 00:01:00', 'page', 90);\nSELECT toStartOfMinute(ts) AS minute, count(), avg(ms) FROM capstone_events WHERE tenant_id = 7 GROUP BY minute ORDER BY minute;\nINSERT INTO capstone_events VALUES (7, '2026-01-02 00:01:15', 'page', 30);\nRepeat SELECT. At 00:00 expect two rows and mean 30. At 00:01 expect a change from (1, 90) to (2, 60). Across both minutes there are four source rows and the rollup should count two source rows per minute."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "clickhouse-lab-01",
+      "cert": "clickhouse",
+      "topic": 0,
+      "question": {
+        "vi": "Khóa sắp xếp nào phù hợp nhất với truy vấn thường lọc theo khách rồi theo khoảng thời gian?",
+        "en": "Which sorting key best serves frequent tenant and time-range filters?"
+      },
+      "options": [
+        {
+          "vi": "(tenant_id, ts)",
+          "en": "(tenant_id, ts)"
+        },
+        {
+          "vi": "(ts, ms, event)",
+          "en": "(ts, ms, event)"
+        },
+        {
+          "vi": "(event, ms)",
+          "en": "(event, ms)"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "vi": "Tenant đứng đầu gom dữ liệu của một khách và ts tiếp theo hỗ trợ thu hẹp khoảng thời gian.",
+        "en": "Tenant first groups a customer's data and the following timestamp narrows the time range."
+      }
+    },
+    {
+      "id": "clickhouse-lab-02",
+      "cert": "clickhouse",
+      "topic": 1,
+      "question": {
+        "vi": "Hàm nào trả nhãn Unknown do bạn chỉ định khi tenant 99 chưa có?",
+        "en": "Which function supplies your explicit Unknown fallback for missing tenant 99?"
+      },
+      "options": [
+        {
+          "vi": "uniqExact",
+          "en": "uniqExact"
+        },
+        {
+          "vi": "dictGetOrDefault",
+          "en": "dictGetOrDefault"
+        },
+        {
+          "vi": "toLowCardinality",
+          "en": "toLowCardinality"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "vi": "dictGetOrDefault tra theo khóa và dùng giá trị dự phòng trong tham số cuối khi thiếu khóa.",
+        "en": "dictGetOrDefault looks up the key and uses the last argument when that key is absent."
+      }
+    },
+    {
+      "id": "clickhouse-lab-03",
+      "cert": "clickhouse",
+      "topic": 2,
+      "question": {
+        "vi": "Bạn đặt lowerUTF8 ở đâu để chuẩn hóa tên sự kiện mà vẫn giữ dữ liệu gốc trong staging?",
+        "en": "Where should lowerUTF8 run to normalize event names while preserving the original staging data?"
+      },
+      "options": [
+        {
+          "vi": "Trong ORDER BY của bảng staging",
+          "en": "In the staging table's ORDER BY"
+        },
+        {
+          "vi": "Trong tên định dạng CSVWithNames",
+          "en": "In the CSVWithNames format name"
+        },
+        {
+          "vi": "Trong danh sách SELECT của INSERT SELECT",
+          "en": "In the SELECT list of INSERT SELECT"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "vi": "SELECT chuyển đổi từng hàng trước khi INSERT ghi kết quả vào events.",
+        "en": "SELECT transforms each row before INSERT writes the result to events."
+      }
+    },
+    {
+      "id": "clickhouse-lab-04",
+      "cert": "clickhouse",
+      "topic": 3,
+      "question": {
+        "vi": "Trước khi chèn vào bảng đích, bước nào giảm nguy cơ lệch schema?",
+        "en": "What reduces the risk of a schema mismatch before loading the target?"
+      },
+      "options": [
+        {
+          "vi": "Tăng LIMIT để đọc nhiều hàng hơn",
+          "en": "Raise LIMIT to read more rows"
+        },
+        {
+          "vi": "Xem schema nguồn, chọn và ép kiểu từng cột đích",
+          "en": "Inspect source types, select target columns and cast as needed"
+        },
+        {
+          "vi": "Đổi Parquet thành tên file đuôi CSV",
+          "en": "Rename the Parquet file with a CSV extension"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "vi": "Kiểm tra schema và khai báo phép chuyển đổi rõ ràng cho phép đối chiếu với schema đích.",
+        "en": "Inspecting the schema and making conversions explicit lets you verify compatibility with the target."
+      }
+    },
+    {
+      "id": "clickhouse-lab-05",
+      "cert": "clickhouse",
+      "topic": 4,
+      "question": {
+        "vi": "Bạn muốn đúng một dòng mỗi phút sau khi lọc. Cặp nào phù hợp?",
+        "en": "You want one row per minute after filtering. Which pair fits?"
+      },
+      "options": [
+        {
+          "vi": "ORDER BY ts và LIMIT 1",
+          "en": "ORDER BY ts with LIMIT 1"
+        },
+        {
+          "vi": "GROUP BY ms và WHERE minute = 1",
+          "en": "GROUP BY ms with WHERE minute = 1"
+        },
+        {
+          "vi": "toStartOfInterval(ts, INTERVAL 1 MINUTE) và GROUP BY giá trị đó",
+          "en": "toStartOfInterval(ts, INTERVAL 1 MINUTE) and GROUP BY that value"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "vi": "Các thời điểm trong một phút cùng ánh xạ về đầu phút nên thuộc cùng nhóm.",
+        "en": "Timestamps within the same minute map to the same boundary and form one group."
+      }
+    },
+    {
+      "id": "clickhouse-lab-06",
+      "cert": "clickhouse",
+      "topic": 5,
+      "question": {
+        "vi": "Nếu hai lần chèn tạo hai part trong SummingMergeTree, đọc tổng chính xác bằng cách nào?",
+        "en": "If two inserts form two parts in SummingMergeTree, how do you read the correct total?"
+      },
+      "options": [
+        {
+          "vi": "GROUP BY tenant_id, minute và sum(hits)",
+          "en": "GROUP BY tenant_id, minute and sum(hits)"
+        },
+        {
+          "vi": "Dùng LIMIT 1 trên minute_counts",
+          "en": "Use LIMIT 1 on minute_counts"
+        },
+        {
+          "vi": "Đếm số part thay cho hits",
+          "en": "Count parts instead of hits"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "vi": "Các part được hợp nhất dần. Cộng lại theo khóa nhóm ở lúc truy vấn vẫn cho tổng đúng.",
+        "en": "Parts merge over time. Summing by the group key at query time gives the correct total."
+      }
+    },
+    {
+      "id": "clickhouse-lab-07",
+      "cert": "clickhouse",
+      "topic": 6,
+      "question": {
+        "vi": "Khi nào minmax có thể loại một block đối với điều kiện ms >= 65000?",
+        "en": "When can minmax skip a block for ms >= 65000?"
+      },
+      "options": [
+        {
+          "vi": "Mọi lúc nếu bảng có ORDER BY",
+          "en": "Always, if the table has ORDER BY"
+        },
+        {
+          "vi": "Khi giá trị ms lớn nhất của block nhỏ hơn 65000",
+          "en": "When the block's maximum ms is less than 65000"
+        },
+        {
+          "vi": "Khi block có đúng một giá trị tên sự kiện",
+          "en": "When the block has exactly one event name"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "vi": "Nếu max thấp hơn ngưỡng thì chắc chắn không có hàng nào trong block thỏa điều kiện.",
+        "en": "When max is below the threshold, no row in the block can match."
+      }
+    },
+    {
+      "id": "clickhouse-lab-08",
+      "cert": "clickhouse",
+      "topic": 7,
+      "question": {
+        "vi": "Kết quả SELECT sau khi xóa xác nhận được điều gì?",
+        "en": "What does the post-delete SELECT verify?"
+      },
+      "options": [
+        {
+          "vi": "Từng byte đã bị ghi đè trên đĩa",
+          "en": "Every byte was overwritten on disk"
+        },
+        {
+          "vi": "View gia tăng đã tự trừ các dòng nguồn",
+          "en": "Incremental views subtracted those source rows"
+        },
+        {
+          "vi": "Các dòng mục tiêu không còn xuất hiện trong kết quả đọc",
+          "en": "Target rows are no longer visible in query results"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "vi": "Lightweight delete loại dòng khỏi kết quả đọc. Việc thu hồi dữ liệu vật lý diễn ra riêng.",
+        "en": "Lightweight deletes hide rows from reads. Physical cleanup is separate."
+      }
+    },
+    {
+      "id": "clickhouse-lab-09",
+      "cert": "clickhouse",
+      "topic": 8,
+      "question": {
+        "vi": "Trong ReplacingMergeTree(version), tại sao không đặt version trong ORDER BY khi muốn gộp theo tenant?",
+        "en": "In ReplacingMergeTree(version), why exclude version from ORDER BY when replacing rows per tenant?"
+      },
+      "options": [
+        {
+          "vi": "Mỗi version sẽ thành khóa khác và không được gộp cùng nhau",
+          "en": "Each version would have a different key and would not replace the others"
+        },
+        {
+          "vi": "ClickHouse không hỗ trợ sắp xếp UInt64",
+          "en": "ClickHouse cannot sort UInt64"
+        },
+        {
+          "vi": "FINAL sẽ luôn lấy phiên bản thấp nhất",
+          "en": "FINAL would always take the lowest version"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "vi": "Các bản sao phải có cùng khóa sắp xếp, còn cột version quyết định hàng được giữ.",
+        "en": "Duplicates must share a sorting key, while the version column determines the retained row."
+      }
+    },
+    {
+      "id": "clickhouse-lab-10",
+      "cert": "clickhouse",
+      "topic": 9,
+      "question": {
+        "vi": "Sau lần chèn cuối, trung bình của phút 00:01 là bao nhiêu?",
+        "en": "After the final insert, what is the mean in minute 00:01?"
+      },
+      "options": [
+        {
+          "vi": "30 ms",
+          "en": "30 ms"
+        },
+        {
+          "vi": "60 ms",
+          "en": "60 ms"
+        },
+        {
+          "vi": "90 ms",
+          "en": "90 ms"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "vi": "Phút 00:01 có hai giá trị 90 và 30 nên trung bình là 60 ms.",
+        "en": "At 00:01 the two values are 90 and 30, so the mean is 60 ms."
+      }
+    }
+  ],
+  "flashcards": []
+}

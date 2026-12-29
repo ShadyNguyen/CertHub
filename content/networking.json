@@ -1,0 +1,566 @@
+{
+  "networkplus": {
+    "units": [
+      {
+        "title": {
+          "en": "Media, topologies and OSI",
+          "vi": "Môi trường truyền dẫn, topo và OSI"
+        },
+        "body": {
+          "en": "A switch forwards frames inside a LAN while a router forwards packets between subnets. Copper transceivers have distance and interference limits; single-mode fiber suits long runs. Match optics, connectors and supported wavelengths at both ends.",
+          "vi": "Switch chuyển frame trong LAN còn router chuyển packet giữa subnet. Cáp đồng giới hạn khoảng cách và chịu nhiễu; sợi quang single-mode hợp tuyến dài. So khớp module, đầu nối và bước sóng ở hai đầu."
+        },
+        "chapter": {
+          "en": "Networking concepts",
+          "vi": "Khái niệm mạng"
+        },
+        "task": {
+          "en": "A 4 km inter-building link crosses an electrically noisy area. What medium should you evaluate first?",
+          "vi": "Tuyến giữa hai tòa nhà dài 4 km và nhiều nhiễu điện. Nên ưu tiên xem loại đường truyền nào?"
+        },
+        "answer": {
+          "en": "Single-mode fiber with matched long-range optics",
+          "vi": "Cáp quang single-mode với module tầm xa tương thích"
+        },
+        "key": "networkplus-unit-media-topologies-and-osi",
+        "alternative": {
+          "en": "Standard twisted-pair Ethernet without repeaters",
+          "vi": "Ethernet cáp xoắn đôi thông thường không có bộ lặp"
+        }
+      },
+      {
+        "title": {
+          "en": "IPv4, IPv6 and ports",
+          "vi": "IPv4, IPv6 và cổng"
+        },
+        "body": {
+          "en": "A /27 leaves five IPv4 host bits. Subnet boundaries advance by 32 addresses; a conventional subnet reserves the network and broadcast addresses. IPv6 uses multicast and Neighbor Discovery instead of IPv4 ARP. A port number identifies a transport endpoint.",
+          "vi": "Mạng /27 có 5 bit host IPv4; ranh giới subnet tăng theo 32 địa chỉ và subnet thông thường dành địa chỉ mạng và broadcast. IPv6 dùng multicast và Neighbor Discovery thay cho ARP IPv4. Số cổng xác định điểm cuối giao thức vận chuyển."
+        },
+        "chapter": {
+          "en": "Networking concepts",
+          "vi": "Khái niệm mạng"
+        },
+        "task": {
+          "en": "For 192.0.2.64/27, which address can be assigned to a client?",
+          "vi": "Với 192.0.2.64/27, địa chỉ nào có thể cấp cho client?"
+        },
+        "answer": {
+          "en": "192.0.2.65",
+          "vi": "192.0.2.65"
+        },
+        "key": "networkplus-unit-ipv4-ipv6-and-ports",
+        "alternative": {
+          "en": "192.0.2.95",
+          "vi": "192.0.2.95"
+        }
+      },
+      {
+        "title": {
+          "en": "VLANs, routing and NAT",
+          "vi": "VLAN, định tuyến và NAT"
+        },
+        "body": {
+          "en": "An access port carries one VLAN for a typical endpoint. A trunk carries multiple VLANs between infrastructure devices. Inter-VLAN traffic needs a Layer 3 gateway. NAT translates addresses; it does not by itself express which connections policy allows.",
+          "vi": "Access port thông thường mang một VLAN cho thiết bị đầu cuối. Trunk mang nhiều VLAN giữa thiết bị mạng. Giao tiếp liên VLAN cần gateway lớp 3. NAT dịch địa chỉ; chính sách cho phép kết nối cần cấu hình riêng."
+        },
+        "chapter": {
+          "en": "Implementation",
+          "vi": "Triển khai"
+        },
+        "task": {
+          "en": "Hosts in VLAN 30 work on the same switch but fail across an otherwise healthy trunk. What do you inspect?",
+          "vi": "Máy trong VLAN 30 liên lạc trên một switch nhưng không qua trunk đang hoạt động. Kiểm tra gì?"
+        },
+        "answer": {
+          "en": "Whether VLAN 30 is allowed and present on both ends",
+          "vi": "VLAN 30 có hiện diện và được phép ở cả hai đầu không"
+        },
+        "key": "networkplus-unit-vlans-routing-and-nat",
+        "alternative": {
+          "en": "The external public IP allocation",
+          "vi": "Cấp phát IP công cộng bên ngoài"
+        }
+      },
+      {
+        "title": {
+          "en": "Wireless design and installation",
+          "vi": "Thiết kế và lắp mạng không dây"
+        },
+        "body": {
+          "en": "Plan coverage using a survey plus client density estimates. Wider channels increase peak throughput but consume more spectrum. Validate channel reuse, power and client roaming with representative devices; strong RSSI alone cannot rule out contention.",
+          "vi": "Lập kế hoạch vùng phủ bằng khảo sát và ước lượng mật độ client. Kênh rộng tăng thông lượng cực đại nhưng chiếm phổ nhiều hơn. Kiểm tra tái sử dụng kênh, công suất và roaming với thiết bị đại diện; RSSI mạnh vẫn có thể tranh chấp kênh."
+        },
+        "chapter": {
+          "en": "Implementation",
+          "vi": "Triển khai"
+        },
+        "task": {
+          "en": "An auditorium has strong signal but slow service when full. What measurement is most useful next?",
+          "vi": "Hội trường sóng mạnh nhưng chậm khi đông người. Nên đo gì tiếp?"
+        },
+        "answer": {
+          "en": "Channel utilization and retries under load",
+          "vi": "Mức sử dụng kênh và số lần gửi lại khi tải cao"
+        },
+        "key": "networkplus-unit-wireless-design-and-installation",
+        "alternative": {
+          "en": "Only signal level in the empty room",
+          "vi": "Chỉ cường độ sóng khi phòng trống"
+        }
+      },
+      {
+        "title": {
+          "en": "Network services and operations",
+          "vi": "Dịch vụ và vận hành mạng"
+        },
+        "body": {
+          "en": "DHCP supplies addressing configuration, DNS resolves names, and NTP aligns timestamps. Compare device configuration to a versioned baseline after a change. Test restoration and document dependencies, owners and recovery objectives before a disaster.",
+          "vi": "DHCP cấp cấu hình địa chỉ, DNS phân giải tên, NTP đồng bộ thời gian. Sau thay đổi hãy so cấu hình với bản chuẩn có phiên bản. Thử phục hồi và ghi lại phụ thuộc, người phụ trách và mục tiêu khôi phục trước sự cố."
+        },
+        "chapter": {
+          "en": "Operations, security and troubleshooting",
+          "vi": "Vận hành, bảo mật và xử lý sự cố"
+        },
+        "task": {
+          "en": "Clients reach a web server by IP but not its hostname. Which service should you check first?",
+          "vi": "Client vào được web bằng IP nhưng không vào được bằng hostname. Kiểm tra dịch vụ nào trước?"
+        },
+        "answer": {
+          "en": "DNS resolution",
+          "vi": "Phân giải DNS"
+        },
+        "key": "networkplus-unit-network-services-and-operations",
+        "alternative": {
+          "en": "NTP clock selection",
+          "vi": "Chọn nguồn đồng hồ NTP"
+        }
+      },
+      {
+        "title": {
+          "en": "Segmentation and management access",
+          "vi": "Phân đoạn và truy cập quản trị"
+        },
+        "body": {
+          "en": "Put guests, staff and management endpoints in distinct security zones. Use explicit rules at routing boundaries, encrypted administration and centralized authentication. Test both an allowed flow and a denied flow to verify the policy.",
+          "vi": "Tách khách, nhân viên và thiết bị quản trị thành các vùng bảo mật. Dùng luật rõ ràng tại ranh giới định tuyến, quản trị có mã hóa và xác thực tập trung. Thử cả luồng được phép lẫn luồng bị chặn để xác minh chính sách."
+        },
+        "chapter": {
+          "en": "Operations, security and troubleshooting",
+          "vi": "Vận hành, bảo mật và xử lý sự cố"
+        },
+        "task": {
+          "en": "Guests require Internet access but no internal management access. Where do you enforce that constraint?",
+          "vi": "Khách cần Internet nhưng không được truy cập quản trị nội bộ. Thực thi ở đâu?"
+        },
+        "answer": {
+          "en": "At the routed boundary of the guest network",
+          "vi": "Tại ranh giới định tuyến của mạng khách"
+        },
+        "key": "networkplus-unit-segmentation-and-management-access",
+        "alternative": {
+          "en": "In the guest network name alone",
+          "vi": "Chỉ trong tên mạng khách"
+        }
+      },
+      {
+        "title": {
+          "en": "Structured troubleshooting",
+          "vi": "Xử lý sự cố có phương pháp"
+        },
+        "body": {
+          "en": "Establish scope, gather symptoms and test a theory before applying a change. Use interface counters for physical faults, path tests for routing and application tests for service behavior. Verify the original and related flows and record the outcome.",
+          "vi": "Xác định phạm vi, thu thập triệu chứng và kiểm chứng giả thuyết trước khi sửa. Dùng bộ đếm cổng cho lỗi vật lý, kiểm tra đường đi cho định tuyến, và thử ứng dụng cho dịch vụ. Xác minh luồng gốc và luồng liên quan rồi ghi kết quả."
+        },
+        "chapter": {
+          "en": "Operations, security and troubleshooting",
+          "vi": "Vận hành, bảo mật và xử lý sự cố"
+        },
+        "task": {
+          "en": "Only one wired link accumulates CRC errors under load. What should the first controlled test isolate?",
+          "vi": "Chỉ một đường có lỗi CRC tăng khi tải. Phép thử có kiểm soát đầu tiên nên cô lập phần nào?"
+        },
+        "answer": {
+          "en": "The physical cable and interfaces",
+          "vi": "Cáp vật lý và cổng ở hai đầu"
+        },
+        "key": "networkplus-unit-structured-troubleshooting",
+        "alternative": {
+          "en": "DNS cache expiration time",
+          "vi": "Thời điểm cache DNS hết hạn"
+        }
+      }
+    ],
+    "exam": {
+      "code": "N10-009",
+      "source": "https://www.comptia.org/en-us/certifications/network/"
+    }
+  },
+  "ccnp": {
+    "units": [
+      {
+        "title": {
+          "en": "Enterprise fabric and QoS",
+          "vi": "Fabric doanh nghiệp và QoS"
+        },
+        "body": {
+          "en": "A hierarchical campus separates access, distribution and core roles. An SD-Access fabric separates endpoint identity and forwarding from the physical underlay. Mark traffic consistently at trust boundaries; queuing selects what goes first only when capacity is contested.",
+          "vi": "Campus phân tầng tách vai trò access, distribution và core. Fabric SD-Access tách định danh và chuyển tiếp đầu cuối khỏi underlay. Đánh dấu lưu lượng nhất quán tại ranh giới tin cậy; hàng đợi quyết định thứ tự khi đường truyền bị tranh chấp."
+        },
+        "chapter": {
+          "en": "Architecture and virtualization",
+          "vi": "Kiến trúc và ảo hóa"
+        },
+        "task": {
+          "en": "An overlay tunnel is configured correctly but its endpoints cannot reach each other. What must be restored first?",
+          "vi": "Cấu hình tunnel overlay đúng nhưng hai đầu không tới nhau. Khôi phục gì đầu tiên?"
+        },
+        "answer": {
+          "en": "Underlay IP reachability",
+          "vi": "Khả năng định tuyến IP của underlay"
+        },
+        "key": "ccnp-unit-enterprise-fabric-and-qos",
+        "alternative": {
+          "en": "The application's DSCP tags",
+          "vi": "Nhãn DSCP của ứng dụng"
+        }
+      },
+      {
+        "title": {
+          "en": "VRF, tunnels and virtual switching",
+          "vi": "VRF, tunnel và switch ảo"
+        },
+        "body": {
+          "en": "A VRF uses a separate routing table, allowing overlapping IP spaces until explicitly connected. GRE can carry traffic in a tunnel; protect sensitive traffic with appropriate security controls. In an overlay, identify underlay reachability and MTU independently from tenant policy.",
+          "vi": "VRF dùng bảng định tuyến riêng nên các tenant có thể trùng IP khi chưa nối chúng. GRE đóng gói lưu lượng trong tunnel; cần kiểm soát bảo mật phù hợp cho dữ liệu nhạy cảm. Với overlay, kiểm tra định tuyến và MTU underlay riêng với chính sách tenant."
+        },
+        "chapter": {
+          "en": "Architecture and virtualization",
+          "vi": "Kiến trúc và ảo hóa"
+        },
+        "task": {
+          "en": "Two tenants use the same subnet on one Layer 3 device. What can keep their routing tables separate?",
+          "vi": "Hai tenant dùng chung dải IP trên một thiết bị lớp 3. Dùng gì để giữ bảng định tuyến riêng?"
+        },
+        "answer": {
+          "en": "Separate VRFs",
+          "vi": "Các VRF riêng"
+        },
+        "key": "ccnp-unit-vrf-tunnels-and-virtual-switching",
+        "alternative": {
+          "en": "Different DNS suffixes",
+          "vi": "Hậu tố DNS khác nhau"
+        }
+      },
+      {
+        "title": {
+          "en": "STP and EtherChannel verification",
+          "vi": "Xác minh STP và EtherChannel"
+        },
+        "body": {
+          "en": "Rapid spanning tree assigns a root and converges without forwarding loops. An EtherChannel bundles compatible interfaces; mismatched trunk or link settings can leave a member suspended. Compare port-channel state, member settings and the spanning tree topology.",
+          "vi": "Rapid spanning tree chọn root và hội tụ không tạo vòng lặp chuyển tiếp. EtherChannel gộp các cổng tương thích; cấu hình trunk hoặc link lệch có thể khiến cổng bị treo. Đối chiếu trạng thái port-channel, cấu hình cổng và topo spanning tree."
+        },
+        "chapter": {
+          "en": "Routing, switching and services",
+          "vi": "Định tuyến, chuyển mạch và dịch vụ"
+        },
+        "task": {
+          "en": "One link is suspended after adding it to a working LACP bundle. What should you compare first?",
+          "vi": "Một link bị treo sau khi thêm vào LACP đang chạy. So sánh gì trước?"
+        },
+        "answer": {
+          "en": "Member speed, trunk and channel settings",
+          "vi": "Tốc độ, cấu hình trunk và channel của các cổng"
+        },
+        "key": "ccnp-unit-stp-and-etherchannel-verification",
+        "alternative": {
+          "en": "BGP local preference",
+          "vi": "Local preference của BGP"
+        }
+      },
+      {
+        "title": {
+          "en": "OSPF and eBGP decisions",
+          "vi": "Quyết định định tuyến OSPF và eBGP"
+        },
+        "body": {
+          "en": "OSPF forms adjacencies and computes paths from link-state information. eBGP exchanges reachability between autonomous systems and applies routing policy. Troubleshoot a missing path by first verifying adjacency and advertisement, then checking policy, next hop and selection.",
+          "vi": "OSPF lập adjacency và tính đường đi từ trạng thái liên kết. eBGP trao đổi tiền tố giữa các AS và áp dụng chính sách. Khi mất đường, xác minh adjacency và quảng bá trước, rồi kiểm tra policy, next hop và chọn tuyến."
+        },
+        "chapter": {
+          "en": "Routing, switching and services",
+          "vi": "Định tuyến, chuyển mạch và dịch vụ"
+        },
+        "task": {
+          "en": "An eBGP session is established but one expected prefix is absent after a policy change. What next?",
+          "vi": "Phiên eBGP đã lên nhưng thiếu một prefix sau khi đổi policy. Kiểm tra gì tiếp?"
+        },
+        "answer": {
+          "en": "Advertised prefixes and inbound/outbound filters for it",
+          "vi": "Danh sách prefix quảng bá và bộ lọc vào/ra cho prefix đó"
+        },
+        "key": "ccnp-unit-ospf-and-ebgp-decisions",
+        "alternative": {
+          "en": "Access switch STP priority",
+          "vi": "STP priority trên access switch"
+        }
+      },
+      {
+        "title": {
+          "en": "Gateway redundancy and NAT",
+          "vi": "Dự phòng gateway và NAT"
+        },
+        "body": {
+          "en": "First-hop redundancy provides a shared gateway address. Tracking can adjust priority when a router's upstream path fails despite a healthy LAN interface. NAT verification follows translations and return routing; asymmetric paths can disrupt stateful flows.",
+          "vi": "Dự phòng first-hop cấp một địa chỉ gateway chung. Tracking đổi priority khi tuyến upstream lỗi nhưng interface LAN còn khỏe. Kiểm tra NAT qua bản dịch và định tuyến chiều về; đường bất đối xứng có thể làm gián đoạn luồng có trạng thái."
+        },
+        "chapter": {
+          "en": "Routing, switching and services",
+          "vi": "Định tuyến, chuyển mạch và dịch vụ"
+        },
+        "task": {
+          "en": "The active gateway's LAN stays up when its upstream dies. What makes failover follow the outage?",
+          "vi": "LAN của gateway active còn up khi upstream mất. Cơ chế nào giúp chuyển dự phòng theo sự cố?"
+        },
+        "answer": {
+          "en": "Track upstream reachability in the redundancy configuration",
+          "vi": "Theo dõi khả năng đến upstream trong cấu hình dự phòng"
+        },
+        "key": "ccnp-unit-gateway-redundancy-and-nat",
+        "alternative": {
+          "en": "Lengthen DNS TTL",
+          "vi": "Tăng TTL DNS"
+        }
+      },
+      {
+        "title": {
+          "en": "Telemetry and fault isolation",
+          "vi": "Telemetry và cô lập lỗi"
+        },
+        "body": {
+          "en": "Syslog captures events, counters measure interface conditions, and flow records summarize traffic conversations. Time synchronization enables timeline correlation. Use a narrowly scoped observation point and compare the evidence before and after the incident.",
+          "vi": "Syslog ghi sự kiện, bộ đếm đo tình trạng cổng và flow record tóm tắt các luồng. Đồng bộ thời gian hỗ trợ ghép timeline. Giới hạn điểm quan sát và so dữ liệu trước và sau sự cố."
+        },
+        "chapter": {
+          "en": "Assurance, security and automation",
+          "vi": "Giám sát, bảo mật và tự động hóa"
+        },
+        "task": {
+          "en": "You need to identify which conversations consumed bandwidth during a spike. What source fits?",
+          "vi": "Cần biết các luồng nào dùng băng thông lúc đột biến. Dùng nguồn nào?"
+        },
+        "answer": {
+          "en": "Flow records with address, port and byte counters",
+          "vi": "Flow record có địa chỉ, cổng và số byte"
+        },
+        "key": "ccnp-unit-telemetry-and-fault-isolation",
+        "alternative": {
+          "en": "Only the boot-time device logs",
+          "vi": "Chỉ log lúc thiết bị khởi động"
+        }
+      },
+      {
+        "title": {
+          "en": "Device access and control-plane protection",
+          "vi": "Truy cập thiết bị và bảo vệ control plane"
+        },
+        "body": {
+          "en": "AAA separates authentication, authorization and accounting. Restrict the management plane to authorized sources. Control-plane policing limits traffic handled by the device CPU; validate routing adjacencies before and after a policy change.",
+          "vi": "AAA tách xác thực, phân quyền và ghi nhật ký. Giới hạn mặt phẳng quản trị cho nguồn được phép. Control-plane policing hạn chế lưu lượng CPU thiết bị phải xử lý; xác minh adjacency trước và sau thay đổi."
+        },
+        "chapter": {
+          "en": "Assurance, security and automation",
+          "vi": "Giám sát, bảo mật và tự động hóa"
+        },
+        "task": {
+          "en": "Which mechanism can preserve router CPU capacity during bursts aimed at the device itself?",
+          "vi": "Cơ chế nào bảo vệ CPU router khi có đợt lưu lượng đến chính thiết bị?"
+        },
+        "answer": {
+          "en": "Control-plane policing",
+          "vi": "Control-plane policing"
+        },
+        "key": "ccnp-unit-device-access-and-control-plane-protection",
+        "alternative": {
+          "en": "An access VLAN name change",
+          "vi": "Đổi tên access VLAN"
+        }
+      },
+      {
+        "title": {
+          "en": "Model-driven automation",
+          "vi": "Tự động hóa theo mô hình"
+        },
+        "body": {
+          "en": "YANG models structure and constraints. NETCONF and RESTCONF expose management operations; validate payloads against models and compare intended state after the change. Prefer a tested staged rollout and reuse the same declarative inputs across environments.",
+          "vi": "YANG mô tả cấu trúc và ràng buộc. NETCONF và RESTCONF cung cấp thao tác quản trị; xác thực payload theo model và so trạng thái mong muốn sau khi đổi. Thử triển khai từng đợt và tái sử dụng đầu vào khai báo."
+        },
+        "chapter": {
+          "en": "Assurance, security and automation",
+          "vi": "Giám sát, bảo mật và tự động hóa"
+        },
+        "task": {
+          "en": "A tool needs to find whether an interface property is valid before sending configuration. What defines its type and constraints?",
+          "vi": "Công cụ cần biết thuộc tính interface có hợp lệ trước khi gửi cấu hình. Thành phần nào định nghĩa kiểu và ràng buộc?"
+        },
+        "answer": {
+          "en": "The YANG model",
+          "vi": "Mô hình YANG"
+        },
+        "key": "ccnp-unit-model-driven-automation",
+        "alternative": {
+          "en": "The DNS search domain",
+          "vi": "Miền tìm kiếm DNS"
+        }
+      }
+    ],
+    "exam": {
+      "code": "350-401",
+      "source": "https://learningnetwork.cisco.com/s/encor-exam-topics"
+    }
+  },
+  "cysa": {
+    "units": [
+      {
+        "title": {
+          "en": "Triage and corroboration",
+          "vi": "Sàng lọc và đối chiếu bằng chứng"
+        },
+        "body": {
+          "en": "A detection is a hypothesis. Normalize timestamps, establish asset and identity context, then correlate multiple independent signals before escalating. A baselined service account may generate routine events, but deviations in timing and resource access increase significance.",
+          "vi": "Một cảnh báo là giả thuyết. Chuẩn hóa dấu thời gian, xác định ngữ cảnh tài sản và danh tính, rồi đối chiếu nhiều tín hiệu độc lập trước khi nâng mức. Tài khoản dịch vụ có sự kiện định kỳ, nhưng lệch giờ hoặc đổi tài nguyên truy cập có thể quan trọng."
+        },
+        "chapter": {
+          "en": "Security operations and analysis",
+          "vi": "Vận hành và phân tích bảo mật"
+        },
+        "task": {
+          "en": "An unusual sign-in alert arrives for a privileged account. What most improves triage quality?",
+          "vi": "Có cảnh báo đăng nhập lạ cho tài khoản đặc quyền. Bước nào cải thiện sàng lọc nhất?"
+        },
+        "answer": {
+          "en": "Correlate identity, endpoint and asset context",
+          "vi": "Đối chiếu ngữ cảnh danh tính, thiết bị và tài sản"
+        },
+        "key": "cysa-unit-triage-and-corroboration",
+        "alternative": {
+          "en": "Suppress all alerts for that role",
+          "vi": "Tắt mọi cảnh báo cho role đó"
+        }
+      },
+      {
+        "title": {
+          "en": "Telemetry and detection quality",
+          "vi": "Telemetry và chất lượng phát hiện"
+        },
+        "body": {
+          "en": "Endpoint, DNS, proxy and identity logs show different parts of a timeline. Check onboarding coverage, clock drift and ingestion delay before concluding there was no activity. Measure false positives alongside missed detections when tuning a rule.",
+          "vi": "Log endpoint, DNS, proxy và danh tính cho thấy các phần khác nhau của timeline. Kiểm tra độ phủ, lệch giờ và độ trễ thu thập trước khi kết luận không có hoạt động. Đo cảnh báo nhầm cùng với sự kiện bị bỏ sót khi điều chỉnh luật."
+        },
+        "chapter": {
+          "en": "Security operations and analysis",
+          "vi": "Vận hành và phân tích bảo mật"
+        },
+        "task": {
+          "en": "No endpoint events appear for a host during the incident. What should you check before ruling out host activity?",
+          "vi": "Không có log endpoint của máy khi sự cố xảy ra. Kiểm tra gì trước khi loại trừ hoạt động trên máy?"
+        },
+        "answer": {
+          "en": "Sensor health and log ingestion during the window",
+          "vi": "Tình trạng cảm biến và ingest log trong khoảng thời gian đó"
+        },
+        "key": "cysa-unit-telemetry-and-detection-quality",
+        "alternative": {
+          "en": "Only whether the alert title is descriptive",
+          "vi": "Chỉ xem tiêu đề cảnh báo có rõ không"
+        }
+      },
+      {
+        "title": {
+          "en": "Risk-based remediation",
+          "vi": "Khắc phục dựa trên rủi ro"
+        },
+        "body": {
+          "en": "Prioritize by exposure, business criticality, control effectiveness and threat context as well as severity. Validate affected versions through inventory evidence. Assign a remediation owner and deadline, then confirm the version or control through a follow-up check.",
+          "vi": "Xếp ưu tiên theo mức phơi nhiễm, độ quan trọng nghiệp vụ, hiệu quả kiểm soát và ngữ cảnh đe dọa bên cạnh mức nghiêm trọng. Xác minh phiên bản từ kho tài sản. Giao người phụ trách và hạn xử lý, rồi kiểm tra lại phiên bản hoặc kiểm soát."
+        },
+        "chapter": {
+          "en": "Vulnerability management",
+          "vi": "Quản lý lỗ hổng"
+        },
+        "task": {
+          "en": "One issue affects an Internet-facing service and another the same version behind a verified isolated lab. Which usually comes first?",
+          "vi": "Một lỗi ảnh hưởng dịch vụ public và cùng phiên bản trong lab đã cô lập. Bên nào thường nên làm trước?"
+        },
+        "answer": {
+          "en": "The exposed service, after validating business context",
+          "vi": "Dịch vụ phơi nhiễm, sau khi đối chiếu ngữ cảnh nghiệp vụ"
+        },
+        "key": "cysa-unit-risk-based-remediation",
+        "alternative": {
+          "en": "Always the lab host because isolation is evidence of compromise",
+          "vi": "Luôn là lab vì cô lập chứng minh đã có sự cố"
+        }
+      },
+      {
+        "title": {
+          "en": "Containment and evidence",
+          "vi": "Cô lập và bảo toàn chứng cứ"
+        },
+        "body": {
+          "en": "Record who collected evidence, when and from where. Choose reversible containment where feasible and coordinate with business owners for critical services. Preserve original artifacts and validate restoration before returning to normal operations.",
+          "vi": "Ghi ai thu thập chứng cứ, lúc nào và từ đâu. Ưu tiên cô lập có thể đảo ngược nếu khả thi và phối hợp chủ dịch vụ quan trọng. Bảo toàn bản gốc và xác minh khôi phục trước khi hoạt động bình thường."
+        },
+        "chapter": {
+          "en": "Incident response and reporting",
+          "vi": "Ứng phó và báo cáo sự cố"
+        },
+        "task": {
+          "en": "An endpoint is suspected and the response policy allows quarantine. Which action supports both containment and investigation?",
+          "vi": "Một endpoint bị nghi ngờ và chính sách cho cách ly. Bước nào hỗ trợ cả cô lập lẫn điều tra?"
+        },
+        "answer": {
+          "en": "Quarantine it with authorized controls and preserve evidence under the response plan",
+          "vi": "Cách ly bằng công cụ được phép và giữ chứng cứ theo phương án ứng phó"
+        },
+        "key": "cysa-unit-containment-and-evidence",
+        "alternative": {
+          "en": "Erase the host immediately without recording evidence",
+          "vi": "Xóa máy ngay mà không ghi nhận chứng cứ"
+        }
+      },
+      {
+        "title": {
+          "en": "Reports, metrics and verification",
+          "vi": "Báo cáo, chỉ số và xác minh"
+        },
+        "body": {
+          "en": "Separate observations, hypotheses and verified conclusions. Executives need business impact, ownership and decisions; responders need precise artifacts, time ranges and validation steps. Track closure against verified evidence rather than ticket movement alone.",
+          "vi": "Tách quan sát, giả thuyết và kết luận đã xác minh. Lãnh đạo cần tác động, người chịu trách nhiệm và quyết định; người xử lý cần hiện vật, khung thời gian và bước kiểm chứng cụ thể. Đóng việc theo bằng chứng đã xác minh thay vì chỉ dựa trạng thái ticket."
+        },
+        "chapter": {
+          "en": "Incident response and reporting",
+          "vi": "Ứng phó và báo cáo sự cố"
+        },
+        "task": {
+          "en": "Which evidence best supports closing a remediation item?",
+          "vi": "Bằng chứng nào hỗ trợ tốt nhất khi đóng mục khắc phục?"
+        },
+        "answer": {
+          "en": "A targeted recheck demonstrates the fix on the affected assets",
+          "vi": "Kiểm tra lại có mục tiêu xác nhận bản sửa trên tài sản bị ảnh hưởng"
+        },
+        "key": "cysa-unit-reports-metrics-and-verification",
+        "alternative": {
+          "en": "The ticket title was changed to closed",
+          "vi": "Tiêu đề ticket đã đổi thành đã đóng"
+        }
+      }
+    ],
+    "exam": {
+      "code": "CS0-004",
+      "source": "https://assets.ctfassets.net/82ripq7fjls2/7Jv57l5txHwf8jLAOsJLJy/fbd613435dca8013df644cc765d8f212/CompTIA_CySA__CS0-004_Exam_Objectives_2.0.pdf"
+    }
+  }
+}

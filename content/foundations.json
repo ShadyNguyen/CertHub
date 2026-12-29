@@ -1,0 +1,653 @@
+{
+  "az900": {
+    "units": [
+      {
+        "title": {
+          "en": "Policy, locks and cost",
+          "vi": "Policy, lock và chi phí"
+        },
+        "body": {
+          "en": "Azure Policy evaluates resource configuration, while RBAC assigns permissions and resource locks protect operations such as deletion. Apply budgets to monitor spending with alerts, then define who handles the alert and reviews the cost breakdown.",
+          "vi": "Azure Policy đánh giá cấu hình tài nguyên, RBAC cấp quyền còn resource lock bảo vệ thao tác như xóa. Dùng ngân sách để cảnh báo chi phí, rồi quy định ai xử lý và xem chi tiết chi tiêu."
+        },
+        "chapter": {
+          "en": "Governance",
+          "vi": "Quản trị cloud"
+        },
+        "task": {
+          "en": "A team must restrict resource creation to approved regions. Which mechanism expresses the rule?",
+          "vi": "Nhóm chỉ được tạo tài nguyên ở vùng đã duyệt. Cơ chế nào diễn đạt quy tắc đó?"
+        },
+        "answer": {
+          "en": "An Azure Policy assignment",
+          "vi": "Azure Policy assignment"
+        },
+        "key": "az900-unit-policy-locks-and-cost",
+        "alternative": {
+          "en": "A read-only cost report",
+          "vi": "Báo cáo chi phí chỉ đọc"
+        }
+      }
+    ]
+  },
+  "aws": {
+    "units": [
+      {
+        "title": {
+          "en": "Availability and scaling",
+          "vi": "Tính sẵn sàng và mở rộng"
+        },
+        "body": {
+          "en": "Availability Zones isolate infrastructure failures within a Region. An Elastic Load Balancer distributes traffic; an Auto Scaling group adjusts capacity. Test the loss of one zone and observe whether the remaining capacity can serve the workload.",
+          "vi": "Availability Zone cô lập sự cố hạ tầng trong một Region. Elastic Load Balancer phân phối lưu lượng; Auto Scaling group điều chỉnh dung lượng. Thử mất một zone và đo khả năng xử lý của các zone còn lại."
+        },
+        "chapter": {
+          "en": "Cloud operations",
+          "vi": "Vận hành cloud"
+        },
+        "task": {
+          "en": "Two service instances share one zone. What change improves resilience to a zone outage?",
+          "vi": "Hai instance cùng zone. Làm sao chịu được sự cố mất zone tốt hơn?"
+        },
+        "answer": {
+          "en": "Distribute service capacity across multiple zones",
+          "vi": "Phân bổ công suất dịch vụ ở nhiều zone"
+        },
+        "key": "aws-unit-availability-and-scaling",
+        "alternative": {
+          "en": "Increase the disk of one instance",
+          "vi": "Tăng ổ đĩa một instance"
+        }
+      }
+    ]
+  },
+  "rhcsa": {
+    "units": [
+      {
+        "title": {
+          "en": "Storage and persistent mounts",
+          "vi": "Lưu trữ và mount lâu dài"
+        },
+        "body": {
+          "en": "LVM separates disk capacity, volume groups and logical volumes. A file system is created on storage and mounted into the directory tree. For a persistent mount use a stable identifier in /etc/fstab and verify the entry before rebooting.",
+          "vi": "LVM tách dung lượng đĩa, volume group và logical volume. Filesystem được tạo trên thiết bị lưu trữ và mount vào cây thư mục. Với mount lâu dài, dùng định danh ổn định trong /etc/fstab và xác minh trước khi khởi động lại."
+        },
+        "chapter": {
+          "en": "Host operations",
+          "vi": "Vận hành máy chủ"
+        },
+        "task": {
+          "en": "The disk device name may change after reboot. What can anchor its fstab entry?",
+          "vi": "Tên thiết bị đĩa có thể đổi sau reboot. Dùng định danh nào trong fstab?"
+        },
+        "answer": {
+          "en": "The filesystem UUID",
+          "vi": "UUID của filesystem"
+        },
+        "key": "rhcsa-unit-storage-and-persistent-mounts",
+        "alternative": {
+          "en": "Its current /dev/sd letter only",
+          "vi": "Chỉ ký tự /dev/sd hiện tại"
+        }
+      }
+    ]
+  },
+  "cka": {
+    "units": [
+      {
+        "title": {
+          "en": "Node maintenance and recovery",
+          "vi": "Bảo trì node và khôi phục"
+        },
+        "body": {
+          "en": "Cordon prevents regular scheduling on a node; drain evicts eligible workloads and respects disruption budgets. Verify replicas and spare capacity before maintenance. For a self-managed control plane, protect etcd backups and rehearse restoring in an isolated environment.",
+          "vi": "Cordon ngăn xếp lịch workload thông thường vào node; drain di chuyển các workload đủ điều kiện và tuân thủ disruption budget. Xác minh replica và dung lượng trống trước bảo trì. Với control plane tự quản, bảo vệ bản sao etcd và tập phục hồi riêng."
+        },
+        "chapter": {
+          "en": "Cluster administration",
+          "vi": "Quản trị cụm"
+        },
+        "task": {
+          "en": "A node needs a reboot while web traffic continues. What should precede the reboot?",
+          "vi": "Một node cần reboot trong khi web vẫn có traffic. Làm gì trước?"
+        },
+        "answer": {
+          "en": "Verify capacity and gracefully drain the node",
+          "vi": "Xác minh dung lượng rồi drain node có kiểm soát"
+        },
+        "key": "cka-unit-node-maintenance-and-recovery",
+        "alternative": {
+          "en": "Delete the deployment that owns the pods",
+          "vi": "Xóa deployment đang quản lý pod"
+        }
+      }
+    ]
+  },
+  "az104": {
+    "units": [
+      {
+        "title": {
+          "en": "Monitoring, backup and restore",
+          "vi": "Giám sát, sao lưu và khôi phục"
+        },
+        "body": {
+          "en": "Metrics summarize numeric behavior, logs give detailed events and activity logs record subscription operations. An alert should identify scope, signal, threshold and action group. Pair backup with restore testing and compare recovery time to business needs.",
+          "vi": "Metric tóm tắt số liệu, log cung cấp sự kiện chi tiết và activity log ghi thao tác subscription. Alert cần scope, tín hiệu, ngưỡng và action group. Kết hợp sao lưu với thử phục hồi và đo thời gian theo nhu cầu nghiệp vụ."
+        },
+        "chapter": {
+          "en": "Operations",
+          "vi": "Vận hành"
+        },
+        "task": {
+          "en": "Which step validates that a VM backup can restore a usable application?",
+          "vi": "Bước nào kiểm chứng backup VM khôi phục được ứng dụng dùng được?"
+        },
+        "answer": {
+          "en": "Restore into an isolated environment and test the application",
+          "vi": "Restore vào môi trường độc lập rồi kiểm tra ứng dụng"
+        },
+        "key": "az104-unit-monitoring-backup-and-restore",
+        "alternative": {
+          "en": "Check that the vault has a descriptive name",
+          "vi": "Kiểm tra vault có tên dễ hiểu"
+        }
+      }
+    ]
+  },
+  "az305": {
+    "units": [
+      {
+        "title": {
+          "en": "Disaster recovery design",
+          "vi": "Thiết kế phục hồi thảm họa"
+        },
+        "body": {
+          "en": "Start with outage and data-loss tolerances. Redundancy handles a component failure; region recovery also needs routing, identities, secrets, dependency readiness and a failover plan. Rehearse failover and failback with a workload owner.",
+          "vi": "Bắt đầu từ ngưỡng dừng và mất dữ liệu. Dự phòng xử lý lỗi thành phần; phục hồi vùng còn cần routing, danh tính, secret, phụ thuộc và kế hoạch chuyển vùng. Diễn tập chuyển sang và quay lại với chủ workload."
+        },
+        "chapter": {
+          "en": "Architecture decisions",
+          "vi": "Quyết định kiến trúc"
+        },
+        "task": {
+          "en": "What evidence best validates a regional design against its RTO?",
+          "vi": "Bằng chứng nào tốt nhất để kiểm tra kiến trúc vùng theo RTO?"
+        },
+        "answer": {
+          "en": "A timed recovery drill covering dependencies",
+          "vi": "Diễn tập có đo thời gian và bao gồm phụ thuộc"
+        },
+        "key": "az305-unit-disaster-recovery-design",
+        "alternative": {
+          "en": "A screenshot of two configured regions",
+          "vi": "Ảnh cấu hình hai vùng"
+        }
+      }
+    ]
+  },
+  "awssaa": {
+    "units": [
+      {
+        "title": {
+          "en": "Decoupled event processing",
+          "vi": "Xử lý sự kiện tách rời"
+        },
+        "body": {
+          "en": "An SQS queue buffers processing work so producers can operate during short consumer outages. Standard queues can redeliver, so make handlers idempotent. Set a visibility timeout for processing duration and monitor the oldest pending message.",
+          "vi": "SQS đệm tác vụ để producer tiếp tục khi consumer tạm lỗi. Standard queue có thể giao lặp nên handler cần idempotent. Đặt visibility timeout theo thời gian xử lý và theo dõi tuổi thông điệp tồn lâu nhất."
+        },
+        "chapter": {
+          "en": "Reliability architecture",
+          "vi": "Kiến trúc tin cậy"
+        },
+        "task": {
+          "en": "One order event may arrive twice. What protects against duplicate billing?",
+          "vi": "Một sự kiện đơn hàng có thể đến hai lần. Cách nào tránh tính tiền trùng?"
+        },
+        "answer": {
+          "en": "An idempotency key tracked by the billing service",
+          "vi": "Idempotency key do dịch vụ thanh toán lưu"
+        },
+        "key": "awssaa-unit-decoupled-event-processing",
+        "alternative": {
+          "en": "A larger producer instance",
+          "vi": "Instance producer lớn hơn"
+        }
+      }
+    ]
+  },
+  "awsdva": {
+    "units": [
+      {
+        "title": {
+          "en": "Canary and rollback",
+          "vi": "Canary và rollback"
+        },
+        "body": {
+          "en": "A versioned Lambda alias can shift a small share of traffic to a candidate version. Set measurable rollback thresholds before rollout. Review downstream compatibility and confirm metrics returned to baseline after a rollback.",
+          "vi": "Lambda alias theo phiên bản có thể chuyển một phần nhỏ traffic sang bản mới. Đặt ngưỡng rollback đo được trước khi triển khai. Xem khả năng tương thích downstream và kiểm tra metric về mức chuẩn sau rollback."
+        },
+        "chapter": {
+          "en": "Safe deployments",
+          "vi": "Triển khai có kiểm soát"
+        },
+        "task": {
+          "en": "Error rates jump only for the new function version receiving 5% of traffic. What is the immediate rollout decision?",
+          "vi": "Tỷ lệ lỗi tăng riêng ở phiên bản nhận 5% traffic. Quyết định triển khai là gì?"
+        },
+        "answer": {
+          "en": "Move the traffic weight back to the healthy version",
+          "vi": "Chuyển trọng số về phiên bản đang khỏe"
+        },
+        "key": "awsdva-unit-canary-and-rollback",
+        "alternative": {
+          "en": "Increase the candidate traffic to 100%",
+          "vi": "Tăng traffic bản mới lên 100%"
+        }
+      }
+    ]
+  },
+  "gcp-ace": {
+    "units": [
+      {
+        "title": {
+          "en": "IAM and service accounts",
+          "vi": "IAM và service account"
+        },
+        "body": {
+          "en": "Service accounts represent workloads. Grant the workload only its required permissions and prefer attached or federated credentials over long-lived keys. Check both the actor and target resource when tracing a permission denial.",
+          "vi": "Service account đại diện workload. Chỉ cấp quyền cần thiết và ưu tiên credential gắn với workload hoặc liên kết danh tính. Xác định cả chủ thể và tài nguyên khi điều tra quyền bị từ chối."
+        },
+        "chapter": {
+          "en": "Service operations",
+          "vi": "Vận hành dịch vụ"
+        },
+        "task": {
+          "en": "A Cloud Run service reads one storage bucket. Where can you scope the read grant?",
+          "vi": "Dịch vụ Cloud Run chỉ đọc một bucket. Có thể giới hạn quyền đọc ở đâu?"
+        },
+        "answer": {
+          "en": "The bucket policy for the service account",
+          "vi": "IAM policy cấp bucket cho service account"
+        },
+        "key": "gcp-ace-unit-iam-and-service-accounts",
+        "alternative": {
+          "en": "Organization-wide owner role",
+          "vi": "Role owner toàn tổ chức"
+        }
+      }
+    ]
+  },
+  "gcp-pca": {
+    "units": [
+      {
+        "title": {
+          "en": "Migration waves and rollback",
+          "vi": "Chuyển đổi theo đợt và rollback"
+        },
+        "body": {
+          "en": "Map application dependencies and data consistency requirements before moving a workload. Pick a low-risk wave, define cutover and rollback criteria, and validate workload behavior with actual latency and data checks.",
+          "vi": "Lập bản đồ phụ thuộc và yêu cầu nhất quán dữ liệu trước khi di chuyển workload. Chọn đợt ít rủi ro, đặt điều kiện cutover và rollback, kiểm chứng bằng độ trễ và dữ liệu thực tế."
+        },
+        "chapter": {
+          "en": "Architecture and migration",
+          "vi": "Kiến trúc và di chuyển"
+        },
+        "task": {
+          "en": "A migration copies records continuously. What should be verified before stopping writes to the source?",
+          "vi": "Migration sao chép bản ghi liên tục. Kiểm tra gì trước khi dừng ghi ở nguồn?"
+        },
+        "answer": {
+          "en": "Replication lag, reconciliation and a controlled rollback path",
+          "vi": "Độ trễ sao chép, đối soát và phương án rollback"
+        },
+        "key": "gcp-pca-unit-migration-waves-and-rollback",
+        "alternative": {
+          "en": "Only that both projects have matching labels",
+          "vi": "Chỉ cần nhãn project giống nhau"
+        }
+      }
+    ]
+  },
+  "sc900": {
+    "units": [
+      {
+        "title": {
+          "en": "Conditional access and data classification",
+          "vi": "Conditional access và phân loại dữ liệu"
+        },
+        "body": {
+          "en": "Conditional Access evaluates signals such as user, device and location to decide access requirements. Sensitivity labels classify and can protect data. Plan identity policies and information protection as complementary controls.",
+          "vi": "Conditional Access đánh giá tín hiệu như người dùng, thiết bị và vị trí để quyết định yêu cầu truy cập. Sensitivity label phân loại và có thể bảo vệ dữ liệu. Xem chính sách danh tính và bảo vệ thông tin là kiểm soát bổ trợ."
+        },
+        "chapter": {
+          "en": "Identity and compliance",
+          "vi": "Danh tính và tuân thủ"
+        },
+        "task": {
+          "en": "Which control can require additional verification when sensitive resources are accessed from an unmanaged device?",
+          "vi": "Kiểm soát nào yêu cầu xác minh thêm khi thiết bị không được quản lý truy cập tài nguyên nhạy cảm?"
+        },
+        "answer": {
+          "en": "Conditional Access",
+          "vi": "Conditional Access"
+        },
+        "key": "sc900-unit-conditional-access-and-data-classification",
+        "alternative": {
+          "en": "A retention period alone",
+          "vi": "Chỉ thời hạn lưu giữ"
+        }
+      }
+    ]
+  },
+  "isc2cc": {
+    "units": [
+      {
+        "title": {
+          "en": "Continuity, recovery and incidents",
+          "vi": "Liên tục, phục hồi và sự cố"
+        },
+        "body": {
+          "en": "Incident response coordinates detection and containment. Disaster recovery restores technology services. Business continuity keeps essential business processes running during disruption. An exercise should name an owner and success criteria for each.",
+          "vi": "Ứng phó sự cố điều phối phát hiện và cô lập. Disaster recovery khôi phục dịch vụ kỹ thuật. Business continuity duy trì nghiệp vụ thiết yếu khi gián đoạn. Mỗi phần trong diễn tập cần người phụ trách và tiêu chí đạt."
+        },
+        "chapter": {
+          "en": "Operations and resilience",
+          "vi": "Vận hành và khả năng phục hồi"
+        },
+        "task": {
+          "en": "Staff temporarily accept orders using an approved offline procedure during an outage. Which plan covers the work?",
+          "vi": "Nhân viên tạm nhận đơn theo thủ tục offline đã duyệt khi hệ thống hỏng. Thuộc kế hoạch nào?"
+        },
+        "answer": {
+          "en": "Business continuity",
+          "vi": "Duy trì hoạt động nghiệp vụ"
+        },
+        "key": "isc2cc-unit-continuity-recovery-and-incidents",
+        "alternative": {
+          "en": "Only disaster recovery of the database",
+          "vi": "Chỉ phục hồi database"
+        }
+      }
+    ]
+  },
+  "cissp": {
+    "units": [
+      {
+        "title": {
+          "en": "Risk, control evidence and lifecycle",
+          "vi": "Rủi ro, bằng chứng kiểm soát và vòng đời"
+        },
+        "body": {
+          "en": "Identify assets, threats, weaknesses and business impact before selecting controls. A risk owner can accept residual risk after controls are evaluated. Evidence should show control scope, operating effectiveness and who reviewed the result.",
+          "vi": "Xác định tài sản, mối đe dọa, điểm yếu và tác động trước khi chọn kiểm soát. Chủ rủi ro có thể chấp nhận rủi ro còn lại sau đánh giá. Bằng chứng cần cho thấy phạm vi, hiệu quả vận hành và người xét duyệt."
+        },
+        "chapter": {
+          "en": "Security governance and engineering",
+          "vi": "Quản trị và kỹ thuật bảo mật"
+        },
+        "task": {
+          "en": "A team applied a new control but documented no evidence it operates. What best establishes effectiveness?",
+          "vi": "Nhóm đã áp dụng kiểm soát mới nhưng chưa có chứng cứ vận hành. Điều gì chứng minh hiệu quả tốt nhất?"
+        },
+        "answer": {
+          "en": "A representative test with documented scope and actual results",
+          "vi": "Phép thử đại diện có phạm vi và kết quả thực tế được ghi lại"
+        },
+        "key": "cissp-unit-risk-control-evidence-and-lifecycle",
+        "alternative": {
+          "en": "A policy naming the control only",
+          "vi": "Chính sách chỉ ghi tên kiểm soát"
+        }
+      }
+    ]
+  },
+  "lfcs": {
+    "units": [
+      {
+        "title": {
+          "en": "Systemd and service diagnosis",
+          "vi": "Systemd và chẩn đoán dịch vụ"
+        },
+        "body": {
+          "en": "A unit defines a service and its dependencies. systemctl status reports service state, and journalctl -u narrows logs to the unit. Validate the service configuration and dependency readiness before restarting a failing service.",
+          "vi": "Unit định nghĩa dịch vụ và phụ thuộc. systemctl status báo trạng thái, journalctl -u lọc log theo unit. Xác minh cấu hình và phụ thuộc trước khi khởi động lại dịch vụ lỗi."
+        },
+        "chapter": {
+          "en": "Systems operation",
+          "vi": "Vận hành hệ thống"
+        },
+        "task": {
+          "en": "A service immediately exits after a configuration change. What is the most direct evidence?",
+          "vi": "Dịch vụ thoát ngay sau thay đổi cấu hình. Xem dữ liệu nào trực tiếp nhất?"
+        },
+        "answer": {
+          "en": "Unit status and its recent journal entries",
+          "vi": "Trạng thái unit và các log gần nhất"
+        },
+        "key": "lfcs-unit-systemd-and-service-diagnosis",
+        "alternative": {
+          "en": "The client's DNS cache alone",
+          "vi": "Chỉ cache DNS client"
+        }
+      }
+    ]
+  },
+  "rhce": {
+    "units": [
+      {
+        "title": {
+          "en": "Idempotency, handlers and rolling changes",
+          "vi": "Idempotency, handler và triển khai cuốn chiếu"
+        },
+        "body": {
+          "en": "An idempotent playbook leaves no unnecessary changes on a second run. Native modules report changed state, so handlers restart services only after relevant changes. Use serial batches to limit blast radius and verify a batch before advancing.",
+          "vi": "Playbook idempotent không tạo thay đổi thừa khi chạy lại. Module báo trạng thái changed để handler chỉ restart dịch vụ khi có đổi liên quan. Dùng serial theo nhóm nhỏ, xác minh nhóm hiện tại trước khi tiếp tục."
+        },
+        "chapter": {
+          "en": "Automation quality",
+          "vi": "Chất lượng tự động hóa"
+        },
+        "task": {
+          "en": "A web service should restart only after its template changes. How should the task trigger it?",
+          "vi": "Web chỉ cần restart khi template đổi. Task nên kích hoạt thế nào?"
+        },
+        "answer": {
+          "en": "Notify a restart handler from the template task",
+          "vi": "Notify handler restart từ task template"
+        },
+        "key": "rhce-unit-idempotency-handlers-and-rolling-changes",
+        "alternative": {
+          "en": "Restart unconditionally on every run",
+          "vi": "Luôn restart mỗi lần chạy"
+        }
+      }
+    ]
+  },
+  "ckad": {
+    "units": [
+      {
+        "title": {
+          "en": "Health probes and safe rollouts",
+          "vi": "Probe và triển khai ổn định"
+        },
+        "body": {
+          "en": "A startup probe allows a slow initialization period. Readiness controls whether a pod should serve traffic. A liveness failure can restart a container. Select thresholds carefully and verify deployment status, events and endpoint membership during rollout.",
+          "vi": "Startup probe cho phép thời gian khởi động dài. Readiness quyết định pod có nhận traffic. Liveness lỗi có thể restart container. Chọn ngưỡng cẩn thận và kiểm tra trạng thái rollout, event và endpoint."
+        },
+        "chapter": {
+          "en": "Application reliability",
+          "vi": "Độ tin cậy ứng dụng"
+        },
+        "task": {
+          "en": "A service can stay running during a temporary upstream outage but should stop receiving traffic. Which probe reflects that requirement?",
+          "vi": "Ứng dụng có thể tiếp tục chạy khi upstream lỗi tạm thời nhưng cần ngừng nhận traffic. Probe nào phù hợp?"
+        },
+        "answer": {
+          "en": "Readiness probe",
+          "vi": "Readiness probe"
+        },
+        "key": "ckad-unit-health-probes-and-safe-rollouts",
+        "alternative": {
+          "en": "Liveness probe",
+          "vi": "Liveness probe"
+        }
+      }
+    ]
+  },
+  "terraform": {
+    "units": [
+      {
+        "title": {
+          "en": "Remote state, drift and import",
+          "vi": "Remote state, drift và import"
+        },
+        "body": {
+          "en": "State binds configuration to provider objects. Use a protected remote backend and locking where supported for team changes. Import binds an existing resource to its configuration; inspect the next plan and reconcile unintended drift before applying.",
+          "vi": "State liên kết cấu hình với đối tượng provider. Dùng backend từ xa được bảo vệ và lock nếu backend hỗ trợ khi làm việc nhóm. Import liên kết tài nguyên hiện có; xem plan tiếp theo và xử lý drift ngoài ý muốn trước khi apply."
+        },
+        "chapter": {
+          "en": "State and collaboration",
+          "vi": "State và cộng tác"
+        },
+        "task": {
+          "en": "You want Terraform to manage an existing resource and avoid recreating it. What action should you plan?",
+          "vi": "Muốn Terraform quản lý tài nguyên hiện có và tránh tạo lại. Dự tính làm gì?"
+        },
+        "answer": {
+          "en": "Import to the matching resource address and inspect the plan",
+          "vi": "Import vào địa chỉ tài nguyên tương ứng rồi xem plan"
+        },
+        "key": "terraform-unit-remote-state-drift-and-import",
+        "alternative": {
+          "en": "Delete the remote object before every plan",
+          "vi": "Xóa tài nguyên trước mọi lần chạy plan"
+        }
+      }
+    ]
+  },
+  "dp900": {
+    "units": [
+      {
+        "title": {
+          "en": "Transactional and analytical workloads",
+          "vi": "Nghiệp vụ giao dịch và phân tích"
+        },
+        "body": {
+          "en": "Transactional systems optimize concurrent short reads and writes with integrity. Analytical systems optimize aggregation over large sets. Select the workload pattern before comparing engines; separate analytical copies when reporting would affect operational latency.",
+          "vi": "Hệ giao dịch tối ưu nhiều thao tác đọc ghi ngắn và giữ tính toàn vẹn. Hệ phân tích tối ưu tổng hợp tập lớn. Xác định loại workload trước khi chọn engine; tách bản phân tích khi báo cáo ảnh hưởng độ trễ vận hành."
+        },
+        "chapter": {
+          "en": "Data design",
+          "vi": "Thiết kế dữ liệu"
+        },
+        "task": {
+          "en": "A monthly report scans years of order history and groups results by region. What pattern is it?",
+          "vi": "Báo cáo tháng quét lịch sử nhiều năm và nhóm theo vùng. Thuộc loại workload nào?"
+        },
+        "answer": {
+          "en": "Analytical processing",
+          "vi": "Xử lý phân tích"
+        },
+        "key": "dp900-unit-transactional-and-analytical-workloads",
+        "alternative": {
+          "en": "A short point-of-sale transaction",
+          "vi": "Giao dịch bán hàng ngắn"
+        }
+      }
+    ]
+  },
+  "pl300": {
+    "units": [
+      {
+        "title": {
+          "en": "Star schema and filter context",
+          "vi": "Star schema và filter context"
+        },
+        "body": {
+          "en": "Facts hold events at a defined grain; dimensions describe entities used to slice those facts. Measures calculate in filter context. Validate relationships and filter direction with a small set where totals can be computed by hand.",
+          "vi": "Fact lưu sự kiện ở mức chi tiết xác định; dimension mô tả đối tượng dùng để phân tích fact. Measure chạy theo filter context. Kiểm tra relationship và chiều lọc trên tập nhỏ tự tính được tổng."
+        },
+        "chapter": {
+          "en": "Model and analysis",
+          "vi": "Mô hình và phân tích"
+        },
+        "task": {
+          "en": "One measure should recalculate sales when users select a region. Where should the dynamic aggregation live?",
+          "vi": "Một chỉ số cần tính lại doanh số khi chọn vùng. Đặt phép tổng hợp động ở đâu?"
+        },
+        "answer": {
+          "en": "In a measure evaluated in filter context",
+          "vi": "Trong measure tính theo filter context"
+        },
+        "key": "pl300-unit-star-schema-and-filter-context",
+        "alternative": {
+          "en": "In a static text column on the region table",
+          "vi": "Cột text tĩnh trong bảng vùng"
+        }
+      }
+    ]
+  },
+  "itil": {
+    "units": [
+      {
+        "title": {
+          "en": "Incident, problem and change",
+          "vi": "Incident, problem và change"
+        },
+        "body": {
+          "en": "Incident management restores service quickly. Problem management investigates causes and workarounds. Change enablement assesses risks and coordinates changes. A failing service may need all three practices at different stages.",
+          "vi": "Incident management khôi phục dịch vụ nhanh. Problem management điều tra nguyên nhân và phương án tạm. Change enablement đánh giá rủi ro và điều phối thay đổi. Một sự cố có thể cần cả ba ở các giai đoạn khác nhau."
+        },
+        "chapter": {
+          "en": "Service management",
+          "vi": "Quản lý dịch vụ"
+        },
+        "task": {
+          "en": "Service has been restored after repeated outages, and the team now investigates the underlying cause. Which practice leads?",
+          "vi": "Dịch vụ đã phục hồi sau nhiều lần lỗi; nhóm đang điều tra nguyên nhân gốc. Thực hành nào dẫn dắt?"
+        },
+        "answer": {
+          "en": "Problem management",
+          "vi": "Problem management"
+        },
+        "key": "itil-unit-incident-problem-and-change",
+        "alternative": {
+          "en": "Service request management",
+          "vi": "Service request management"
+        }
+      }
+    ]
+  },
+  "psm": {
+    "units": [
+      {
+        "title": {
+          "en": "Sprint Goal, inspection and adaptation",
+          "vi": "Sprint Goal, kiểm tra và thích nghi"
+        },
+        "body": {
+          "en": "A Sprint Goal gives the team a shared objective. Developers adapt the Sprint Backlog as they learn. At Sprint Review, the team and stakeholders inspect outcomes and adapt future work; the Retrospective focuses on improving how the team works.",
+          "vi": "Sprint Goal tạo mục tiêu chung. Developers điều chỉnh Sprint Backlog khi có thêm thông tin. Sprint Review giúp nhóm và bên liên quan xem kết quả để điều chỉnh hướng tiếp theo; Retrospective tập trung cải thiện cách làm."
+        },
+        "chapter": {
+          "en": "Empirical delivery",
+          "vi": "Phát triển thực nghiệm"
+        },
+        "task": {
+          "en": "The team and stakeholders need to inspect what changed in the product and discuss what to do next. Which event fits?",
+          "vi": "Nhóm và bên liên quan cần kiểm tra sản phẩm thay đổi ra sao và trao đổi hướng tiếp theo. Sự kiện nào phù hợp?"
+        },
+        "answer": {
+          "en": "Sprint Review",
+          "vi": "Sprint Review"
+        },
+        "key": "psm-unit-sprint-goal-inspection-and-adaptation",
+        "alternative": {
+          "en": "Daily Scrum",
+          "vi": "Daily Scrum"
+        }
+      }
+    ]
+  }
+}

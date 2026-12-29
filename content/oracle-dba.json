@@ -1,0 +1,868 @@
+{
+  "oradba1": {
+    "units": [
+      {
+        "title": {
+          "en": "Instance startup",
+          "vi": "Khởi động instance"
+        },
+        "body": {
+          "en": "An instance is the SGA plus background processes. NOMOUNT reads initialization parameters and starts the instance; MOUNT opens the control files; OPEN makes data files and online redo available. Query V$INSTANCE and V$DATABASE from a privileged lab session to distinguish the stages.",
+          "vi": "Instance gồm SGA và các tiến trình nền. NOMOUNT đọc tham số và khởi động instance; MOUNT mở control file; OPEN đưa datafile và online redo vào sử dụng. Dùng V$INSTANCE và V$DATABASE trong phiên lab có quyền để phân biệt các giai đoạn."
+        },
+        "chapter": {
+          "en": "Instance and connectivity",
+          "vi": "Instance và kết nối"
+        },
+        "task": {
+          "en": "The control file is readable and you need database metadata while keeping application access closed. Which stage fits?",
+          "vi": "Control file đọc được; cần xem metadata nhưng chưa cho ứng dụng truy cập. Chọn trạng thái nào?"
+        },
+        "answer": {
+          "en": "MOUNT",
+          "vi": "MOUNT"
+        },
+        "key": "oradba1-unit-instance-startup",
+        "alternative": {
+          "en": "OPEN READ WRITE",
+          "vi": "OPEN READ WRITE"
+        },
+        "exercise": {
+          "task": {
+            "en": "Draw the path from an idle instance to OPEN. Label the files read at each stage, then query V$INSTANCE.STATUS in an isolated test instance at the stage already available.",
+            "vi": "Vẽ đường đi từ instance chưa khởi động tới OPEN. Ghi file được đọc ở mỗi bước, rồi truy vấn V$INSTANCE.STATUS ở trạng thái sẵn có trong instance thử nghiệm."
+          },
+          "answer": {
+            "en": "NOMOUNT reads the parameter file; MOUNT reads control files; OPEN opens data and redo files. V$INSTANCE.STATUS reports STARTED, MOUNTED or OPEN.",
+            "vi": "NOMOUNT đọc file tham số, MOUNT đọc control file, OPEN mở datafile và redo. V$INSTANCE.STATUS lần lượt có thể hiện STARTED, MOUNTED hoặc OPEN."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Memory and parameters",
+          "vi": "Bộ nhớ và tham số"
+        },
+        "body": {
+          "en": "The SGA is shared across sessions; a server process uses private PGA memory for work such as sorts. An SPFILE persists parameter changes. For a dynamic parameter, SCOPE=MEMORY affects this startup only and SCOPE=BOTH updates memory and the SPFILE.",
+          "vi": "SGA dùng chung giữa các phiên; server process dùng PGA riêng cho việc như sắp xếp. SPFILE lưu thay đổi qua lần khởi động. Với tham số động, SCOPE=MEMORY chỉ đổi lần chạy hiện tại, còn SCOPE=BOTH đổi cả bộ nhớ và SPFILE."
+        },
+        "chapter": {
+          "en": "Instance and connectivity",
+          "vi": "Instance và kết nối"
+        },
+        "task": {
+          "en": "You need a temporary change to a dynamic lab parameter. What scope should you request?",
+          "vi": "Bạn cần thử tham số động trong một lần chạy lab. Chọn scope nào?"
+        },
+        "answer": {
+          "en": "MEMORY",
+          "vi": "MEMORY"
+        },
+        "key": "oradba1-unit-memory-and-parameters",
+        "alternative": {
+          "en": "SPFILE only",
+          "vi": "Chỉ SPFILE"
+        },
+        "exercise": {
+          "task": {
+            "en": "In a DBA lab session, compare SHOW PARAMETER sga_target and SHOW PARAMETER pga_aggregate_target. Sketch where two sessions perform sorts and where both can reuse cached database blocks.",
+            "vi": "Trong phiên DBA thử nghiệm, so SHOW PARAMETER sga_target và SHOW PARAMETER pga_aggregate_target. Vẽ vị trí hai phiên sắp xếp và nơi cả hai dùng chung block đệm."
+          },
+          "answer": {
+            "en": "Each server process uses private PGA for work areas. Cached database blocks belong to the shared buffer cache inside the SGA.",
+            "vi": "Mỗi server process dùng PGA riêng cho work area. Block cache nằm trong buffer cache dùng chung thuộc SGA."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Oracle Net and services",
+          "vi": "Oracle Net và service"
+        },
+        "body": {
+          "en": "A listener accepts connection requests and forwards them using registered services. SERVICE_NAME identifies a service, while SID identifies an instance. Compare lsnrctl services with the connect descriptor when a client reaches the host but gets ORA-12514.",
+          "vi": "Listener tiếp nhận yêu cầu kết nối và chuyển theo service đã đăng ký. SERVICE_NAME chỉ dịch vụ, SID chỉ instance. Khi client tới được host nhưng gặp ORA-12514, đối chiếu lsnrctl services với connect descriptor."
+        },
+        "chapter": {
+          "en": "Instance and connectivity",
+          "vi": "Instance và kết nối"
+        },
+        "task": {
+          "en": "A PDB is open and direct access works via another service. A new connect string names an unregistered service. What do you inspect first?",
+          "vi": "PDB mở, một service khác chạy được nhưng chuỗi mới gọi service chưa đăng ký. Kiểm tra gì trước?"
+        },
+        "answer": {
+          "en": "The listener service list and requested SERVICE_NAME",
+          "vi": "Danh sách service của listener và SERVICE_NAME được yêu cầu"
+        },
+        "key": "oradba1-unit-oracle-net-and-services",
+        "alternative": {
+          "en": "The user's default tablespace",
+          "vi": "Tablespace mặc định của người dùng"
+        },
+        "exercise": {
+          "task": {
+            "en": "Run lsnrctl services in a test environment; compare its registered services with V$SERVICES and a connect descriptor. Annotate HOST, PORT and SERVICE_NAME.",
+            "vi": "Chạy lsnrctl services trong lab, so các service đã đăng ký với V$SERVICES và connect descriptor. Ghi vai trò HOST, PORT và SERVICE_NAME."
+          },
+          "answer": {
+            "en": "HOST and PORT identify the listener endpoint. SERVICE_NAME must match a service the listener can route.",
+            "vi": "HOST và PORT chỉ điểm cuối listener. SERVICE_NAME phải khớp một dịch vụ listener có thể định tuyến."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Installation and DBCA",
+          "vi": "Cài đặt và DBCA"
+        },
+        "body": {
+          "en": "Install database software into an Oracle home before creating a database. DBCA provisions a database from a template and asks for storage, memory and container settings. Record the home and inventory separately from the database files to plan maintenance.",
+          "vi": "Cài phần mềm database vào Oracle home trước khi tạo database. DBCA tạo database từ mẫu và hỏi cấu hình lưu trữ, bộ nhớ, container. Ghi lại home và inventory riêng với file dữ liệu để chuẩn bị bảo trì."
+        },
+        "chapter": {
+          "en": "Instance and connectivity",
+          "vi": "Instance và kết nối"
+        },
+        "task": {
+          "en": "The database software is installed and you need a new lab database with a PDB. Which tool creates it?",
+          "vi": "Phần mềm đã cài; cần tạo database lab có PDB. Dùng công cụ nào?"
+        },
+        "answer": {
+          "en": "DBCA",
+          "vi": "DBCA"
+        },
+        "key": "oradba1-unit-installation-and-dbca",
+        "alternative": {
+          "en": "lsnrctl",
+          "vi": "lsnrctl"
+        },
+        "exercise": {
+          "task": {
+            "en": "Write a DBCA provisioning checklist for a test CDB with one PDB. Include Oracle home, file locations, memory, listener service and a post-create verification query.",
+            "vi": "Viết checklist tạo một CDB và một PDB bằng DBCA. Ghi Oracle home, vị trí file, bộ nhớ, listener service và truy vấn xác minh sau tạo."
+          },
+          "answer": {
+            "en": "Software home and database files are separate. Verify the PDB name and open mode with V$PDBS, then connect by its service.",
+            "vi": "Oracle home và file database nằm riêng. Kiểm tra tên PDB và open mode bằng V$PDBS rồi thử kết nối theo service."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Tablespaces, segments and undo",
+          "vi": "Tablespace, segment và undo"
+        },
+        "body": {
+          "en": "A segment belongs to a tablespace and grows by allocating extents, each a collection of blocks. A tablespace uses one or more files; quotas govern user allocation inside it. Undo preserves old values for read consistency and rollback, whereas redo records changes for recovery.",
+          "vi": "Segment thuộc tablespace và tăng bằng extent, mỗi extent là một nhóm block. Tablespace dùng một hoặc nhiều file; quota giới hạn cấp phát theo user. Undo giữ giá trị cũ để đọc nhất quán và rollback, còn redo ghi thay đổi để phục hồi."
+        },
+        "chapter": {
+          "en": "Storage, access and utilities",
+          "vi": "Lưu trữ, truy cập và công cụ"
+        },
+        "task": {
+          "en": "A report must read an earlier committed value while another session is updating the row. Which information supports this?",
+          "vi": "Báo cáo cần đọc giá trị đã commit trước đó trong lúc phiên khác cập nhật. Thông tin nào hỗ trợ?"
+        },
+        "answer": {
+          "en": "Undo data",
+          "vi": "Dữ liệu undo"
+        },
+        "key": "oradba1-unit-tablespaces-segments-and-undo",
+        "alternative": {
+          "en": "A client-side cursor cache exclusively",
+          "vi": "Chỉ cache cursor ở client"
+        },
+        "exercise": {
+          "task": {
+            "en": "In a disposable PDB, select TABLESPACE_NAME, SEGMENT_NAME and BYTES from USER_SEGMENTS for a lab table. Draw how one segment relates to extents and blocks.",
+            "vi": "Trong PDB dùng thử, truy vấn TABLESPACE_NAME, SEGMENT_NAME và BYTES từ USER_SEGMENTS cho bảng lab. Vẽ mối liên hệ giữa segment, extent và block."
+          },
+          "answer": {
+            "en": "The segment belongs to one tablespace and occupies one or more extents after storage allocation; each extent consists of database blocks.",
+            "vi": "Segment thuộc một tablespace và chiếm một hoặc nhiều extent sau cấp phát; mỗi extent gồm các block database."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Users, roles and audit",
+          "vi": "User, role và audit"
+        },
+        "body": {
+          "en": "System privileges permit actions such as creating a session. Object privileges control actions on a named object. Grant SELECT on a reporting view through a read-only role, use profiles for account limits, and verify selected access with a unified audit policy.",
+          "vi": "System privilege cho phép thao tác như tạo phiên. Object privilege kiểm soát thao tác trên đối tượng cụ thể. Cấp SELECT trên view báo cáo qua role chỉ đọc, dùng profile để giới hạn tài khoản, và theo dõi truy cập bằng unified audit policy."
+        },
+        "chapter": {
+          "en": "Storage, access and utilities",
+          "vi": "Lưu trữ, truy cập và công cụ"
+        },
+        "task": {
+          "en": "An analyst should read only a specific sales view. Which grant is appropriate?",
+          "vi": "Nhà phân tích chỉ cần đọc một view doanh thu. Nên cấp gì?"
+        },
+        "answer": {
+          "en": "SELECT on the sales view",
+          "vi": "SELECT trên view doanh thu"
+        },
+        "key": "oradba1-unit-users-roles-and-audit",
+        "alternative": {
+          "en": "SELECT ANY TABLE",
+          "vi": "SELECT ANY TABLE"
+        },
+        "exercise": {
+          "task": {
+            "en": "Design a read-only reporting account in a disposable PDB. Use a role for SELECT on one test view and list one allowed and one denied operation to check access.",
+            "vi": "Thiết kế tài khoản báo cáo chỉ đọc trong PDB dùng thử. Dùng role cho SELECT trên một view lab và liệt kê một phép thử được phép, một phép thử bị chặn."
+          },
+          "answer": {
+            "en": "The account connects with CREATE SESSION and reads the named view. SELECT against confidential base tables and modifying the view should be denied.",
+            "vi": "Tài khoản kết nối với CREATE SESSION và đọc view chỉ định. Truy vấn bảng nền nhạy cảm và sửa view phải bị chặn."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Data Pump and SQL Loader",
+          "vi": "Data Pump và SQL Loader"
+        },
+        "body": {
+          "en": "Data Pump transfers database objects and data using server-side jobs and DIRECTORY objects. SQL*Loader reads input records into tables according to a control file. A read grant on a database DIRECTORY does not by itself grant the Oracle OS account access to the underlying path.",
+          "vi": "Data Pump chuyển đối tượng và dữ liệu qua job phía server và DIRECTORY object. SQL*Loader nạp các bản ghi theo control file. Quyền đọc DIRECTORY trong database không tự cấp quyền hệ điều hành cho Oracle trên thư mục thật."
+        },
+        "chapter": {
+          "en": "Storage, access and utilities",
+          "vi": "Lưu trữ, truy cập và công cụ"
+        },
+        "task": {
+          "en": "A handoff contains a CSV and fixed mappings from input fields to table columns. Which utility suits the load?",
+          "vi": "Nhóm nguồn giao CSV và ánh xạ từng trường vào cột bảng. Dùng công cụ nào?"
+        },
+        "answer": {
+          "en": "SQL*Loader",
+          "vi": "SQL*Loader"
+        },
+        "key": "oradba1-unit-data-pump-and-sql-loader",
+        "alternative": {
+          "en": "Data Pump Import for a .dmp file",
+          "vi": "Data Pump Import dành cho file .dmp"
+        },
+        "exercise": {
+          "task": {
+            "en": "For a lab schema migration, prepare a checklist locating the Data Pump dump file, database DIRECTORY object and log. For a CSV handoff, sketch a separate loader control file mapping.",
+            "vi": "Với ca chuyển schema lab, lên checklist tìm dump, DIRECTORY object và log của Data Pump. Với CSV, phác ánh xạ control file của SQL*Loader."
+          },
+          "answer": {
+            "en": "Data Pump reads the server-side dump through the DIRECTORY mapping. SQL*Loader maps each input field to the destination table and records rejected input separately.",
+            "vi": "Data Pump đọc dump phía server qua DIRECTORY. SQL*Loader ánh xạ trường đầu vào vào bảng đích và ghi riêng dòng bị từ chối."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Active sessions and locks",
+          "vi": "Phiên hoạt động và khóa"
+        },
+        "body": {
+          "en": "A session waiting on another transaction can appear idle from the application while its waits reveal the cause. Inspect V$SESSION for event and blocking_session. Confirm what the blocking transaction owns before coordinating a commit, rollback or session termination.",
+          "vi": "Phiên chờ giao dịch khác có thể trông như bị treo dù wait event cho biết nguyên nhân. Kiểm tra event và blocking_session trong V$SESSION; xác định tác vụ đang giữ khóa trước khi phối hợp commit, rollback hoặc ngắt phiên."
+        },
+        "chapter": {
+          "en": "Storage, access and utilities",
+          "vi": "Lưu trữ, truy cập và công cụ"
+        },
+        "task": {
+          "en": "One UPDATE hangs while a SELECT still works. Which evidence is most relevant first?",
+          "vi": "Một UPDATE chờ lâu trong khi SELECT vẫn chạy. Dữ liệu nào cần xem trước?"
+        },
+        "answer": {
+          "en": "Session wait and blocking session",
+          "vi": "Wait event và phiên chặn"
+        },
+        "key": "oradba1-unit-active-sessions-and-locks",
+        "alternative": {
+          "en": "Listener log size",
+          "vi": "Dung lượng log listener"
+        },
+        "exercise": {
+          "task": {
+            "en": "In a two-session disposable lab, update a test row in session A and leave the transaction open. Ask session B to update the same row. Observe waits from another authorized session and roll back A.",
+            "vi": "Trong lab hai phiên, cập nhật một dòng thử ở A và giữ giao dịch mở. Cho B cập nhật cùng dòng. Dùng phiên có quyền khác theo dõi wait rồi rollback A."
+          },
+          "answer": {
+            "en": "B waits on A before it can update the row. Release the lock with ROLLBACK in A, then roll back B to clean up the lab.",
+            "vi": "B chờ A trước khi cập nhật. Giải phóng khóa bằng ROLLBACK ở A rồi rollback B để dọn lab."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Joins, grouping and NULL",
+          "vi": "Join, nhóm và NULL"
+        },
+        "body": {
+          "en": "A LEFT JOIN preserves left-hand rows that have no match. A filter on the optional table in WHERE can discard those rows; place a match condition in ON when unmatched rows must stay. COUNT(*) counts rows, while COUNT(column) ignores NULL values.",
+          "vi": "LEFT JOIN giữ dòng bên trái khi không khớp. Lọc bảng tùy chọn trong WHERE có thể làm mất các dòng đó; đặt điều kiện khớp trong ON khi cần giữ chúng. COUNT(*) đếm dòng, COUNT(cột) bỏ qua NULL."
+        },
+        "chapter": {
+          "en": "SQL for administration",
+          "vi": "SQL cho quản trị"
+        },
+        "task": {
+          "en": "A report must show every department and zero active employees when no row matches. What should it count?",
+          "vi": "Báo cáo cần hiện mọi phòng ban và số 0 khi không có nhân sự hoạt động. Đếm gì?"
+        },
+        "answer": {
+          "en": "The optional employee key after a LEFT JOIN filtered in ON",
+          "vi": "Khóa nhân sự bên tùy chọn sau LEFT JOIN có điều kiện trong ON"
+        },
+        "key": "oradba1-unit-joins-grouping-and-null",
+        "alternative": {
+          "en": "COUNT(*) after an INNER JOIN",
+          "vi": "COUNT(*) sau INNER JOIN"
+        },
+        "exercise": {
+          "task": {
+            "en": "On paper, join departments 10 and 20 to a single active employee in department 10. Include unmatched departments although department 20 has no active employees.",
+            "vi": "Trên giấy, join phòng 10 và 20 với một nhân viên active ở phòng 10. Vẫn giữ phòng 20 dù không có nhân viên active."
+          },
+          "answer": {
+            "en": "LEFT JOIN with the active predicate in ON and COUNT(employee_id) yields 10→1 and 20→0.",
+            "vi": "LEFT JOIN đặt điều kiện active trong ON và COUNT(employee_id) cho kết quả 10→1 và 20→0."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Transactions, DDL and constraints",
+          "vi": "Giao dịch, DDL và ràng buộc"
+        },
+        "body": {
+          "en": "DML changes rows and stays in a transaction until commit or rollback. A savepoint allows partial rollback. Oracle issues an implicit commit before syntactically valid DDL and after successful DDL; keep table changes separate from unfinished data edits. Constraints enforce keys and accepted values.",
+          "vi": "DML đổi dữ liệu hàng và nằm trong giao dịch cho đến commit hoặc rollback. SAVEPOINT hỗ trợ hoàn tác một phần. Oracle commit ngầm trước DDL đúng cú pháp và sau DDL thành công; tách thay đổi cấu trúc khỏi chỉnh sửa dữ liệu chưa hoàn tất. Constraint kiểm soát khóa và giá trị hợp lệ."
+        },
+        "chapter": {
+          "en": "SQL for administration",
+          "vi": "SQL cho quản trị"
+        },
+        "task": {
+          "en": "You ran an UPDATE followed by successful CREATE TABLE in the same session. Can a later ROLLBACK undo that UPDATE?",
+          "vi": "Bạn chạy UPDATE rồi CREATE TABLE thành công trong cùng phiên. ROLLBACK sau đó có hoàn tác UPDATE không?"
+        },
+        "answer": {
+          "en": "No, the DDL committed the pending update",
+          "vi": "Không, DDL đã commit UPDATE đang chờ"
+        },
+        "key": "oradba1-unit-transactions-ddl-and-constraints",
+        "alternative": {
+          "en": "Yes, DDL leaves earlier DML pending",
+          "vi": "Có, DDL giữ nguyên DML đang chờ"
+        },
+        "exercise": {
+          "task": {
+            "en": "In a disposable schema with three sample rows, UPDATE one row, SAVEPOINT before_edit, UPDATE a second row, then ROLLBACK TO before_edit. Inspect all rows before the final rollback.",
+            "vi": "Trong schema thử có ba dòng, UPDATE một dòng, đặt SAVEPOINT before_edit, UPDATE dòng thứ hai rồi ROLLBACK TO before_edit. Đọc các dòng trước ROLLBACK cuối."
+          },
+          "answer": {
+            "en": "The first change is still uncommitted and visible in the same session; the second was undone. The final rollback undoes the first too.",
+            "vi": "Thay đổi đầu vẫn chưa commit và thấy được trong cùng phiên; thay đổi thứ hai đã hoàn tác. ROLLBACK cuối hoàn tác cả lần đầu."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Functions, subqueries and sets",
+          "vi": "Hàm, truy vấn con và tập hợp"
+        },
+        "body": {
+          "en": "Use CASE for conditional output, NVL or COALESCE for missing values, and explicit conversion with controlled formats. EXISTS asks whether a related row exists. UNION removes duplicate result rows; UNION ALL preserves them and avoids duplicate elimination.",
+          "vi": "Dùng CASE cho kết quả theo điều kiện, NVL hoặc COALESCE cho giá trị thiếu, và chuyển kiểu tường minh theo định dạng đã chọn. EXISTS kiểm tra sự tồn tại của dòng liên quan. UNION loại trùng, UNION ALL giữ chúng và tránh bước khử trùng."
+        },
+        "chapter": {
+          "en": "SQL for administration",
+          "vi": "SQL cho quản trị"
+        },
+        "task": {
+          "en": "Two regional exports may contain identical rows that must remain as independent observations. How should you combine them?",
+          "vi": "Hai bản xuất có thể có dòng giống nhau nhưng cần giữ như các quan sát độc lập. Dùng gì?"
+        },
+        "answer": {
+          "en": "UNION ALL",
+          "vi": "UNION ALL"
+        },
+        "key": "oradba1-unit-functions-subqueries-and-sets",
+        "alternative": {
+          "en": "UNION",
+          "vi": "UNION"
+        },
+        "exercise": {
+          "task": {
+            "en": "List orders without a shipment using correlated NOT EXISTS. On paper, add a shipment row with a NULL order key and compare the result with NOT IN.",
+            "vi": "Liệt kê đơn chưa có vận chuyển bằng NOT EXISTS tương quan. Thêm một dòng vận chuyển có khóa đơn NULL và so kết quả với NOT IN."
+          },
+          "answer": {
+            "en": "NOT EXISTS returns orders with no matching shipment even if an unrelated NULL exists. NOT IN against a list containing NULL can evaluate to UNKNOWN for absent values.",
+            "vi": "NOT EXISTS tìm đơn không có dòng khớp dù có NULL không liên quan. NOT IN với tập có NULL có thể trả UNKNOWN cho giá trị vắng mặt."
+          }
+        }
+      }
+    ],
+    "cert": {
+      "order": 0,
+      "meta": {
+        "id": "oradba1",
+        "code": "1Z0-082",
+        "name": "Oracle Database Administration I",
+        "vendor": "Oracle",
+        "category": "Data",
+        "level": {
+          "en": "Intermediate",
+          "vi": "Trung cấp"
+        },
+        "symbol": "DB",
+        "color": "#b42318",
+        "bg": "#ffedea",
+        "desc": {
+          "en": "Oracle Database 19c administration, storage, access, networking and SQL.",
+          "vi": "Quản trị Oracle Database 19c, lưu trữ, truy cập, mạng và SQL."
+        },
+        "source": "https://www.oracle.com/a/ocom/docs/dc/ww-ou-5297-database2019-studyguide-5.pdf#page=6"
+      }
+    }
+  },
+  "oradba2": {
+    "units": [
+      {
+        "title": {
+          "en": "CDB, PDB and seed",
+          "vi": "CDB, PDB và seed"
+        },
+        "body": {
+          "en": "CDB$ROOT manages shared metadata and common administration. PDB$SEED serves as a read-only template; application objects belong in application PDBs. Check SYS_CONTEXT('USERENV','CON_NAME') before changing users or objects, especially in privileged sessions.",
+          "vi": "CDB$ROOT quản lý metadata chung và tác vụ dùng chung. PDB$SEED là mẫu chỉ đọc; đối tượng ứng dụng thuộc PDB ứng dụng. Kiểm tra SYS_CONTEXT('USERENV','CON_NAME') trước khi thay đổi user hoặc object, nhất là khi có quyền cao."
+        },
+        "chapter": {
+          "en": "Multitenant administration",
+          "vi": "Quản trị Multitenant"
+        },
+        "task": {
+          "en": "An app team needs a schema used only in its own PDB. Where do you create it?",
+          "vi": "Nhóm ứng dụng cần schema chỉ dùng trong PDB của họ. Tạo ở đâu?"
+        },
+        "answer": {
+          "en": "The application PDB",
+          "vi": "Trong PDB ứng dụng"
+        },
+        "key": "oradba2-unit-cdb-pdb-and-seed",
+        "alternative": {
+          "en": "PDB$SEED",
+          "vi": "PDB$SEED"
+        },
+        "exercise": {
+          "task": {
+            "en": "Draw ROOT, SEED and two application PDBs. In an available lab, compare SHOW CON_NAME before and after connecting directly to an application PDB service.",
+            "vi": "Vẽ ROOT, SEED và hai PDB ứng dụng. Trong lab nếu có, so SHOW CON_NAME trước và sau khi kết nối trực tiếp tới service PDB."
+          },
+          "answer": {
+            "en": "The application connection reports the target PDB, while CDB administration through the root reports CDB$ROOT. Keep the seed read-only.",
+            "vi": "Kết nối ứng dụng hiện PDB đích, còn phiên quản trị ở root hiện CDB$ROOT. Giữ seed chỉ đọc."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Provisioning and mobility",
+          "vi": "Tạo và di chuyển PDB"
+        },
+        "body": {
+          "en": "A clone copies a PDB from a seed or another PDB. Unplugging produces metadata used when plugging into a target CDB. Check compatibility, path mapping and encryption dependencies before moving files; then verify open mode and service registration.",
+          "vi": "Clone sao chép PDB từ seed hoặc PDB khác. Unplug tạo metadata để plug vào CDB đích. Kiểm tra tương thích, ánh xạ đường dẫn và phụ thuộc mã hóa trước khi chuyển file, rồi xác minh trạng thái mở và đăng ký service."
+        },
+        "chapter": {
+          "en": "Multitenant administration",
+          "vi": "Quản trị Multitenant"
+        },
+        "task": {
+          "en": "A PDB is moving to another CDB. What check should precede opening it for production users?",
+          "vi": "PDB chuyển sang CDB khác. Cần kiểm tra gì trước khi mở cho người dùng production?"
+        },
+        "answer": {
+          "en": "Plug-in compatibility and target file paths",
+          "vi": "Tương thích plug-in và đường dẫn file đích"
+        },
+        "key": "oradba2-unit-provisioning-and-mobility",
+        "alternative": {
+          "en": "Only the source listener port number",
+          "vi": "Chỉ cổng listener nguồn"
+        },
+        "exercise": {
+          "task": {
+            "en": "Make a dry-run migration checklist for moving an application PDB to another CDB. Include platform compatibility, storage paths, PDB_PLUG_IN_VIOLATIONS and post-move service verification.",
+            "vi": "Lập checklist diễn tập chuyển một PDB ứng dụng sang CDB khác. Bao gồm tương thích nền tảng, đường dẫn lưu trữ, PDB_PLUG_IN_VIOLATIONS và kiểm tra service sau chuyển."
+          },
+          "answer": {
+            "en": "Resolve blocking violations and confirm files are mapped to the target. Open and verify connectivity in the test CDB before scheduling production.",
+            "vi": "Xử lý vi phạm gây chặn và xác nhận file ánh xạ đúng. Mở và thử kết nối ở CDB thử trước khi lên lịch production."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Application containers and security",
+          "vi": "Application container và bảo mật"
+        },
+        "body": {
+          "en": "An application root manages shared application definitions and application PDBs synchronize to an application version. A local account has scope in one PDB. Lockdown profiles restrict operations available in a PDB; verify scope before granting DBA privileges or applying policy.",
+          "vi": "Application root quản lý định nghĩa ứng dụng chung; application PDB đồng bộ theo phiên bản ứng dụng. Tài khoản local chỉ có phạm vi một PDB. Lockdown profile hạn chế thao tác PDB; kiểm tra phạm vi trước khi cấp quyền DBA hoặc áp dụng chính sách."
+        },
+        "chapter": {
+          "en": "Multitenant administration",
+          "vi": "Quản trị Multitenant"
+        },
+        "task": {
+          "en": "Several tenant PDBs should adopt a new shared application version in planned waves. Which capability fits?",
+          "vi": "Nhiều PDB khách thuê cần cập nhật phiên bản chung theo từng đợt. Dùng tính năng nào?"
+        },
+        "answer": {
+          "en": "Application upgrades in the application root followed by PDB synchronization",
+          "vi": "Nâng cấp ở application root rồi đồng bộ từng PDB"
+        },
+        "key": "oradba2-unit-application-containers-and-security",
+        "alternative": {
+          "en": "Change the seed's password for every tenant",
+          "vi": "Đổi mật khẩu seed cho mọi tenant"
+        },
+        "exercise": {
+          "task": {
+            "en": "Sketch an application container with two tenants on version 1 and a staged upgrade to version 2. Identify where to apply the upgrade and where to synchronize.",
+            "vi": "Vẽ một application container có hai tenant ở phiên bản 1 và nâng cấp cuốn chiếu lên phiên bản 2. Ghi nơi nâng cấp và nơi đồng bộ."
+          },
+          "answer": {
+            "en": "Install version 2 in the application root, then synchronize each tenant PDB as its maintenance window arrives.",
+            "vi": "Cài phiên bản 2 ở application root rồi đồng bộ từng PDB tenant theo cửa sổ bảo trì."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Resource Manager and performance",
+          "vi": "Resource Manager và hiệu năng"
+        },
+        "body": {
+          "en": "A CDB resource plan can distribute resources among PDBs, while PDB-level plans can manage consumers within one PDB. Compare wait classes, workload time ranges, and SQL plans before changing parameters. Use AWR and ADDM only where licensed.",
+          "vi": "Resource plan cấp CDB phân phối tài nguyên giữa các PDB; plan cấp PDB quản lý consumer bên trong. So sánh wait class, khung thời gian và kế hoạch SQL trước khi đổi tham số. Chỉ dùng AWR và ADDM trong môi trường có giấy phép."
+        },
+        "chapter": {
+          "en": "Multitenant administration",
+          "vi": "Quản trị Multitenant"
+        },
+        "task": {
+          "en": "A batch PDB starves an OLTP PDB of CPU. At which scope should a policy allocate shares between them?",
+          "vi": "PDB batch chiếm CPU khiến PDB OLTP thiếu tài nguyên. Phân bổ share ở phạm vi nào?"
+        },
+        "answer": {
+          "en": "CDB resource plan",
+          "vi": "Resource plan cấp CDB"
+        },
+        "key": "oradba2-unit-resource-manager-and-performance",
+        "alternative": {
+          "en": "A role inside the OLTP schema",
+          "vi": "Role trong schema OLTP"
+        },
+        "exercise": {
+          "task": {
+            "en": "Plan an investigation where PDB_BATCH saturates CPU at 02:00 and PDB_WEB latency increases. Define a comparison window, measurements and how to verify a resource plan change.",
+            "vi": "Lập phương án điều tra PDB_BATCH bão hòa CPU lúc 02:00 làm PDB_WEB chậm. Chọn khoảng đối chiếu, chỉ số và cách xác minh đổi resource plan."
+          },
+          "answer": {
+            "en": "Compare per-PDB activity and latency under a representative workload before and after the change; verify both the web latency and batch completion target.",
+            "vi": "So hoạt động và độ trễ từng PDB ở tải đại diện trước và sau; xác minh cả độ trễ web lẫn hạn hoàn thành batch."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "ARCHIVELOG and recovery objectives",
+          "vi": "ARCHIVELOG và mục tiêu khôi phục"
+        },
+        "body": {
+          "en": "RPO is acceptable data loss; RTO is acceptable downtime. ARCHIVELOG retains full redo logs, supporting online backups and recovery beyond backup time where required archived logs exist. Size and monitor the recovery area so archiving stays healthy.",
+          "vi": "RPO là mức mất dữ liệu chấp nhận được; RTO là thời gian ngừng cho phép. ARCHIVELOG giữ redo đã đầy, hỗ trợ sao lưu online và phục hồi qua thời điểm backup nếu đủ log. Theo dõi dung lượng vùng khôi phục để tránh gián đoạn lưu log."
+        },
+        "chapter": {
+          "en": "Backup and recovery",
+          "vi": "Sao lưu và phục hồi"
+        },
+        "task": {
+          "en": "The new policy allows five minutes of data loss but up to one hour of downtime. Which number is the RPO?",
+          "vi": "Chính sách chấp nhận mất 5 phút dữ liệu và dừng tối đa 1 giờ. RPO là bao nhiêu?"
+        },
+        "answer": {
+          "en": "Five minutes",
+          "vi": "Năm phút"
+        },
+        "key": "oradba2-unit-archivelog-and-recovery-objectives",
+        "alternative": {
+          "en": "One hour",
+          "vi": "Một giờ"
+        },
+        "exercise": {
+          "task": {
+            "en": "Draw a timeline with a backup at midnight, redo preserved through 08:20, and a failure at 08:25. Estimate recoverable loss and compare with a two-minute RPO.",
+            "vi": "Vẽ timeline backup lúc 00:00, redo giữ đến 08:20 và lỗi lúc 08:25. Ước tính mất dữ liệu và so với RPO hai phút."
+          },
+          "answer": {
+            "en": "The available redo supports recovery through 08:20. Up to five minutes of changes are missing, so this fails a two-minute RPO.",
+            "vi": "Redo sẵn có hỗ trợ phục hồi đến 08:20. Có thể mất đến năm phút thay đổi, vượt RPO hai phút."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "RMAN backup and validation",
+          "vi": "Sao lưu và kiểm tra RMAN"
+        },
+        "body": {
+          "en": "A level 0 incremental serves as an incremental baseline. Level 1 differential includes changes since the latest level 0 or 1; cumulative includes changes since the latest level 0. RESTORE VALIDATE checks whether required backups are readable without writing restored files.",
+          "vi": "Incremental level 0 là mốc gốc. Level 1 differential lấy thay đổi từ level 0 hoặc 1 gần nhất; cumulative lấy từ level 0 gần nhất. RESTORE VALIDATE kiểm tra đọc được backup cần thiết mà không ghi file phục hồi."
+        },
+        "chapter": {
+          "en": "Backup and recovery",
+          "vi": "Sao lưu và phục hồi"
+        },
+        "task": {
+          "en": "Which level 1 strategy can reduce the number of incremental pieces needed after restoring a level 0?",
+          "vi": "Chiến lược level 1 nào thường giảm số phần backup cần dùng sau khi phục hồi level 0?"
+        },
+        "answer": {
+          "en": "Cumulative level 1",
+          "vi": "Level 1 cumulative"
+        },
+        "key": "oradba2-unit-rman-backup-and-validation",
+        "alternative": {
+          "en": "Differential level 1",
+          "vi": "Level 1 differential"
+        },
+        "exercise": {
+          "task": {
+            "en": "On paper, mark a Sunday level 0, Monday and Tuesday differential level 1 backups and Wednesday failure. List the expected restore chain and the final redo requirement.",
+            "vi": "Trên giấy, đánh dấu level 0 Chủ nhật, level 1 differential thứ Hai và thứ Ba, và lỗi thứ Tư. Liệt kê chuỗi khôi phục cùng redo cần thiết."
+          },
+          "answer": {
+            "en": "Recover from Sunday level 0 plus applicable Monday and Tuesday level 1 backups, then apply the required redo to the target.",
+            "vi": "Khôi phục từ level 0 Chủ nhật và các level 1 thứ Hai, thứ Ba tương ứng, rồi áp redo cần thiết tới mốc đích."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Restore, recover and OPEN RESETLOGS",
+          "vi": "Restore, recover và OPEN RESETLOGS"
+        },
+        "body": {
+          "en": "Restore copies backed-up files into place; recover applies changes to advance their state. Complete recovery tries to retain all available committed changes. Point-in-time recovery deliberately stops earlier and requires OPEN RESETLOGS for whole-database recovery; newer changes need separate reconciliation.",
+          "vi": "Restore đưa file từ backup về vị trí sử dụng; recover áp thay đổi để cập nhật trạng thái. Phục hồi đầy đủ giữ các thay đổi đã commit có thể lấy được. Phục hồi toàn database tới một thời điểm trước đó yêu cầu OPEN RESETLOGS; thay đổi mới hơn cần đối soát riêng."
+        },
+        "chapter": {
+          "en": "Backup and recovery",
+          "vi": "Sao lưu và phục hồi"
+        },
+        "task": {
+          "en": "A test datafile was lost and all redo through the failure is available. Which action advances the restored file to the latest recoverable SCN?",
+          "vi": "Một datafile lab bị mất và có đủ redo đến lúc lỗi. Thao tác nào đưa file đã restore đến SCN mới nhất có thể?"
+        },
+        "answer": {
+          "en": "Recover the restored datafile",
+          "vi": "Recover datafile đã restore"
+        },
+        "key": "oradba2-unit-restore-recover-and-open-resetlogs",
+        "alternative": {
+          "en": "Restore the same file again",
+          "vi": "Restore lại cùng file"
+        },
+        "exercise": {
+          "task": {
+            "en": "Build a recovery timeline for one lost datafile. Record when the file is restored, redo applied and application data verified in an isolated instance.",
+            "vi": "Lập timeline phục hồi một datafile bị mất. Ghi khi nào restore file, áp redo và xác minh dữ liệu ứng dụng trong instance cô lập."
+          },
+          "answer": {
+            "en": "Restore supplies a file copy and recover applies changes. Record the recovered SCN and verify representative queries and integrity before closing the drill.",
+            "vi": "Restore cung cấp bản sao file còn recover áp thay đổi. Ghi SCN đã phục hồi, kiểm tra truy vấn đại diện và tính toàn vẹn trước khi kết thúc."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Flashback, duplication and transport",
+          "vi": "Flashback, duplicate và transport"
+        },
+        "body": {
+          "en": "Flashback Query can inspect earlier row versions if needed undo remains. Flashback Database uses flashback logs and redo to rewind a database. RMAN DUPLICATE builds a separate database using active or backup-based input; transportable tablespaces move data files plus metadata between compatible databases.",
+          "vi": "Flashback Query xem phiên bản dòng cũ nếu còn undo. Flashback Database dùng flashback log và redo để quay database về trước. RMAN DUPLICATE tạo database riêng từ nguồn đang chạy hoặc backup; transportable tablespace chuyển file dữ liệu và metadata giữa database tương thích."
+        },
+        "chapter": {
+          "en": "Backup and recovery",
+          "vi": "Sao lưu và phục hồi"
+        },
+        "task": {
+          "en": "A lab needs an independent test copy from an existing RMAN backup. Which operation directly matches?",
+          "vi": "Lab cần bản sao thử nghiệm độc lập từ backup RMAN. Dùng thao tác nào?"
+        },
+        "answer": {
+          "en": "RMAN backup-based DUPLICATE",
+          "vi": "RMAN DUPLICATE từ backup"
+        },
+        "key": "oradba2-unit-flashback-duplication-and-transport",
+        "alternative": {
+          "en": "Flashback Query",
+          "vi": "Flashback Query"
+        },
+        "exercise": {
+          "task": {
+            "en": "Compare strategies for viewing a row before an erroneous change, obtaining a separate test database, and moving a tablespace. Match each goal with a tool and main prerequisite.",
+            "vi": "So sánh ba nhu cầu xem dòng trước khi bị sửa sai, tạo database test độc lập và chuyển tablespace. Ghép từng nhu cầu với công cụ và điều kiện chính."
+          },
+          "answer": {
+            "en": "Flashback Query needs relevant undo, RMAN DUPLICATE needs the target input and auxiliary environment, and transport needs compatible data files and metadata.",
+            "vi": "Flashback Query cần undo liên quan, RMAN DUPLICATE cần nguồn và môi trường auxiliary, transport cần file dữ liệu và metadata tương thích."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Grid Infrastructure and ASM",
+          "vi": "Grid Infrastructure và ASM"
+        },
+        "body": {
+          "en": "Grid Infrastructure for a standalone server can provide Oracle Restart and ASM. ASM groups disks and manages placement; failure groups describe correlated disk loss. Select redundancy by failure model and verify disk group health with ASM tools before scheduling maintenance.",
+          "vi": "Grid Infrastructure cho máy độc lập có thể cung cấp Oracle Restart và ASM. ASM nhóm đĩa và quản lý phân bố; failure group mô tả các đĩa có thể hỏng cùng nhau. Chọn mức dự phòng theo mô hình sự cố và kiểm tra nhóm đĩa trước bảo trì."
+        },
+        "chapter": {
+          "en": "Deploy and maintain",
+          "vi": "Triển khai và bảo trì"
+        },
+        "task": {
+          "en": "Two ASM disks share one enclosure. Why record that relationship in the design?",
+          "vi": "Hai đĩa ASM dùng chung một khay. Vì sao cần ghi nhận điều này trong thiết kế?"
+        },
+        "answer": {
+          "en": "A single enclosure failure can remove both disks",
+          "vi": "Một lần hỏng khay có thể làm mất cả hai đĩa"
+        },
+        "key": "oradba2-unit-grid-infrastructure-and-asm",
+        "alternative": {
+          "en": "It changes SQL parsing rules",
+          "vi": "Điều này thay đổi quy tắc phân tích SQL"
+        },
+        "exercise": {
+          "task": {
+            "en": "Draw two storage enclosures with two ASM disks each. Define failure groups and describe what happens if all disks in one enclosure go offline.",
+            "vi": "Vẽ hai khay chứa, mỗi khay có hai đĩa ASM. Định nghĩa failure group và mô tả nếu cả hai đĩa trong một khay mất kết nối."
+          },
+          "answer": {
+            "en": "Group together disks that can fail together; mirror across enclosures using a compatible redundancy design so a single enclosure failure has an independent surviving copy.",
+            "vi": "Gom đĩa có thể hỏng cùng nhau vào một nhóm; thiết kế mirror qua các khay phù hợp để một khay hỏng vẫn có bản sao ở khay khác."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Patching and upgrading",
+          "vi": "Vá và nâng cấp"
+        },
+        "body": {
+          "en": "Inventory patches and review prerequisites, backup, downtime and fallback. For conventional release updates, OPatch updates binaries and datapatch applies applicable SQL changes to databases; verify SQL patch registry after maintenance. AutoUpgrade can analyze readiness for a supported database upgrade.",
+          "vi": "Kiểm kê bản vá, rà điều kiện, sao lưu, thời gian dừng và đường lui. Với release update thông thường, OPatch cập nhật binary và datapatch áp thay đổi SQL tương ứng; kiểm tra SQL patch registry sau bảo trì. AutoUpgrade phân tích khả năng nâng cấp giữa phiên bản hỗ trợ."
+        },
+        "chapter": {
+          "en": "Deploy and maintain",
+          "vi": "Triển khai và bảo trì"
+        },
+        "task": {
+          "en": "OPatch inventory lists the new update. What evidence confirms the database SQL portion was applied?",
+          "vi": "Inventory OPatch đã có update mới. Chứng cứ nào cho thấy phần SQL trong database đã áp dụng?"
+        },
+        "answer": {
+          "en": "A successful entry in DBA_REGISTRY_SQLPATCH",
+          "vi": "Bản ghi thành công trong DBA_REGISTRY_SQLPATCH"
+        },
+        "key": "oradba2-unit-patching-and-upgrading",
+        "alternative": {
+          "en": "The application server starts",
+          "vi": "Máy chủ ứng dụng khởi động"
+        },
+        "exercise": {
+          "task": {
+            "en": "Write a sandbox patch runbook with a precheck, binary check, SQL check and exit criteria. Include the query target DBA_REGISTRY_SQLPATCH and a service smoke test.",
+            "vi": "Viết runbook vá lỗi lab có kiểm tra trước, xác minh binary, SQL và tiêu chí kết thúc. Bao gồm DBA_REGISTRY_SQLPATCH và thử dịch vụ."
+          },
+          "answer": {
+            "en": "Capture inventory before and after, confirm successful applicable SQL patches, then run a representative connection and query. Document fallback before starting.",
+            "vi": "Chụp inventory trước và sau, xác nhận bản vá SQL liên quan thành công, rồi thử kết nối và truy vấn đại diện. Ghi phương án quay lui trước khi bắt đầu."
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "SQL plans and advisors",
+          "vi": "Execution plan và advisor"
+        },
+        "body": {
+          "en": "Read an execution plan to see access paths, join algorithms and row estimates. Compare to observed row counts in a test run before changing indexes. SQL Tuning Advisor targets a statement, while SQL Access Advisor considers structures for a workload; verify licensing before use.",
+          "vi": "Đọc execution plan để xem đường truy cập, thuật toán join và ước lượng số dòng. So sánh với số dòng thực trong lab trước khi đổi index. SQL Tuning Advisor tập trung vào câu lệnh; SQL Access Advisor xem xét cấu trúc cho workload. Kiểm tra giấy phép trước khi dùng."
+        },
+        "chapter": {
+          "en": "Deploy and maintain",
+          "vi": "Triển khai và bảo trì"
+        },
+        "task": {
+          "en": "A plan estimates 10 rows at a join input, but a representative execution produces 100,000. What should you investigate first?",
+          "vi": "Plan ước lượng 10 dòng ở đầu vào join nhưng khi chạy đại diện có 100.000. Kiểm tra gì trước?"
+        },
+        "answer": {
+          "en": "Statistics and selectivity for the relevant predicates",
+          "vi": "Thống kê và độ chọn lọc của điều kiện liên quan"
+        },
+        "key": "oradba2-unit-sql-plans-and-advisors",
+        "alternative": {
+          "en": "Password reuse policy",
+          "vi": "Chính sách dùng lại mật khẩu"
+        },
+        "exercise": {
+          "task": {
+            "en": "Compare estimated and observed rows for a representative query in a test plan. Mark the first plan line with a significant estimate error and identify one piece of evidence to collect.",
+            "vi": "So số dòng ước lượng và thực tế của truy vấn đại diện trên execution plan thử. Đánh dấu dòng đầu lệch lớn và chọn một bằng chứng cần thu thập."
+          },
+          "answer": {
+            "en": "Inspect statistics, distribution and predicates at the first large mismatch. Change one hypothesis at a time and compare the same workload and parameters.",
+            "vi": "Kiểm tra thống kê, phân bố và điều kiện tại chỗ lệch đầu tiên. Thử từng giả thuyết, so cùng workload và tham số."
+          }
+        }
+      }
+    ],
+    "cert": {
+      "order": 1,
+      "meta": {
+        "id": "oradba2",
+        "code": "1Z0-083",
+        "name": "Oracle Database Administration II",
+        "vendor": "Oracle",
+        "category": "Data",
+        "level": {
+          "en": "Advanced",
+          "vi": "Nâng cao"
+        },
+        "symbol": "DB",
+        "color": "#b42318",
+        "bg": "#ffedea",
+        "desc": {
+          "en": "Oracle Database 19c multitenant, RMAN, ASM, patching and performance.",
+          "vi": "Oracle Database 19c Multitenant, RMAN, ASM, bản vá và hiệu năng."
+        },
+        "source": "https://www.oracle.com/a/ocom/docs/dc/ww-ou-5297-database2019-studyguide-5.pdf#page=8"
+      }
+    }
+  }
+}

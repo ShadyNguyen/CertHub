@@ -61,7 +61,7 @@ export function createHandler(db){
   const cert=url.searchParams.get('cert'),topic=url.searchParams.get('topic'),search=url.searchParams.get('q')?.slice(0,150),page=Math.min(100000,Math.max(1,parseInt(url.searchParams.get('page'))||1)),size=Math.min(100,Math.max(1,parseInt(url.searchParams.get('size'))||20)),args=[],clauses=[];
   const add=(sql,value)=>{args.push(value);clauses.push(sql.replace('?', '$'+args.length))};
   if(cert)add('cert_id=?',cert);if(topic!==null&&/^\d{1,6}$/.test(topic))add('topic=?',Number(topic));if(search)add('position(lower(?) in lower(json::text))>0',search);
-  const where=clauses.length?' WHERE '+clauses.join(' AND '):'',total=Number((await one(db,'SELECT count(*) AS n FROM questions'+where,args)).n);
+  const where=" WHERE COALESCE(json->>'archived','false')<>'true'"+(clauses.length?' AND '+clauses.join(' AND '):''),total=Number((await one(db,'SELECT count(*) AS n FROM questions'+where,args)).n);
   const rows=(await db.query('SELECT json FROM questions'+where+' ORDER BY cert_id,sort LIMIT $'+(args.length+1)+' OFFSET $'+(args.length+2),[...args,size,(page-1)*size])).rows;
   return send(res,200,{items:rows.map(x=>x.json),total,page,size});
  }

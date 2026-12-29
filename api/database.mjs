@@ -8,12 +8,15 @@ export const createPg=()=>{
 };
 export async function initialize(db){
  const schema=await readFile(schemaUrl,'utf8'),seed=JSON.parse(await readFile(catalogUrl,'utf8'));
+ seed.push(JSON.parse(await readFile(new URL('../content/clickhouse.json',import.meta.url),'utf8')));
+ const practicalLabs=JSON.parse(await readFile(new URL('../content/practical-labs.json',import.meta.url),'utf8'));
  await db.tx(async tx=>{
   // Lock only during initialization, safe with multiple API instances.
   await tx.query("SELECT pg_advisory_xact_lock(843026)");
   for(const sql of schema.split(';').map(x=>x.trim()).filter(Boolean))await tx.query(sql);
   const firstSeed=(await tx.query("SELECT value FROM metadata WHERE key='seed-v5'")).rows.length===0;
-  if(firstSeed)for(const [i,c] of seed.entries()){
+  for(const [i,c] of seed.entries()){
+   if(!firstSeed&&c.id!=='clickhouse')continue;
    const {lessons,questions,flashcards,curriculum,...meta}=c;
    await tx.query('INSERT INTO certifications VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[c.id,i,JSON.stringify(meta)]);
    for(const [n,l] of lessons.entries())await tx.query('INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[c.id+'-'+n,c.id,n,JSON.stringify(l)]);
@@ -28,9 +31,30 @@ export async function initialize(db){
    const meta={...security};delete meta.lessons;delete meta.questions;delete meta.flashcards;delete meta.curriculum;
    await tx.query('UPDATE certifications SET json=$2 WHERE id=$1',['security',JSON.stringify(meta)]);
    await tx.query('INSERT INTO curriculum VALUES($1,$2) ON CONFLICT(cert_id) DO UPDATE SET json=EXCLUDED.json',['security',JSON.stringify(curriculum)]);
-   await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id NOT LIKE 'sy0801-%'");
+   await tx.query("UPDATE questions SET json=jsonb_set(json,'{archived}','true'::jsonb,true) WHERE cert_id='security' AND id NOT LIKE 'import-%' AND id <> ALL($1::text[]) AND NOT (json @> '{\"archived\":true}')",[security.questions.map(q=>q.id)]);
+   for(const [n,l] of security.lessons.entries())await tx.query('INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json',['security-'+n,'security',n,JSON.stringify(l)]);
    for(const [n,l] of course.entries())await tx.query('INSERT INTO course_lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort=EXCLUDED.sort,json=EXCLUDED.json',['security:'+l.id,'security',n,JSON.stringify(l)]);
    for(const [n,q] of security.questions.entries())await tx.query('INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET topic=EXCLUDED.topic,sort=EXCLUDED.sort,json=EXCLUDED.json',[q.id,'security',q.topic,n,JSON.stringify(q)]);
+  }
+  const additions = Object.assign({}, ...await Promise.all(["oracle-dba", "networking", "foundations"].map(async name => JSON.parse(await readFile(new URL("../content/"+name+".json", import.meta.url), "utf8")))));
+  for (const [id, entry] of Object.entries(additions)) {
+   const base = seed.find(c => c.id === id);
+   if (entry.exam) await tx.query("UPDATE certifications SET json=json || $2::jsonb WHERE id=$1 AND NOT (json @> $2::jsonb)", [id, JSON.stringify(entry.exam)]);
+   if (entry.cert) await tx.query("INSERT INTO certifications VALUES($1,$2,$3) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE certifications.json IS DISTINCT FROM EXCLUDED.json", [id, entry.cert.order - 2, JSON.stringify(entry.cert.meta)]);
+   for (const [index, {key, alternative, ...lesson}] of entry.units.entries()) {
+    const topic = (base?.lessons.length || 0) + index;
+    await tx.query("INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE lessons.json IS DISTINCT FROM EXCLUDED.json", [id+"-"+topic, id, topic, JSON.stringify(lesson)]);
+    const question = {id:key, cert:id, topic, question:lesson.task, options:[lesson.answer, alternative], correct:0, explanation:lesson.body};
+    await tx.query("INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE questions.json IS DISTINCT FROM EXCLUDED.json", [key, id, topic, (base?.questions.length || 0) + index, JSON.stringify(question)]);
+   }
+  }
+  for(const [cert,labs] of Object.entries(practicalLabs)){
+   const table=seed.find(c=>c.id===cert)?.curriculum?'course_lessons':'lessons';
+   for(const [unit,lab] of Object.entries(labs)){
+    const id=table==='course_lessons'?cert+':'+unit:cert+'-'+unit.replace(/^topic-/,'');
+    const result=await tx.query('UPDATE '+table+' SET json=json || $2::jsonb WHERE id=$1 AND cert_id=$3 RETURNING id',[id,JSON.stringify({lab}),cert]);
+    if(!result.rows.length)throw Error('Missing lesson for practical lab '+cert+'/'+unit);
+   }
   }
   await tx.query("INSERT INTO metadata VALUES('seed-v5','1') ON CONFLICT DO NOTHING");
  });

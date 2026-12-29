@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+const {security:labs}=JSON.parse(await readFile(new URL('../content/practical-labs.json',import.meta.url),'utf8'));
 
 const objectives = [
 ['1.1','Security concepts and controls','Khái niệm và biện pháp kiểm soát bảo mật','Explain security concepts and controls',
@@ -310,11 +311,7 @@ const domains=[
 const groups=domains.map(([en,vi,w])=>[vi,en,w]);
 const lessons=objectives.map(([objective,key,titleVi,titleEn,bodyEn,bodyVi],i)=>{
  const id='sy0801-'+objective.replace('.','-');
- const taskVi=`Tình huống: nhóm được giao ${titleVi.toLowerCase()} cho một môi trường doanh nghiệp có dữ liệu nhạy cảm, nhân viên từ xa và dịch vụ cloud. Hãy ghi (1) tài sản/phạm vi, (2) rủi ro hoặc yêu cầu chính, (3) hai kiểm soát phù hợp, (4) cách xác minh hiệu quả và (5) bằng chứng cần lưu. Nêu một đánh đổi vận hành và cách giới hạn tác động. Trình bày theo thứ tự ưu tiên, phân biệt điều đã biết với giả định. Không thực hiện thay đổi trên hệ thống thật nếu chưa có phê duyệt và cửa sổ bảo trì.`;
- const taskEn=`Scenario: your team must apply ${key.toLowerCase()} to an enterprise environment with sensitive data, remote staff, and cloud services. Record (1) assets and scope, (2) the primary risk or requirement, (3) two suitable controls, (4) how to verify effectiveness, and (5) evidence to retain. State one operational trade-off and how to limit impact. Prioritize the steps and separate facts from assumptions. Do not change a live system without authorization and a maintenance window.`;
- const answerVi=`Bài làm tốt cần nêu rõ phạm vi và chủ sở hữu trước khi chọn giải pháp; liên kết từng kiểm soát với rủi ro cụ thể thay vì chỉ liệt kê công cụ. Xác định cấu hình/trạng thái mong muốn, cách kiểm thử cả trường hợp được phép lẫn bị chặn, log hoặc tài liệu làm bằng chứng, và ngưỡng cần leo thang. Tính đến phụ thuộc, quyền tối thiểu, tác động dịch vụ, quyền riêng tư và phương án quay lui. Nếu còn rủi ro tồn dư, ghi người chấp nhận, thời hạn xem lại và biện pháp bù trừ.`;
- const answerEn=`A strong response states scope and ownership before selecting a solution, and links each control to a specific risk instead of listing tools. Define the desired state, test both allowed and denied cases, identify logs or records as evidence, and set escalation criteria. Account for dependencies, least privilege, service impact, privacy, and rollback. If residual risk remains, record who accepts it, when it will be reviewed, and the compensating control.`;
- return {id,title:{vi:titleVi,en:titleEn},objective,body:{vi:bodyVi,en:bodyEn},task:{vi:taskVi,en:taskEn},answer:{vi:answerVi,en:answerEn},checks:[id+'-q1',id+'-q2'],v1:[objective],v2:[objective]};
+ return {id,title:{vi:titleVi,en:titleEn},objective,body:{vi:bodyVi,en:bodyEn},task:labs[id].prompt,answer:labs[id].answer,checks:[id+'-q1-r2',id+'-q2-r2'],v1:[objective],v2:[objective]};
 });
 const concepts=[
  ['Defense in depth','Phòng thủ nhiều lớp'],['Approved change with a tested backout plan','Thay đổi được duyệt kèm rollback đã kiểm thử'],['PKI certificate validation and revocation','Xác minh và thu hồi chứng thư PKI'],['CVE and CVSS with exposure context','CVE/CVSS kèm bối cảnh phơi lộ'],['Nation-state actor','Tác nhân cấp quốc gia'],['Misconfiguration','Cấu hình sai'],['Out-of-band verification','Xác minh qua kênh độc lập'],['Command and control','Command and control'],['Prompt injection','Prompt injection'],['Shared responsibility','Trách nhiệm chia sẻ'],['Network segmentation','Phân đoạn mạng'],['Data classification','Phân loại dữ liệu'],['Recovery point objective (RPO)','Mục tiêu điểm khôi phục (RPO)'],['Web application firewall (WAF)','Tường lửa ứng dụng web (WAF)'],['Asset lifecycle inventory','Danh mục vòng đời tài sản'],['Authenticated vulnerability scan','Quét lỗ hổng có xác thực'],['Security information and event management (SIEM)','Quản lý thông tin/sự kiện bảo mật (SIEM)'],['Least privilege and access review','Least privilege và rà soát truy cập'],['Guardrails, scoped permissions, and rollback','Guardrail, quyền giới hạn và rollback'],['Incident response playbook','Playbook ứng phó sự cố'],['Chain of custody','Chuỗi bảo quản vật chứng'],['Approved policies, standards, and procedures','Chính sách, tiêu chuẩn và quy trình được phê duyệt'],['Risk register with an accountable owner','Sổ đăng ký rủi ro có chủ sở hữu'],['Supplier due diligence','Thẩm định nhà cung cấp'],['Control matrix mapped to applicable requirements','Ma trận kiểm soát gắn với yêu cầu áp dụng'],['Evidence-based findings and retesting','Finding dựa trên bằng chứng và kiểm thử lại'],['Role-based security training','Đào tạo bảo mật theo vai trò']
@@ -352,12 +349,64 @@ const prompts=[
 const distractorPool=[
  ['Encryption at rest','Mã hóa khi lưu trữ'],['Change advisory board approval','Phê duyệt của hội đồng CAB'],['Honeypot deployment','Triển khai honeypot'],['Vulnerability severity score alone','Chỉ dựa vào điểm nghiêm trọng lỗ hổng'],['Full disk encryption','Mã hóa toàn ổ đĩa'],['Public key infrastructure','Hạ tầng khóa công khai'],['Incident eradication','Loại bỏ sự cố'],['Endpoint detection and response (EDR)','Phát hiện và phản hồi endpoint (EDR)'],['Data retention schedule','Lịch lưu trữ dữ liệu'],['Annual penetration test','Kiểm thử xâm nhập hàng năm'],['A deny-all firewall rule','Rule firewall từ chối tất cả'],['Security awareness completion rate only','Chỉ tỷ lệ hoàn tất đào tạo'],['Certificate revocation list (CRL)','Danh sách thu hồi chứng thư (CRL)'],['Software allow list','Danh sách cho phép phần mềm'],['Zero trust network access','Truy cập mạng Zero Trust'],['Business impact analysis','Phân tích tác động nghiệp vụ'],['Immutable backup copy','Bản sao lưu bất biến'],['Content delivery network (CDN)','Mạng phân phối nội dung (CDN)'],['Static code analysis','Phân tích mã tĩnh'],['Multifactor authentication (MFA)','Xác thực đa yếu tố (MFA)'],['Network address translation (NAT)','Chuyển đổi địa chỉ mạng (NAT)'],['Security information and event management (SIEM)','Quản lý thông tin/sự kiện bảo mật (SIEM)'],['Patch management','Quản lý bản vá'],['Data loss prevention (DLP)','Ngăn mất dữ liệu (DLP)'],['Disaster recovery site','Địa điểm khôi phục thảm họa'],['Security operations center (SOC)','Trung tâm vận hành bảo mật (SOC)']
 ];
+const B=(vi,en)=>({vi,en});
+const vulnerabilities=lessons[5].body;
+const human=lessons[6].body;
+lessons[3].title=B('Đặc điểm của mối đe dọa và lỗ hổng','Threat and vulnerability characteristics');
+lessons[4].title=B('Tác nhân đe dọa và động cơ','Threat actors and motivations');
+lessons[5].title=B('Đường tiếp cận và nguồn đe dọa','Threat vectors and sources');
+lessons[5].body=B(
+ 'Phân loại theo cách mối đe dọa tiếp cận tài sản. Email, SMS/RCS và công cụ cộng tác là kênh tin nhắn. Mã QR và nội dung nhúng là nhóm hình ảnh. Macro và tài liệu đính kèm là nhóm tệp; tiện ích trình duyệt và token phiên liên quan nhóm trình duyệt.\n\nVPN và điều khiển máy từ xa thuộc truy cập từ xa. Thiết bị hạ tầng liên quan nhóm mạng; máy trạm, di động và công cụ sẵn có thuộc endpoint. Nhà cung cấp và dịch vụ SaaS là nguồn chuỗi cung ứng. APT mô tả đặc tính tác nhân hoặc chiến dịch, có thể dùng nhiều đường tiếp cận.\n\nCũng cần nhận diện USB, người giả danh hoặc khách, cảm biến IoT, OT và tín hiệu Bluetooth/NFC. Đối chiếu nguồn với điểm tiếp nhận trước khi chọn biện pháp bảo vệ.',
+ 'Classify how a threat reaches an asset. Email, SMS/RCS and collaboration tools are messaging vectors. QR and embedded content are image-based. Macros and attached documents belong to file delivery. Browser extensions and session tokens relate to browser delivery.\n\nVPN and remote desktop are remote-access channels. Infrastructure devices can be network vectors; workstations, mobile devices and built-in tools are endpoint vectors. Providers and SaaS firms are supply-chain sources. An APT describes an actor or campaign that may use several delivery vectors.\n\nAlso recognize removable media, impersonators or visitors, IoT sensors, OT, and Bluetooth/NFC signals. Match the source and entry point before choosing a safeguard.'
+);
+lessons[6].title=B('Các loại điểm yếu và bề mặt tấn công','Vulnerability types and attack surfaces');
+lessons[6].body=B(
+ vulnerabilities.vi+'\n\nBề mặt cần kiểm kê gồm dịch vụ mở, hệ thống hết hỗ trợ, thiết bị hoặc tài khoản không được quản lý, kho mã và kho object công khai, không dây và IdP. Ví dụ, kho object là một bề mặt và quyền đọc công khai ngoài dự kiến là điểm yếu cấu hình.',
+ vulnerabilities.en+'\n\nInventory exposed services, unsupported systems, unmanaged devices or credentials, public repositories or object storage, wireless and identity providers. An object store is a surface and unintended public read permission is a configuration weakness.'
+);
+lessons[7].title=B('Phân tích dấu hiệu hoạt động độc hại','Analyze indicators of malicious activity');
+lessons[7].body=B(lessons[7].body.vi+'\n\n'+human.vi,lessons[7].body.en+'\n\n'+human.en);
+lessons[8].title=B('Mối đe dọa và điểm yếu khi dùng AI','Threats and vulnerabilities in AI use');
+prompts.splice(19,1);
+prompts.splice(5,2,
+ [
+  ['Một tin nhắn chứa mã QR dẫn đến tài liệu ngoài tổ chức. Riêng mã QR thuộc nhóm đường tiếp cận nào?','A message contains a QR code linking to an external document. Which vector category describes the QR element itself?'],
+  ['Bản cập nhật từ một nhà cung cấp được dùng để đưa nội dung độc hại vào hệ thống. Nguồn này thuộc nhóm nào?','A vendor update delivers malicious content into a system. How is this source categorized?']
+ ],
+ prompts[5]
+);
+prompts[2][0]=['Dịch vụ nào trả về trạng thái thu hồi trực tuyến của một chứng thư TLS?','Which service returns online revocation status for an individual TLS certificate?'];
+const answerOverrides={
+ '2.1':['Mức phơi lộ, giá trị tài sản và tình báo khai thác¦Exposure, asset criticality and exploitation intelligence','Độ mới, độ tin cậy và mức liên quan của chỉ dấu¦Freshness, confidence and relevance of the indicator'],
+ '1.3':['OCSP','Chữ ký số trên thông điệp¦Digital signature over the message'],
+ '2.2':[null,'Tài khoản có thể dùng hợp lệ, bị lạm dụng hoặc bị chiếm quyền¦The account could be used legitimately, misused, or compromised'],
+ '2.3':['Đường tiếp cận dựa trên hình ảnh¦Image-based vector','Nguồn chuỗi cung ứng¦Supply-chain source'],
+ '2.4':['Cấu hình sai¦Misconfiguration','Thiếu kiểm tra phân quyền ở cấp bản ghi¦Missing record-level authorization'],
+ '2.5':[null,'Sâu máy tính¦Worm'],
+ '2.6':[null,'Giới hạn quyền công cụ và yêu cầu người có thẩm quyền duyệt¦Least-privilege tools with human approval'],
+ '3.2':[null,'Chuyển quản trị sang mạng riêng có xác thực và kiểm soát truy cập¦Move management to a restricted authenticated network'],
+ '3.3':[null,'Che dữ liệu khi hiển thị¦Data masking'],
+ '3.4':[null,'Mục tiêu thời gian khôi phục (RTO)¦Recovery time objective (RTO)'],
+ '4.1':[null,'Giới hạn tốc độ yêu cầu¦Request rate limiting'],
+ '4.3':[null,'Kiểm thử lại và đối chiếu trạng thái bản vá¦Retest and verify the patch state'],
+ '4.4':[null,'Tinh chỉnh quy tắc và ngưỡng cảnh báo¦Tune alert logic and thresholds'],
+ '4.5':['Quyền tối thiểu¦Least privilege','Rà soát quyền khi chuyển vai trò¦Access review on role change'],
+ '4.7':[null,'Cô lập máy theo playbook và giữ vật chứng¦Isolate the host per playbook and preserve evidence'],
+ '5.1':['Chính sách, tiêu chuẩn và quy trình¦Policy, standards and procedures','Chính sách và tiêu chuẩn đặt ra yêu cầu¦Policy and standards define requirements'],
+ '5.2':[null,'Rủi ro tồn dư¦Residual risk'],
+ '5.4':[null,'Xác định yêu cầu áp dụng và đối chiếu kiểm soát với bằng chứng¦Identify applicable requirements and map controls to evidence'],
+ '5.5':['Finding kiểm toán có bằng chứng¦Evidence-based audit finding','Kiểm thử lại biện pháp khắc phục¦Retest the corrective action'],
+ '5.6':[null,'Tỷ lệ và thời gian báo cáo đúng trong diễn tập¦Correct reporting rate and time in an exercise']
+};
 const questionFor=(l,i,n)=>{
- const [answer,answerVi]=concepts[i];
+ const override=answerOverrides[l.objective]?.[n];
+ const [answerVi,answer=answerVi]=override?override.split('¦'):[concepts[i][1],concepts[i][0]];
  const wrong=[0,1,2].map(k=>distractorPool[(i*5+n*7+k*9)%distractorPool.length]);
- const choices=[[answer,answerVi],...wrong],correct=(i+n*2)%4,ordered=choices.slice(correct).concat(choices.slice(0,correct)),opts=ordered.map(([en,vi])=>({en,vi}));
+ const choices=[...wrong],correct=(i+n*2)%4;
+ choices.splice(correct,0,[answer,answerVi]);
+ const opts=choices.map(([en,vi])=>({en,vi}));
  const [vi,en]=prompts[i][n];
- return {id:l.id+'-q'+(n+1),cert:'security',topic:i,lesson:l.id,question:{vi,en},options:opts,correct,explanation:{vi:`${answerVi} là lựa chọn phù hợp nhất trong ngữ cảnh mục tiêu ${l.objective}. Khi làm đề tình huống, đối chiếu yêu cầu, phạm vi và bằng chứng trước khi chọn; các phương án khác phục vụ mục tiêu bảo mật khác.`,en:`${answer} best fits objective ${l.objective}. For scenario questions, compare the requirement, scope, and evidence before selecting; the other options address different security goals.`}};
+ return {id:l.checks[n],cert:'security',topic:i,lesson:l.id,question:{vi,en},options:opts,correct,explanation:B(answerVi,answer)};
 };
 const questions=lessons.flatMap((l,i)=>[questionFor(l,i,0),questionFor(l,i,1)]);
 const examSource='https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf';

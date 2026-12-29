@@ -3,13 +3,66 @@ const Studio=(()=>{
 const T=(vi,en)=>({vi,en});
 function units(c,version='v2'){
  if(c.curriculum)return c.curriculum.lessons.map(l=>({...l,detailed:true,checks:l.checks||[],supplement:!l[version]?.length}));
- return c.lessons.map((l,i)=>({id:'topic-'+i,topic:i,title:l.title,body:l.body,checks:c.questions.filter(q=>q.topic===i).map(q=>q.id),detailed:false}));
+ return c.lessons.map((l,i)=>({...l,id:'topic-'+i,topic:i,checks:c.questions.filter(q=>q.topic===i).map(q=>q.id),detailed:false}));
 }
 function concepts(c,u){
- if(u.detailed){let a=u.body.vi.split('\n'),b=u.body.en.split('\n');return a.map((vi,i)=>T(vi,b[i]||b.join(' ')))}
+ if(u.detailed||u.task){
+  const vi=u.body.vi.split('\n'),en=u.body.en.split('\n');
+  return Array.from({length:Math.max(vi.length,en.length)},(_,i)=>T(vi[i]?.trim()||'',en[i]?.trim()||'')).filter(x=>x.vi||x.en);
+ }
  const qs=u.checks.map(id=>c.questions.find(q=>q.id===id)).filter(Boolean);
- return [u.body,...qs.map(q=>T(q.question.vi+'\n\n'+q.explanation.vi,q.question.en+'\n\n'+q.explanation.en))];
+ return [u.body,...qs.map(q=>({...q.explanation,question:q.question}))];
 }
+function points(text,lang){
+ return [...new Intl.Segmenter(lang,{granularity:'sentence'}).segment(text)].map(({segment})=>segment.trim()).filter(Boolean);
+}
+function labBlocks(text){
+ const blocks=[];
+ for(const line of text.split('\n')){
+  const type=/^(CREATE|USE|SHOW|SELECT|INSERT|DELETE|DESCRIBE|EXPLAIN)\s/.test(line)?'SQL':
+   /^(docker |PowerShell: )/.test(line)?'PowerShell':
+   /^(tenant_id,|\d+,\d{4}-)/.test(line)?'CSV':'';
+  const value=line.replace(/^PowerShell: /,'');
+  const previous=blocks.at(-1);
+  if(previous?.type===type)previous.text+='\n'+value;
+  else blocks.push({type,text:value});
+ }
+ return blocks;
+}
+const diagrams={
+ clickhouse:{
+  'topic-0':[['Truy vấn theo khách','Filter by tenant'],['Thu hẹp theo thời gian','Narrow by time'],['Đọc granule phù hợp','Read matching granules']],
+  'topic-1':[['Mã khách hàng','Tenant ID'],['Dictionary tra khóa','Dictionary lookup'],['Tên khách hoặc Unknown','Name or Unknown']],
+  'topic-2':[['Tệp CSV / TSV','CSV / TSV input'],['Bảng staging','Staging table'],['Chuẩn hóa → events','Normalize → events']],
+  'topic-3':[['Tệp Parquet trên S3','Parquet on S3'],['Chọn cột và lọc dòng','Select and filter'],['Nạp vào MergeTree','Load into MergeTree']],
+  'topic-4':[['Lọc tenant','Filter tenant'],['Gom theo phút','Group by minute'],['Đếm và tính độ trễ','Count and measure latency']],
+  'topic-5':[['INSERT vào events','INSERT into events'],['View xử lý từng block mới','View processes each new block'],['Bảng đích lưu kết quả','Target stores results']],
+  'topic-6':[['Điều kiện truy vấn','Query predicate'],['EXPLAIN kiểm tra chỉ mục','Inspect indexes with EXPLAIN'],['So sánh granule được đọc','Compare granules read']],
+  'topic-7':[['Đếm dòng cần xóa','Count matching rows'],['DELETE theo điều kiện','DELETE with a filter'],['SELECT xác minh','Verify with SELECT']],
+  'topic-8':[['Hạn ngạch cũ 100','Old quota 100'],['Cập nhật lên 180','Update to 180'],['Đọc lại, xác nhận 180','Read and verify 180']],
+  'topic-9':[['Nạp sự kiện','Load events'],['Tính số dòng và trung bình','Count and average'],['Thêm lượt mới rồi đối chiếu','Insert again and reconcile']]
+ },
+ ccna:{
+  devices:[['Máy trạm gửi gói','Client sends a packet'],['Switch chuyển tiếp frame','Switch forwards a frame'],['Router chọn next hop','Router selects next hop']],
+  vlan:[['Máy cắm vào access port','Host connects to access port'],['Switch gán vào VLAN','Switch assigns VLAN'],['Kiểm tra bằng show vlan','Verify with show vlan']],
+  dhcp:[['DHCP Discover','DHCP Discover'],['DHCP Offer','DHCP Offer'],['DHCP Request','DHCP Request'],['DHCP ACK','DHCP ACK']],
+  'route-table':[['Địa chỉ đích','Destination address'],['So khớp tiền tố dài nhất','Match longest prefix'],['Chọn next hop','Choose next hop']]
+ },
+ security:{
+  'sy0801-1-1':[['Ngăn truy cập trái phép','Prevent unauthorized access'],['Phát hiện ngoại lệ','Detect exceptions'],['Ứng phó và khôi phục','Respond and recover']],
+  'sy0801-1-2':[['Đánh giá và phê duyệt','Assess and approve'],['Kiểm thử thay đổi','Test the change'],['Triển khai và xác minh','Deploy and verify']],
+  'sy0801-4-7':[['Xác minh sự cố','Validate the incident'],['Khoanh vùng tác động','Contain impact'],['Khôi phục và rút kinh nghiệm','Recover and review']]
+ },
+ networkplus:{
+  'topic-0':[['Ứng dụng gửi dữ liệu','Application sends data'],['TCP hoặc UDP vận chuyển','TCP or UDP transports data'],['Tầng vật lý truyền bit','Physical layer transmits bits']],
+  'topic-1':[['Thiết bị vào mạng qua AP','Device joins through an AP'],['Switch chuyển frame trong LAN','Switch forwards frames within the LAN'],['Router nối các mạng IP','Router connects IP networks']]
+ },
+ cysa:{
+  'topic-0':[['Log từ nhiều nguồn','Logs from multiple sources'],['Chuẩn hóa và đối chiếu','Normalize and correlate'],['Đánh giá cảnh báo','Triage the alert']],
+  'topic-1':[['Dấu hiệu quan sát được','Observable indicator'],['Kiểm tra ngữ cảnh','Check context'],['Xác định có cần chuyển cấp','Decide whether to escalate']]
+ }
+};
+function diagram(c,u){return diagrams[c.id]?.[u.id]}
 function kind(c,u){
  if(c.id==='security'&&u.detailed){
  const map={'sy0801-1-1':'policy','sy0801-1-2':'process','sy0801-1-3':'security','sy0801-2-1':'decision','sy0801-2-2':'decision','sy0801-2-3':'security','sy0801-2-4':'policy','sy0801-2-5':'monitor','sy0801-2-6':'security','sy0801-3-1':'cloud','sy0801-3-2':'packet','sy0801-3-3':'policy','sy0801-3-4':'monitor','sy0801-4-1':'security','sy0801-4-2':'decision','sy0801-4-3':'monitor','sy0801-4-4':'monitor','sy0801-4-5':'cloud','sy0801-4-6':'policy','sy0801-4-7':'process','sy0801-4-8':'monitor','sy0801-5-1':'process','sy0801-5-2':'decision','sy0801-5-3':'policy','sy0801-5-4':'policy','sy0801-5-5':'monitor','sy0801-5-6':'process'};
@@ -203,5 +256,5 @@ function terminalCommand(st,raw){
  else reply='Unsupported command in this learning sandbox. Type help.';
  st.logs=[...logs,'learner@lab:~$ '+cmd,reply].slice(-60);st.cmd='';
 }
-return {units,concepts,kind,render,terminalCommand};
+return {units,concepts,points,labBlocks,diagram,kind,render,terminalCommand};
 })();
