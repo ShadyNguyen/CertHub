@@ -419,14 +419,17 @@ function renderStudioLearn(c,u){
  (preview?'<aside class="lesson-preview"><h3>'+tr('Áp dụng trong bài lab','Apply it in the lab')+'</h3><p>'+val(preview)+'</p>'+
   btn('Mở bài lab','Open lab','studio-tab','secondary','data-id="practice"')+'</aside>':'');
 }
-function renderLabBlocks(text,lang){
- const blocks=Studio.labBlocks(text),steps=[];
- for(const block of blocks){
-  if(!block.type){steps.push({type:'Ghi chú',text:block.text});continue}
-  const lines=block.type==='SQL'?block.text.split(/(?<=;)(?:\s*\n|\s*$)/).map(s=>s.trim()).filter(Boolean):block.type==='PowerShell'?block.text.split('\n').map(s=>s.trim()).filter(Boolean):[block.text];
-  for(const line of lines)steps.push({type:block.type,text:line});
- }
- return '<ol class="lesson-lab-steps" lang="'+lang+'">'+steps.map(({type,text},i)=>'<li class="lesson-lab-step"><div class="lesson-lab-step-head"><span class="lesson-lab-step-number">'+(i+1)+'</span><div><b>'+esc(type==='SQL'?(text.match(/^(CREATE\s+\w+|USE|SHOW\s+\w+|SELECT|INSERT\s+INTO|DELETE\s+FROM|DESCRIBE\s+\w+|EXPLAIN)/i)?.[0]||type):type)+'</b><small>'+(type==='SQL'?tr('Chạy câu lệnh này trong clickhouse-client','Run this statement in clickhouse-client'):type==='PowerShell'?tr('Chạy lệnh này trong PowerShell','Run this command in PowerShell'):tr('Đối chiếu kết quả mong đợi','Compare with the expected result'))+'</small></div></div>'+(type==='Ghi chú'?conceptPoints(text,lang):'<figure class="lesson-code"><figcaption><span>'+type+'</span>'+btn('Sao chép','Copy','studio-copy-code','secondary')+'</figcaption><pre tabindex="0" aria-label="'+type+'"><code>'+esc(text)+'</code></pre></figure>')+'</li>').join('')+'</ol>';
+function renderClickHouseGuide(task,answer){
+ const locales=data.lang==='both'?['en','vi']:[data.lang];
+ const panels=locales.map(lang=>{
+  const taskBlocks=Studio.labBlocks(task[lang]),answerBlocks=Studio.labBlocks(answer[lang]);
+  const intro=taskBlocks.filter(block=>!block.type).map(block=>block.text).join(' ');
+  const steps=[...taskBlocks,...answerBlocks].filter(block=>block.type).flatMap(block=>block.type==='SQL'||block.type==='PowerShell'?block.text.split('\n').filter(Boolean).map(text=>({type:block.type,text})): [{type:block.type,text:block.text}]);
+  const checks=answerBlocks.filter(block=>!block.type).map(block=>block.text).join(' ');
+  const action=(type,text)=>type==='PowerShell'?(/docker run/i.test(text)?['Khởi động ClickHouse','Start ClickHouse']:/docker exec -it .*clickhouse-client$/i.test(text)?['Mở clickhouse-client','Open clickhouse-client']:/Get-Content .*events\.csv/i.test(text)?['Nạp tệp CSV vào staging','Load the CSV into staging']:/docker exec .*--query/i.test(text)?['Nạp dòng TSV vào staging','Load the TSV row into staging']:['Chạy lệnh PowerShell','Run the PowerShell command']):type==='CSV'?['Chuẩn bị dữ liệu đầu vào','Prepare input data']:text.match(/^CREATE DATABASE/i)?['Tạo database','Create the database']:text.match(/^USE\s/i)?['Chọn database để làm việc','Select the working database']:text.match(/^CREATE TABLE/i)?['Tạo bảng','Create the table']:text.match(/^CREATE (?:MATERIALIZED )?VIEW/i)?['Tạo view','Create the view']:text.match(/^CREATE DICTIONARY/i)?['Tạo dictionary','Create the dictionary']:text.match(/^INSERT/i)?['Nạp dữ liệu','Load data']:text.match(/^DELETE/i)?['Xóa dữ liệu theo điều kiện','Delete matching data']:text.match(/^EXPLAIN/i)?['Kiểm tra kế hoạch truy vấn','Inspect the query plan']:text.match(/^DESCRIBE/i)?['Xem cấu trúc nguồn','Inspect the source schema']:text.match(/^SELECT/i)?['Chạy truy vấn và đọc kết quả','Run the query and inspect results']:['Chạy lệnh ClickHouse','Run the ClickHouse command'];
+  return '<section class="clickhouse-walkthrough" lang="'+lang+'">'+(intro?'<div class="lesson-lab-intro"><b>'+tr('Mục tiêu bài lab','Lab goal')+'</b>'+conceptPoints(intro,lang)+'</div>':'')+'<ol class="lesson-lab-steps">'+steps.map(({type,text},i)=>{const [vi,en]=action(type,text);return '<li class="lesson-lab-step"><div class="lesson-lab-step-head"><span class="lesson-lab-step-number">'+(i+1)+'</span><div><b>'+tr(vi,en)+'</b><small>'+(type==='PowerShell'?tr('Chạy trong PowerShell','Run in PowerShell'):type==='CSV'?tr('Tạo tệp events.csv trong thư mục làm việc','Create events.csv in your working folder'):tr('Chạy trong clickhouse-client','Run in clickhouse-client'))+'</small></div></div><figure class="lesson-code"><figcaption><span>'+type+'</span>'+btn('Sao chép','Copy','studio-copy-code','secondary')+'</figcaption><pre tabindex="0" aria-label="'+type+'"><code>'+esc(text)+'</code></pre></figure></li>'}).join('')+'</ol>'+(checks?'<div class="lesson-lab-check"><b>'+tr('Kiểm tra kết quả','Check your result')+'</b>'+conceptPoints(checks,lang)+'</div>':'')+'</section>';
+ });
+ return '<div class="clickhouse-walkthrough-panels">'+panels.join('')+'</div>';
 }
 function renderEvidenceLab(lab){
  const correct=labChoice===lab.correct;
@@ -441,15 +444,14 @@ function renderEvidenceLab(lab){
 }
 function renderStudioPractice(c,u){
  const exercise=u.exercise||u,lab=c.id==='ccna'?CLITrainer.get(u.id):null;
- const format=c.id==='clickhouse'?renderLabBlocks:conceptPoints;
+ const clickhouse=c.id==='clickhouse';
  const showAssignment=u.task&&(!u.lab||c.id==='ccna'||c.id==='clickhouse');
  return (u.lab?renderEvidenceLab(u.lab):'')+
  (showAssignment?'<section class="lesson-assignment"><h3>'+tr('Nhiệm vụ thực hành','Lab assignment')+'</h3>'+
-  (c.id==='clickhouse'?'<p class="sub">'+tr('Dùng clickhouse-client trên máy chủ lab. Khối PowerShell chạy trong terminal Windows.','Use clickhouse-client on a lab server. Run PowerShell blocks in the Windows terminal.')+'</p>':'')+
-  lessonBilingual(exercise.task,format)+
+  (clickhouse?'<p class="sub">'+tr('Chạy lệnh theo thứ tự. Lệnh PowerShell mở hoặc điều khiển Docker; câu SQL chạy trong clickhouse-client.','Run the steps in order. PowerShell commands start or control Docker; SQL statements run in clickhouse-client.')+'</p>'+renderClickHouseGuide(exercise.task,exercise.answer):lessonBilingual(exercise.task,conceptPoints)+
   '<div class="action-row">'+btn(courseSolution?'Ẩn lời giải':'Xem lời giải',courseSolution?'Hide solution':'Reveal solution','studio-reveal-solution','secondary','aria-expanded="'+courseSolution+'" aria-controls="lesson-lab-solution"')+'</div>'+
   '<div id="lesson-lab-solution" '+(courseSolution?'class="lesson-solution"':'hidden')+'>'+
-  (courseSolution?'<h4>'+tr('Lời giải và kết quả mong đợi','Solution and expected result')+'</h4>'+lessonBilingual(exercise.answer,format):'')+'</div></section>':'')+
+  (courseSolution?'<h4>'+tr('Lời giải và kết quả mong đợi','Solution and expected result')+'</h4>'+lessonBilingual(exercise.answer,conceptPoints):'')+'</div>')+'</section>':'')+
  (lab?'<div class="studio-sectiongap">'+renderCLI(lab)+'</div>':'')+
  ((!u.task||u.detailed)&&(!u.lab||c.id==='ccna')?'<div class="lesson-practice-model">'+renderMission(c,u)+Studio.render(c,u,studioState(),{tr,esc,val})+'</div>':'')+
  '<div class="studio-learn-actions">'+btn('Quay lại kiến thức','Back to concepts','studio-tab','secondary','data-id="learn"')+btn('Đã thực hành, sang kiểm tra','Practice done, take the check','studio-mark-practice')+'</div>';
