@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PGlite} from '@electric-sql/pglite';
 import {launch} from '../api/main.mjs';
+import {initialize} from '../api/database.mjs';
 test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resume',async()=>{
  const engine=new PGlite(),db={query:(s,p=[])=>engine.query(s,p),tx:fn=>engine.transaction(fn),close:()=>engine.close()};
  let app;
@@ -12,7 +13,16 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/health')).body.database,'postgresql');
  assert.equal((await call('/api/bootstrap')).status,401);
  for(const user of ['a','b']){const r=await call('/api/register',{method:'POST',data:{email:user+'@example.com',name:user,password:'Testpassword1'},user});assert.equal(r.status,201);assert.equal(r.body.user.role,user==='a'?'admin':'learner')}
- const cat=(await call('/api/bootstrap')).body.certifications;assert.equal(cat.length,26);assert.equal(cat.reduce((n,c)=>n+c.questions.length,0),488);
+ const cat=(await call('/api/bootstrap')).body.certifications;
+ const byId=new Map(cat.map(cert=>[cert.id,cert]));
+ const securityQuestion=byId.get('security').questions.find(q=>q.id==='sy0801-1-2-q1');
+ assert.equal(securityQuestion.options[securityQuestion.correct].en,'A tested backout plan');
+ assert.equal((await call('/api/answer',{method:'POST',data:{questionId:securityQuestion.id,choice:securityQuestion.correct}})).body.answer.correct,true);
+ assert.equal(byId.get('clickhouse').handsOn.minutes,120);
+ assert.equal(byId.get('clickhouse').handsOn.tasks.length,11);
+ assert.equal(byId.get('ccna').examProfile.minutes,120);
+ assert.equal(byId.get('networkplus').questions.length,38);
+ assert.equal(byId.get('cysa').examProfile.minutes,165);
  const q=cat.find(c=>c.id==='ccna').questions[0];
  let r=await call('/api/answer',{method:'POST',data:{questionId:q.id,choice:q.correct}});assert.equal(r.body.answer.correct,true);
  await call('/api/progress',{method:'PUT',data:{selected:'ccna',lang:'both',notes:{ccna:'test'},studioSteps:{'ccna:ipv4:mission:0':true},studioResume:{ccna:{id:'ipv4',tab:'practice',concept:0,check:0}}}});
@@ -24,6 +34,17 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/admin/questions/import',{method:'POST',data:{questions:[item]},user:'b'})).status,403);
  assert.equal((await call('/api/admin/questions/import',{method:'POST',data:{questions:[item]}})).status,201);
  assert.equal((await call('/api/questions?cert=aws&size=5&page=1')).body.items.length,5);
+ const practice=byId.get('ccna').questions.find(q=>q.id==='ccna-exam-prep-1');
+ await db.query('DELETE FROM questions WHERE id=$1',[practice.id]);
+ assert.equal((await call('/api/admin/questions/import',{method:'POST',data:{questions:[practice]}})).status,201);
+ const imported=(await call('/api/certifications/ccna')).body.questions.find(q=>q.question.en===practice.question.en);
+ await initialize(db);
+ await initialize(db);
+ const candidates=(await call('/api/certifications/ccna')).body.questions.filter(q=>q.question.en===practice.question.en);
+ assert.equal(candidates.length,1);
+ assert.equal(candidates[0].id,imported.id);
+ assert.deepEqual(candidates[0].v2,practice.v2);
+ assert.equal((await call('/api/progress')).body.progress.history.length,1);
  await call('/api/logout',{method:'POST',data:{}});assert.equal((await call('/api/bootstrap')).status,401);
  assert.equal((await call('/api/login',{method:'POST',data:{email:'a@example.com',password:'Testpassword1'}})).status,200);
  assert.equal((await call('/api/progress')).body.progress.notes.ccna,'test');

@@ -3,7 +3,7 @@ const Studio=(()=>{
 const T=(vi,en)=>({vi,en});
 function units(c,version='v2'){
  if(c.curriculum)return c.curriculum.lessons.map(l=>({...l,detailed:true,checks:l.checks||[],supplement:!l[version]?.length}));
- return c.lessons.map((l,i)=>({id:'topic-'+i,topic:i,title:l.title,body:l.body,checks:c.questions.filter(q=>q.topic===i).map(q=>q.id),detailed:false}));
+ return c.lessons.map((l,i)=>({...l,id:'topic-'+i,topic:i,checks:c.questions.filter(q=>q.topic===i).map(q=>q.id),detailed:false}));
 }
 function concepts(c,u){
  if(u.detailed){let a=u.body.vi.split('\n'),b=u.body.en.split('\n');return a.map((vi,i)=>T(vi,b[i]||b.join(' ')))}
