@@ -35,7 +35,7 @@ export function createHandler(db){
  return async(req,res)=>{
  try{
  const url=new URL(req.originalUrl||req.url,'http://localhost'),p=url.pathname,m=req.method;
- if(p==='/api/health'&&m==='GET'){await db.query('SELECT 1');return send(res,200,{ok:true,version:'5.0.0',database:'postgresql'});}
+ if(p==='/api/health'&&m==='GET'){await db.query('SELECT 1');return send(res,200,{ok:true,version:'6.0.0',database:'postgresql'});}
  sameOrigin(req);
  if(p==='/api/register'&&m==='POST'){
   let k=limit(req,'register'),x=await input(req,15000),email=String(x.email||'').trim().toLowerCase(),name=String(x.name||'').trim(),password=String(x.password||'');

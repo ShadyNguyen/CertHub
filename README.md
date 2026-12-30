@@ -1,5 +1,13 @@
-# CertHub v5 — Learning Studio
-Bản nâng cấp từ CertHub v4, song ngữ Anh – Việt. Tập trung vào thiết kế phòng học theo tình huống, hoạt động hướng dẫn và thực hành. Dữ liệu giáo trình/câu hỏi gốc được giữ lại.
+# CertHub v6 — Learning Studio
+Bản nâng cấp từ CertHub v5, song ngữ Anh – Việt. Tập trung vào thiết kế phòng học theo tình huống, hoạt động hướng dẫn và thực hành. Dữ liệu giáo trình/câu hỏi gốc được giữ lại.
+
+## v6.0 — Khu học tập
+- Khung Learning Studio bằng React: tìm kiếm bài theo tên và mục tiêu, điều hướng theo chương, tiến độ, bốn hoạt động trong bài, thông tin môi trường lab và mục tiêu bên cạnh nội dung.
+- Bắt đầu bằng tình huống của bài, sau đó kiến thức, mô hình tương tác, thực hành và kiểm tra. Giữ toàn bộ giáo trình đã có (29 lộ trình, 254 bài và 641 câu trong seed hiện tại).
+- Chế độ luyện tập và kiểm tra trong bài phản hồi ngay khi chọn; thi thử có thời gian vẫn chỉ hiển thị đáp án sau khi nộp.
+- Ca có dữ kiện và CLI Trainer ghi nhận bước xác minh trong mô hình riêng với tự xác nhận thực hành. Đây chưa phải chấm điểm trên hạ tầng thật; các lab chạy bên ngoài vẫn cần tự đối chiếu.
+- Giữ NestJS, PostgreSQL, ID nội dung, dữ liệu tiến độ người dùng. Các màn hình và engine lab kế thừa được giữ nguyên, chưa di chuyển toàn bộ khỏi JavaScript cũ.
+- SAA/DVA và các khóa nền tảng vẫn cần mở rộng giáo trình trong v6.1; chưa công bố là đủ mục tiêu thi.
 
 ## Chạy local trên Windows
 Cài Node.js 24 LTS và Docker Desktop (hoặc PostgreSQL 17 tự quản lý). Mở CMD tại thư mục chứa package.json.
@@ -32,7 +40,7 @@ Tham khảo mô hình chia khóa học thành modules và units trong Microsoft 
 - Security+ SY0-801 V8 có 27 bài theo 27 mục tiêu chính thức, 54 câu hỏi tự biên soạn, bài tập tình huống và lời giải kỳ vọng song ngữ. Phần đề cương, tỉ trọng lĩnh vực và thông số bài thi được lưu trong `content/catalog.json`; script `scripts/seed-security801.mjs` dựng lại khóa học. API đồng bộ phiên bản nội dung khi khởi động mà không xóa tiến độ học hoặc lịch sử trả lời.
 
 ## Kiến trúc và mã nguồn
-- **Next.js 16 / React:** web/app là frontend shell, phát hành build Next và proxy API. Để giữ nội dung, mô phỏng và tính năng cũ, phần giao diện học tập hiện dùng engine HTML/JS kế thừa từ v4 trong web/public, được cải tiến bố cục và nhiệm vụ. Chưa chuyển tất cả component sang React/TypeScript.
+- **Next.js 16 / React:** web/app là frontend shell, phát hành build Next và proxy API. Để giữ nội dung, mô phỏng và tính năng cũ, phần giao diện học tập hiện dùng engine HTML/JS kế thừa từ v4 trong web/public, được cải tiến bố cục và nhiệm vụ. Khung Learning Studio v6 sử dụng React component trong web/app/learning-workspace.jsx; các nội dung bài và engine mô phỏng kế thừa vẫn ở web/public. Chưa chuyển toàn bộ sang TypeScript.
 - **NestJS 11:** api/main.mjs (controller, server), api/service.mjs (API và nghiệp vụ), api/database.mjs (postgres driver).
 - **PostgreSQL**: database quan hệ với JSONB cho nội dung song ngữ; schema và seed có khóa tránh khởi tạo đồng thời. Nội dung seed ở content/catalog.json, không phát hành qua thư mục public.
 - **Docker Compose:** database.
