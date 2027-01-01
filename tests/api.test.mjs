@@ -14,7 +14,7 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/bootstrap')).status,401);
  for(const user of ['a','b']){const r=await call('/api/register',{method:'POST',data:{email:user+'@example.com',name:user,password:'Testpassword1'},user});assert.equal(r.status,201);assert.equal(r.body.user.role,user==='a'?'admin':'learner')}
  const cat=(await call('/api/bootstrap')).body.certifications;assert.equal(cat.length,30);
- assert.equal(cat.reduce((n,c)=>n+c.questions.length,0),661);
+ assert.equal(cat.reduce((n,c)=>n+c.questions.length,0),675);
  const scenarioCounts={awsdea:4,awssaa:3,awsdva:3};
  for(const [id,count] of Object.entries(scenarioCounts)){
   const cert=cat.find(c=>c.id===id);
@@ -48,18 +48,31 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
   const cert=cat.find(c=>c.id===id);
   return [id,(cert.curriculum?.lessons||cert.lessons).filter(l=>l.lab).length];
  }));
- assert.deepEqual(labCounts,{ccna:4,security:27,networkplus:4,cysa:4,clickhouse:2});
+ assert.deepEqual(labCounts,{ccna:6,security:27,networkplus:6,cysa:6,clickhouse:4});
  const clickhouse=cat.find(c=>c.id==='clickhouse');
  assert.equal(clickhouse.lessons.length,10);
- assert.equal(clickhouse.questions.length,10);
+ assert.equal(clickhouse.questions.length,12);
  assert.equal(clickhouse.handsOn.minutes,120);
  assert.equal(clickhouse.handsOn.tasks.length,11);
  assert.equal(cat.find(c=>c.id==='ccna').examProfile.minutes,120);
- assert.equal(cat.find(c=>c.id==='networkplus').questions.length,38);
+ assert.equal(cat.find(c=>c.id==='networkplus').questions.length,40);
  assert.equal(cat.find(c=>c.id==='cysa').examProfile.minutes,165);
  assert.ok(clickhouse.lessons.every(l=>l.task.en&&l.answer.vi));
  const clickhouseQuestion=clickhouse.questions[0];
  assert.equal((await call('/api/answer',{method:'POST',data:{questionId:clickhouseQuestion.id,choice:clickhouseQuestion.correct}})).body.answer.correct,true);
+ for(const id of ['ccna','security','networkplus','cysa','clickhouse','oradba1','oradba2']){
+  const cert=cat.find(c=>c.id===id);
+  const items=cert.questions.filter(q=>q.id.startsWith(id+'-evidence-'));
+  assert.equal(items.length,2);
+  for(const item of items){
+   const lesson=item.lesson?cert.curriculum.lessons.find(l=>l.id===item.lesson):cert.lessons[item.topic];
+   assert.equal(lesson.lab.evidence.length,3);
+   assert.ok(lesson.lab.answer.en&&lesson.lab.answer.vi);
+   assert.equal(lesson.lab.question,undefined);
+   assert.ok(item.options[item.correct].en&&item.explanation.vi);
+   if(item.lesson)assert.ok(lesson.checks.includes(item.id));
+  }
+ }
  const oracle=cat.find(c=>c.id==="oradba1");
  assert.equal(oracle.code,"1Z0-082");
  assert.equal(oracle.lessons.length,11);
@@ -88,10 +101,13 @@ test('PostgreSQL schema and NestJS API: accounts, isolation, quiz, import, resum
  assert.equal((await call('/api/questions?cert=aws&size=5&page=1')).body.items.length,5);
  await initialize(db);
  const refreshed=(await call("/api/bootstrap")).body;
- assert.equal(refreshed.certifications.flatMap(c=>c.questions).length,662);
+ assert.equal(refreshed.certifications.flatMap(c=>c.questions).length,676);
  assert.equal(refreshed.certifications.find(c=>c.id==='awsdea').questions.length,8);
  assert.equal(refreshed.progress.answers[archivedId].correct,true);
- assert.equal((await call('/api/questions?cert=security&size=100')).body.total,58);
+ const refreshedSecurity=refreshed.certifications.find(c=>c.id==='security');
+ assert.equal(refreshedSecurity.questions.filter(q=>q.id.startsWith('security-evidence-')).length,2);
+ assert.equal(refreshedSecurity.curriculum.lessons.find(l=>l.id==='sy0801-3-4').checks.filter(id=>id==='security-evidence-recovery-release').length,1);
+ assert.equal((await call('/api/questions?cert=security&size=100')).body.total,60);
  assert.equal(refreshed.progress.answers[clickhouseQuestion.id].correct,true);
  assert.equal(refreshed.progress.answers[q.id].correct,true);
  assert.equal(refreshed.progress.notes.ccna,"test");
