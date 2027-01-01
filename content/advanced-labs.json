@@ -1,0 +1,1458 @@
+{
+  "ccna": {
+    "intervlan": {
+      "objective": "v1.1 2.1 · v2.0 2.1",
+      "flow": [
+        {
+          "en": "Trace VLAN 30",
+          "vi": "Lần theo VLAN 30"
+        },
+        {
+          "en": "Compare the trunk ends",
+          "vi": "Đối chiếu hai đầu trunk"
+        },
+        {
+          "en": "Verify traffic across the link",
+          "vi": "Xác minh lưu lượng qua liên kết"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Host interfaces",
+            "vi": "Interface máy trạm"
+          },
+          "value": {
+            "en": "Hosts: PC-A 10.30.0.11/24 and PC-B 10.30.0.12/24 both use access VLAN 30.",
+            "vi": "Máy trạm: PC-A 10.30.0.11/24 và PC-B 10.30.0.12/24 cùng ở access VLAN 30."
+          }
+        },
+        {
+          "label": {
+            "en": "Trunk configuration",
+            "vi": "Cấu hình trunk"
+          },
+          "value": {
+            "en": "SW1 Gi0/1: trunk allows 10,20,30. SW2 Gi0/1: trunk allows 10,20.",
+            "vi": "SW1 Gi0/1: trunk cho phép 10,20,30. SW2 Gi0/1: trunk cho phép 10,20."
+          }
+        },
+        {
+          "label": {
+            "en": "Control check",
+            "vi": "Đối chiếu dịch vụ"
+          },
+          "value": {
+            "en": "VLANs 10 and 20 work between switches.",
+            "vi": "VLAN 10 và 20 vẫn kết nối giữa hai switch."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which targeted change restores VLAN 30 across this link?",
+        "vi": "Thay đổi tối thiểu nào khôi phục VLAN 30 qua liên kết?"
+      },
+      "options": [
+        {
+          "en": "Add VLAN 30 to the existing allowed list on SW2 Gi0/1.",
+          "vi": "Thêm VLAN 30 vào danh sách cho phép hiện có của SW2 Gi0/1."
+        },
+        {
+          "en": "Change only the native VLAN on SW1 to 30.",
+          "vi": "Chỉ đổi native VLAN SW1 sang 30."
+        },
+        {
+          "en": "Add a default route to both PCs.",
+          "vi": "Thêm tuyến mặc định cho hai máy."
+        }
+      ],
+      "correct": 0,
+      "answer": {
+        "en": "In the lab, use show vlan brief to verify VLAN 30 on both switches. On SW2 Gi0/1 use switchport trunk allowed vlan add 30. Confirm from show interfaces trunk on both ends, ping between the PCs, and retest VLANs 10 and 20.",
+        "vi": "Trong lab, dùng show vlan brief kiểm tra VLAN 30 trên hai switch. Chạy switchport trunk allowed vlan add 30 trên SW2 Gi0/1. Đối chiếu show interfaces trunk hai đầu, ping giữa hai máy và thử lại VLAN 10, 20."
+      },
+      "question": {
+        "id": "ccna-evidence-trunk-path",
+        "topic": 1,
+        "question": {
+          "en": "What happens if switchport trunk allowed vlan 30 is applied on a trunk allowing VLANs 10 and 20?",
+          "vi": "Điều gì xảy ra nếu chạy switchport trunk allowed vlan 30 trên trunk đang cho phép VLAN 10 và 20?"
+        },
+        "options": [
+          {
+            "en": "VLAN 30 is appended to the list.",
+            "vi": "VLAN 30 được thêm vào danh sách."
+          },
+          {
+            "en": "Only VLAN 30 remains allowed.",
+            "vi": "Danh sách chỉ còn VLAN 30."
+          },
+          {
+            "en": "The native VLAN becomes 30.",
+            "vi": "Native VLAN đổi thành 30."
+          },
+          {
+            "en": "The port becomes an access port.",
+            "vi": "Cổng chuyển thành access."
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "Without add, the command replaces the allowed list. Test previously supported VLANs as well as the newly added VLAN.",
+          "vi": "Thiếu từ khóa add, lệnh thay thế danh sách cho phép. Cần thử lại VLAN đang phục vụ và VLAN mới."
+        }
+      }
+    },
+    "ospfv2": {
+      "objective": "v1.1 3.4 · v2.0 3.3",
+      "flow": [
+        {
+          "en": "Confirm connected reachability",
+          "vi": "Xác nhận kết nối trực tiếp"
+        },
+        {
+          "en": "Compare OSPF interface parameters",
+          "vi": "So thông số OSPF trên interface"
+        },
+        {
+          "en": "Verify adjacency and routes",
+          "vi": "Xác minh láng giềng và tuyến"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Router R1",
+            "vi": "Router R1"
+          },
+          "value": {
+            "en": "R1 Gi0/0: 10.0.12.1/30, area 0, Hello 10, Dead 40.",
+            "vi": "R1 Gi0/0: 10.0.12.1/30, area 0, Hello 10, Dead 40."
+          }
+        },
+        {
+          "label": {
+            "en": "Router R2",
+            "vi": "Router R2"
+          },
+          "value": {
+            "en": "R2 Gi0/0: 10.0.12.2/30, area 0, Hello 5, Dead 20.",
+            "vi": "R2 Gi0/0: 10.0.12.2/30, area 0, Hello 5, Dead 20."
+          }
+        },
+        {
+          "label": {
+            "en": "Link observation",
+            "vi": "Quan sát liên kết"
+          },
+          "value": {
+            "en": "Peer ping succeeds. Both use broadcast network type and list no OSPF neighbor.",
+            "vi": "Ping hai đầu thành công. Cả hai dùng kiểu mạng broadcast và không có láng giềng OSPF."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What explains the missing adjacency?",
+        "vi": "Vì sao chưa thiết lập được láng giềng?"
+      },
+      "options": [
+        {
+          "en": "The interface addresses are distinct.",
+          "vi": "Địa chỉ hai interface khác nhau."
+        },
+        {
+          "en": "The hello and dead intervals differ.",
+          "vi": "Hello và dead interval khác nhau."
+        },
+        {
+          "en": "The local OSPF process IDs differ.",
+          "vi": "Process ID OSPF cục bộ khác nhau."
+        }
+      ],
+      "correct": 1,
+      "answer": {
+        "en": "Compare show ip ospf interface GigabitEthernet0/0 on both sides. In the lab, align hello and dead to 10 and 40 seconds. Expect FULL in show ip ospf neighbor on this two-router segment. Verify an advertised peer prefix with show ip route ospf and ping.",
+        "vi": "So show ip ospf interface GigabitEthernet0/0 hai đầu. Trong lab, đồng bộ hello 10 giây và dead 40 giây. Kỳ vọng FULL trong show ip ospf neighbor trên đoạn hai router. Kiểm tra prefix do router kia quảng bá bằng show ip route ospf và ping."
+      },
+      "question": {
+        "id": "ccna-evidence-ospf-adjacency",
+        "topic": 2,
+        "question": {
+          "en": "Adjacency is FULL, but R1 has no route to R2's loopback. What should you check first?",
+          "vi": "Láng giềng đã FULL nhưng R1 thiếu tuyến đến loopback R2. Cần kiểm tra gì trước?"
+        },
+        "options": [
+          {
+            "en": "Whether both routers use the same process ID.",
+            "vi": "Hai router có dùng cùng process ID hay không."
+          },
+          {
+            "en": "Whether the interfaces can use a shorter hello interval.",
+            "vi": "Có thể giảm hello interval hay không."
+          },
+          {
+            "en": "Whether R2 advertises the loopback in OSPF.",
+            "vi": "R2 có quảng bá loopback qua OSPF hay không."
+          },
+          {
+            "en": "Whether the default route on R1 uses DHCP.",
+            "vi": "Tuyến mặc định của R1 có dùng DHCP hay không."
+          }
+        ],
+        "correct": 2,
+        "explanation": {
+          "en": "Full adjacency allows route exchange. The loopback still needs to be advertised and a route installed by R1.",
+          "vi": "Láng giềng FULL cho phép trao đổi định tuyến. Loopback vẫn cần được quảng bá để R1 cài tuyến."
+        }
+      }
+    }
+  },
+  "security": {
+    "sy0801-3-4": {
+      "objective": "3.4",
+      "flow": [
+        {
+          "en": "Find the clean restore point",
+          "vi": "Tìm mốc phục hồi sạch"
+        },
+        {
+          "en": "Measure data loss and service recovery",
+          "vi": "Đo mất dữ liệu và thời gian phục hồi"
+        },
+        {
+          "en": "Validate release criteria",
+          "vi": "Xác minh điều kiện mở dịch vụ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Objectives",
+            "vi": "Mục tiêu"
+          },
+          "value": {
+            "en": "Recovery objectives: RPO 15 minutes, RTO 60 minutes.",
+            "vi": "Mục tiêu phục hồi: RPO 15 phút, RTO 60 phút."
+          }
+        },
+        {
+          "label": {
+            "en": "Latest clean point",
+            "vi": "Mốc sạch gần nhất"
+          },
+          "value": {
+            "en": "Incident started at 10:00 UTC. The latest clean backup includes transactions through 09:36.",
+            "vi": "Sự cố bắt đầu 10:00 UTC. Bản sao sạch gần nhất có dữ liệu giao dịch đến 09:36."
+          }
+        },
+        {
+          "label": {
+            "en": "Application checks",
+            "vi": "Kiểm tra ứng dụng"
+          },
+          "value": {
+            "en": "Smoke tests passed at 10:42. Integrity checks are pending.",
+            "vi": "Smoke test qua lúc 10:42. Kiểm tra toàn vẹn còn chờ."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What should the incident lead record before release?",
+        "vi": "Trưởng nhóm ứng cứu cần ghi nhận gì trước khi mở dịch vụ?"
+      },
+      "options": [
+        {
+          "en": "Both objectives passed because smoke tests passed.",
+          "vi": "Cả hai mục tiêu đạt vì smoke test đã qua."
+        },
+        {
+          "en": "Use any newer backup without confirming it is clean.",
+          "vi": "Dùng bản sao mới hơn mà chưa xác minh độ sạch."
+        },
+        {
+          "en": "RPO was missed. Verify integrity and release approval.",
+          "vi": "RPO trượt. Kiểm tra toàn vẹn và phê duyệt mở dịch vụ."
+        }
+      ],
+      "correct": 2,
+      "answer": {
+        "en": "The clean point is 24 minutes before the incident, exceeding RPO by 9 minutes. The 42-minute smoke-test milestone is within RTO, but record when validated service becomes available. Reconcile order counts and totals and obtain release approval.",
+        "vi": "Mốc sạch cách sự cố 24 phút, vượt RPO 9 phút. Smoke test qua ở phút 42, trong cửa sổ RTO, nhưng cần ghi khi dịch vụ đã xác minh thực sự sẵn sàng. Đối soát số đơn và tổng giá trị rồi lấy phê duyệt mở dịch vụ."
+      },
+      "question": {
+        "id": "security-evidence-recovery-release",
+        "topic": 12,
+        "question": {
+          "en": "Which test best shows whether a backup can meet recovery objectives?",
+          "vi": "Kiểm tra nào cho thấy rõ nhất bản sao có đáp ứng mục tiêu phục hồi?"
+        },
+        "options": [
+          {
+            "en": "Confirm the dashboard shows a completed backup job.",
+            "vi": "Xác nhận dashboard báo job sao lưu hoàn tất."
+          },
+          {
+            "en": "Read the backup retention policy.",
+            "vi": "Đọc chính sách lưu bản sao."
+          },
+          {
+            "en": "Count replicas available in the primary network.",
+            "vi": "Đếm bản sao trong mạng chính."
+          },
+          {
+            "en": "Restore in isolation and measure the recovered transaction point and time to validated service.",
+            "vi": "Phục hồi cô lập, đo giao dịch cuối khôi phục được và thời gian đến khi dịch vụ đã xác minh."
+          }
+        ],
+        "correct": 3,
+        "explanation": {
+          "en": "A measured restore captures the usable recovery point and service timeline. Backup completion by itself proves neither objective.",
+          "vi": "Diễn tập có đo đạc cho thấy mốc dữ liệu sử dụng được và thời gian mở dịch vụ. Job sao lưu hoàn tất chưa xác minh hai mục tiêu."
+        }
+      }
+    },
+    "sy0801-4-5": {
+      "objective": "4.5",
+      "flow": [
+        {
+          "en": "Inventory access paths",
+          "vi": "Liệt kê các đường truy cập"
+        },
+        {
+          "en": "Revoke live credentials",
+          "vi": "Thu hồi thông tin truy cập còn hiệu lực"
+        },
+        {
+          "en": "Retest under each identity",
+          "vi": "Thử lại với từng danh tính"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Directory",
+            "vi": "Thư mục định danh"
+          },
+          "value": {
+            "en": "Directory account E17 was disabled at 14:00.",
+            "vi": "Tài khoản E17 đã bị vô hiệu lúc 14:00."
+          }
+        },
+        {
+          "label": {
+            "en": "Existing session",
+            "vi": "Phiên đã cấp"
+          },
+          "value": {
+            "en": "At 14:12 an already-issued app session still reads payroll.",
+            "vi": "Lúc 14:12 phiên ứng dụng đã cấp vẫn đọc được bảng lương."
+          }
+        },
+        {
+          "label": {
+            "en": "Automation credential",
+            "vi": "Thông tin truy cập tự động"
+          },
+          "value": {
+            "en": "E17 owns a personal API key for an approved scheduled export.",
+            "vi": "E17 sở hữu khóa API cá nhân dùng cho lịch xuất đã được duyệt."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which response removes access while preserving the approved export?",
+        "vi": "Cách nào vừa thu hồi quyền vừa giữ tác vụ xuất đã duyệt?"
+      },
+      "options": [
+        {
+          "en": "Revoke live sessions and the personal key. Move the export to a scoped workload identity.",
+          "vi": "Thu hồi phiên và khóa cá nhân. Chuyển tác vụ xuất sang danh tính workload đủ quyền."
+        },
+        {
+          "en": "Reset E17's password and retain all existing sessions.",
+          "vi": "Đặt lại mật khẩu E17 và giữ tất cả phiên hiện có."
+        },
+        {
+          "en": "Disable logging until the export has run.",
+          "vi": "Tắt ghi log đến khi tác vụ xuất xong."
+        }
+      ],
+      "correct": 0,
+      "answer": {
+        "en": "Identify the application and token issuer. Revoke live sessions and tokens where supported. Disable the personal key and test the approved export under its scoped identity. Verify the old session and API key are denied and record evidence for both paths.",
+        "vi": "Xác định ứng dụng và bên cấp token. Thu hồi phiên và token nơi hệ thống hỗ trợ. Vô hiệu khóa cá nhân và chạy thử tác vụ bằng danh tính đủ quyền. Xác minh phiên cũ và khóa cũ bị từ chối, lưu bằng chứng cho cả hai."
+      },
+      "question": {
+        "id": "security-evidence-offboarding",
+        "topic": 17,
+        "question": {
+          "en": "SSO rejects a former employee, but a third-party app issued a long-lived local session. Which result closes the gap?",
+          "vi": "SSO từ chối nhân viên cũ, nhưng ứng dụng bên thứ ba đã cấp phiên cục bộ dài hạn. Kết quả nào xác nhận đã thu hồi quyền?"
+        },
+        "options": [
+          {
+            "en": "The old local session is denied a protected app action and the denial is logged.",
+            "vi": "Phiên cục bộ cũ bị từ chối thao tác có bảo vệ và có log."
+          },
+          {
+            "en": "The directory object is hidden from searches.",
+            "vi": "Đối tượng thư mục bị ẩn khi tìm kiếm."
+          },
+          {
+            "en": "The SSO login uses MFA for current employees.",
+            "vi": "Đăng nhập SSO dùng MFA cho nhân viên hiện tại."
+          },
+          {
+            "en": "The application displays a banner about offboarding.",
+            "vi": "Ứng dụng hiện thông báo về quy trình nghỉ việc."
+          }
+        ],
+        "correct": 0,
+        "explanation": {
+          "en": "The test exercises the surviving access path. A rejected new SSO login does not prove existing local sessions were invalidated.",
+          "vi": "Bài thử tác động trực tiếp đường truy cập còn tồn tại. Từ chối đăng nhập SSO mới chưa chứng minh phiên cục bộ cũ mất hiệu lực."
+        }
+      }
+    }
+  },
+  "networkplus": {
+    "topic-13": {
+      "objective": "3 · Network monitoring",
+      "flow": [
+        {
+          "en": "Align sample windows",
+          "vi": "Căn cùng khoảng đo"
+        },
+        {
+          "en": "Calculate rates from deltas",
+          "vi": "Tính tốc độ từ mức tăng"
+        },
+        {
+          "en": "Verify with another sample",
+          "vi": "Đo lại để xác minh"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Capacity and sample window",
+            "vi": "Dung lượng và khoảng đo"
+          },
+          "value": {
+            "en": "Interface capacity is 1 Gb/s. Samples are 300 seconds apart.",
+            "vi": "Cổng 1 Gb/giây. Khoảng cách lấy mẫu là 300 giây."
+          }
+        },
+        {
+          "label": {
+            "en": "Octet counters",
+            "vi": "Bộ đếm octet"
+          },
+          "value": {
+            "en": "TX octets rose from 9 billion to 39 billion.",
+            "vi": "TX octet tăng từ 9 tỷ lên 39 tỷ."
+          }
+        },
+        {
+          "label": {
+            "en": "Error counters",
+            "vi": "Bộ đếm lỗi"
+          },
+          "value": {
+            "en": "CRC +0. Egress queue drops +1,200.",
+            "vi": "CRC tăng 0. Drop hàng đợi gửi tăng 1.200."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which conclusion fits the counters?",
+        "vi": "Kết luận nào phù hợp bộ đếm?"
+      },
+      "options": [
+        {
+          "en": "CRC errors indicate a physical fault.",
+          "vi": "Lỗi CRC cho thấy lỗi vật lý."
+        },
+        {
+          "en": "Average TX was 80% and queue drops warrant burst analysis.",
+          "vi": "Lưu lượng gửi trung bình 80%, cần phân tích đột biến gây drop."
+        },
+        {
+          "en": "Average TX was 8% and no drops occurred.",
+          "vi": "Lưu lượng gửi trung bình 8% và không có drop."
+        }
+      ],
+      "correct": 1,
+      "answer": {
+        "en": "Compute 30 billion octets × 8 ÷ 300 s = 800 Mb/s. Check short-interval queue and traffic-class counters for bursts. After an approved change, compare drop deltas and latency under equivalent load.",
+        "vi": "Tính 30 tỷ octet × 8 ÷ 300 giây = 800 Mb/giây. Dùng khoảng lấy mẫu ngắn để xem hàng đợi và lớp lưu lượng có bị dồn tải. Sau thay đổi được duyệt, so mức tăng drop và độ trễ dưới tải tương đương."
+      },
+      "question": {
+        "id": "networkplus-evidence-counter-deltas",
+        "topic": 13,
+        "question": {
+          "en": "The next poll shows lower uptime and a smaller octet count. How should monitoring handle the sample?",
+          "vi": "Lần đo tiếp theo có uptime thấp hơn và số đếm octet nhỏ hơn. Nên xử lý thế nào?"
+        },
+        "options": [
+          {
+            "en": "Report negative utilization.",
+            "vi": "Báo mức sử dụng âm."
+          },
+          {
+            "en": "Mark a discontinuity and take a new baseline.",
+            "vi": "Đánh dấu khoảng đo gián đoạn và lấy mốc mới."
+          },
+          {
+            "en": "Add the two raw counter values.",
+            "vi": "Cộng hai giá trị đếm thô."
+          },
+          {
+            "en": "Replace the interval with 100% utilization.",
+            "vi": "Điền mức sử dụng 100% cho khoảng đo."
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "Lower uptime supports a device restart. Avoid rate calculations across the reset because the counters span different baselines.",
+          "vi": "Uptime thấp hơn cho thấy thiết bị có thể đã khởi động lại. Không tính tốc độ qua mốc reset vì bộ đếm đã đổi mốc."
+        }
+      }
+    },
+    "topic-15": {
+      "objective": "5 · Path diagnostics",
+      "flow": [
+        {
+          "en": "Compare small and large packets",
+          "vi": "So gói nhỏ và gói lớn"
+        },
+        {
+          "en": "Estimate the path MTU",
+          "vi": "Ước lượng MTU đường đi"
+        },
+        {
+          "en": "Verify an application transfer",
+          "vi": "Thử truyền dữ liệu ứng dụng"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Network path",
+            "vi": "Đường đi mạng"
+          },
+          "value": {
+            "en": "LAN MTU is 1500 bytes. Tunnel IP MTU is 1400 bytes.",
+            "vi": "MTU LAN 1.500 byte. MTU IP đường hầm 1.400 byte."
+          }
+        },
+        {
+          "label": {
+            "en": "Boundary probes",
+            "vi": "Phép thử ngưỡng"
+          },
+          "value": {
+            "en": "IPv4 echo with DF succeeds at 1372-byte payload and fails at 1373.",
+            "vi": "IPv4 echo bật DF qua với payload 1.372 byte nhưng lỗi ở 1.373."
+          }
+        },
+        {
+          "label": {
+            "en": "Application behavior",
+            "vi": "Hành vi ứng dụng"
+          },
+          "value": {
+            "en": "TCP opens, large transfers stall, and ICMP fragmentation-needed feedback is filtered.",
+            "vi": "TCP mở được, truyền lớn bị treo và phản hồi ICMP yêu cầu phân mảnh bị lọc."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which hypothesis fits all the observations?",
+        "vi": "Giả thuyết nào phù hợp với toàn bộ dữ kiện?"
+      },
+      "options": [
+        {
+          "en": "DNS cache misses cause the transfer failures.",
+          "vi": "DNS cache miss làm lỗi truyền dữ liệu."
+        },
+        {
+          "en": "A duplex mismatch is proven by these measurements.",
+          "vi": "Các phép đo chứng minh lệch duplex."
+        },
+        {
+          "en": "1400-byte path MTU with blocked discovery feedback.",
+          "vi": "MTU đường đi 1.400 byte và phản hồi khám phá MTU bị chặn."
+        }
+      ],
+      "correct": 2,
+      "answer": {
+        "en": "For IPv4 without options, 1372 + 20-byte IP header + 8-byte ICMP header = 1400. Verify tunnel MTU and permit required feedback under policy. Repeat the boundary probes and confirm a large application transfer completes.",
+        "vi": "IPv4 không có option: 1.372 + 20 byte header IP + 8 byte header ICMP = 1.400. Đối chiếu MTU đường hầm và cho phép phản hồi cần thiết theo chính sách. Thử lại gói ở ngưỡng và xác minh ứng dụng truyền được dữ liệu lớn."
+      },
+      "question": {
+        "id": "networkplus-evidence-path-mtu",
+        "topic": 15,
+        "question": {
+          "en": "For a 1400-byte IPv4 path MTU and no IP or TCP options, what TCP MSS fits in one packet?",
+          "vi": "Với MTU IPv4 1.400 byte, không có option IP hoặc TCP, MSS TCP tối đa là bao nhiêu?"
+        },
+        "options": [
+          {
+            "en": "1372 bytes.",
+            "vi": "1.372 byte."
+          },
+          {
+            "en": "1400 bytes.",
+            "vi": "1.400 byte."
+          },
+          {
+            "en": "1360 bytes.",
+            "vi": "1.360 byte."
+          },
+          {
+            "en": "1440 bytes.",
+            "vi": "1.440 byte."
+          }
+        ],
+        "correct": 2,
+        "explanation": {
+          "en": "Subtract 20 bytes each for IPv4 and TCP. The 1372-byte figure is the echo payload with an 8-byte ICMP header.",
+          "vi": "Trừ 20 byte IPv4 và 20 byte TCP. Mốc 1.372 byte là payload echo với header ICMP 8 byte."
+        }
+      }
+    }
+  },
+  "cysa": {
+    "topic-11": {
+      "objective": "2 · Vulnerability management",
+      "flow": [
+        {
+          "en": "Compare exposure and business impact",
+          "vi": "So độ phơi lộ và ảnh hưởng nghiệp vụ"
+        },
+        {
+          "en": "Assign an owner and mitigation",
+          "vi": "Giao người xử lý và biện pháp giảm thiểu"
+        },
+        {
+          "en": "Verify the active exposure",
+          "vi": "Xác minh điểm phơi lộ hiện hành"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Finding A",
+            "vi": "Phát hiện A"
+          },
+          "value": {
+            "en": "Finding A: CVSS 9.8 in a shutdown sandbox with no network route.",
+            "vi": "Phát hiện A: CVSS 9,8 trong sandbox đã tắt, không có tuyến mạng."
+          }
+        },
+        {
+          "label": {
+            "en": "Finding B",
+            "vi": "Phát hiện B"
+          },
+          "value": {
+            "en": "Finding B: CVSS 8.1 on an internet-facing payroll gateway. Vendor reports active exploitation.",
+            "vi": "Phát hiện B: CVSS 8,1 trên cổng bảng lương công khai. Nhà cung cấp ghi nhận khai thác chủ động."
+          }
+        },
+        {
+          "label": {
+            "en": "Change constraint",
+            "vi": "Điều kiện thay đổi"
+          },
+          "value": {
+            "en": "The gateway has a maintenance owner and a staging instance.",
+            "vi": "Cổng có người phụ trách bảo trì và môi trường staging."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which disposition addresses current risk?",
+        "vi": "Xử lý thế nào để giảm rủi ro hiện tại?"
+      },
+      "options": [
+        {
+          "en": "Escalate B for mitigation and expedited patching. Track A separately.",
+          "vi": "Nâng ưu tiên B để giảm thiểu và vá sớm. Tiếp tục theo dõi A riêng."
+        },
+        {
+          "en": "Rank A first based on CVSS alone.",
+          "vi": "Ưu tiên A chỉ vì CVSS cao."
+        },
+        {
+          "en": "Close B as accepted without owner approval.",
+          "vi": "Đóng B là chấp nhận rủi ro khi chưa phê duyệt."
+        }
+      ],
+      "correct": 0,
+      "answer": {
+        "en": "B combines exposure, active exploitation reports and a critical function. Assign an owner and deadline. Test a vendor-approved mitigation or patch in staging and verify the gateway still works. Check the active exposure again from the original vantage point.",
+        "vi": "B kết hợp phơi lộ, thông tin khai thác chủ động và chức năng quan trọng. Giao người và hạn xử lý. Thử giảm thiểu hoặc bản vá theo hướng dẫn nhà cung cấp trên staging. Xác minh cổng vẫn chạy và kiểm tra lại điểm phơi lộ từ góc quan sát ban đầu."
+      },
+      "question": {
+        "id": "cysa-evidence-risk-closure",
+        "topic": 11,
+        "question": {
+          "en": "The gateway owner reports a patch, but verification targeted its retired IP. What evidence is needed to close the finding?",
+          "vi": "Chủ hệ thống báo đã vá, nhưng phép xác minh nhắm IP đã ngừng dùng. Cần bằng chứng nào để đóng phát hiện?"
+        },
+        "options": [
+          {
+            "en": "A screenshot of the closed change ticket alone.",
+            "vi": "Chỉ ảnh chụp ticket thay đổi đã đóng."
+          },
+          {
+            "en": "A new CVSS score for the retired IP.",
+            "vi": "Điểm CVSS mới cho IP đã ngừng dùng."
+          },
+          {
+            "en": "A scan of the disconnected sandbox.",
+            "vi": "Kết quả quét sandbox đã tách mạng."
+          },
+          {
+            "en": "Verification scoped to the active endpoint and deployed version.",
+            "vi": "Kết quả xác minh đúng endpoint hoạt động và phiên bản đã triển khai."
+          }
+        ],
+        "correct": 3,
+        "explanation": {
+          "en": "The retired IP does not represent current exposure. Link the active asset and deployed version to the new verification result.",
+          "vi": "IP cũ không đại diện độ phơi lộ hiện tại. Liên kết tài sản đang chạy và phiên bản triển khai với kết quả xác minh mới."
+        }
+      }
+    },
+    "topic-12": {
+      "objective": "3 · Incident response",
+      "flow": [
+        {
+          "en": "Preserve original times",
+          "vi": "Giữ mốc thời gian gốc"
+        },
+        {
+          "en": "Normalize offsets and drift",
+          "vi": "Chuẩn hóa múi giờ và độ lệch"
+        },
+        {
+          "en": "Corroborate with identifiers",
+          "vi": "Đối chiếu bằng mã độc lập"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Identity",
+            "vi": "Định danh"
+          },
+          "value": {
+            "en": "Identity provider: U17 authenticated at 09:08:30 UTC.",
+            "vi": "Dịch vụ định danh: U17 xác thực lúc 09:08:30 UTC."
+          }
+        },
+        {
+          "label": {
+            "en": "Endpoint",
+            "vi": "Endpoint"
+          },
+          "value": {
+            "en": "Endpoint M21: process event at 16:10:00 UTC+7. Clock is 90 seconds fast.",
+            "vi": "Endpoint M21: có tiến trình lúc 16:10:00 UTC+7. Đồng hồ nhanh 90 giây."
+          }
+        },
+        {
+          "label": {
+            "en": "Proxy",
+            "vi": "Proxy"
+          },
+          "value": {
+            "en": "Proxy: M21 created an outbound connection at 09:09:20 UTC.",
+            "vi": "Proxy: M21 mở kết nối đi lúc 09:09:20 UTC."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which timeline follows from the known correction?",
+        "vi": "Dòng thời gian nào đúng sau hiệu chỉnh?"
+      },
+      "options": [
+        {
+          "en": "Identity, then proxy, then endpoint at 09:10:00 UTC.",
+          "vi": "Định danh, rồi proxy, rồi endpoint lúc 09:10:00 UTC."
+        },
+        {
+          "en": "Endpoint and identity are both at 09:08:30 UTC, then proxy.",
+          "vi": "Endpoint và định danh cùng 09:08:30 UTC, sau đó đến proxy."
+        },
+        {
+          "en": "Endpoint was seven hours after identity.",
+          "vi": "Endpoint xảy ra sau định danh bảy giờ."
+        }
+      ],
+      "correct": 1,
+      "answer": {
+        "en": "Convert 16:10:00 UTC+7 to 09:10:00 UTC, then subtract 90 seconds. Equal timestamps do not determine causal order. Preserve raw values and the correction source, then correlate device, principal and request identifiers.",
+        "vi": "Đổi 16:10:00 UTC+7 thành 09:10:00 UTC rồi trừ 90 giây. Hai mốc bằng nhau chưa cho biết thứ tự nhân quả. Giữ giá trị gốc và nguồn hiệu chỉnh rồi đối chiếu mã thiết bị, danh tính và yêu cầu."
+      },
+      "question": {
+        "id": "cysa-evidence-timestamp-offset",
+        "topic": 12,
+        "question": {
+          "en": "After normalization two events are 20 seconds apart, with uncertainty ±30 seconds each. How should the report describe their order?",
+          "vi": "Sau chuẩn hóa hai sự kiện cách nhau 20 giây nhưng mỗi mốc có bất định ±30 giây. Báo cáo nên ghi thứ tự thế nào?"
+        },
+        "options": [
+          {
+            "en": "Leave order unresolved and correlate other identifiers.",
+            "vi": "Ghi thứ tự chưa xác định và đối chiếu thêm mã liên kết."
+          },
+          {
+            "en": "The earlier timestamp proves causality.",
+            "vi": "Mốc sớm hơn chứng minh quan hệ nhân quả."
+          },
+          {
+            "en": "Discard both events from evidence.",
+            "vi": "Bỏ cả hai sự kiện khỏi bằng chứng."
+          },
+          {
+            "en": "Round both times to the hour to establish order.",
+            "vi": "Làm tròn hai mốc về giờ để kết luận thứ tự."
+          }
+        ],
+        "correct": 0,
+        "explanation": {
+          "en": "The uncertainty windows overlap, so either event may have happened first. Preserve both and seek independent sequence evidence.",
+          "vi": "Hai khoảng bất định chồng nhau, nên sự kiện nào cũng có thể xảy ra trước. Giữ cả hai và tìm bằng chứng trình tự độc lập."
+        }
+      }
+    }
+  },
+  "clickhouse": {
+    "topic-6": {
+      "objective": "MergeTree · EXPLAIN indexes",
+      "flow": [
+        {
+          "en": "Compare query predicates",
+          "vi": "So điều kiện truy vấn"
+        },
+        {
+          "en": "Read granule counts",
+          "vi": "Đọc số granule"
+        },
+        {
+          "en": "Measure cost at equal results",
+          "vi": "Đo chi phí với kết quả tương đương"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Storage layout",
+            "vi": "Cách sắp xếp dữ liệu"
+          },
+          "value": {
+            "en": "Table order: (tenant_id, event_time). Daily partition is already selected for both queries.",
+            "vi": "Khóa sắp xếp: (tenant_id, event_time). Cả hai truy vấn đã chọn cùng phân vùng ngày."
+          }
+        },
+        {
+          "label": {
+            "en": "Tenant report",
+            "vi": "Báo cáo theo tenant"
+          },
+          "value": {
+            "en": "Report A filters the tenant and time range. EXPLAIN indexes = 1 reports 12/840 granules.",
+            "vi": "Báo cáo A lọc tenant và khoảng thời gian. EXPLAIN indexes = 1 báo 12/840 granule."
+          }
+        },
+        {
+          "label": {
+            "en": "Cross-tenant report",
+            "vi": "Báo cáo qua nhiều tenant"
+          },
+          "value": {
+            "en": "Report B filters only time across all tenants and reads 800/840 granules.",
+            "vi": "Báo cáo B chỉ lọc thời gian qua mọi tenant và đọc 800/840 granule."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What explains the difference?",
+        "vi": "Điều gì giải thích chênh lệch?"
+      },
+      "options": [
+        {
+          "en": "Report B will prune all other tenants because event_time is in the key.",
+          "vi": "Báo cáo B sẽ bỏ qua mọi tenant khác vì event_time nằm trong khóa."
+        },
+        {
+          "en": "Granule counts show the exact number of result rows.",
+          "vi": "Số granule chính là số dòng kết quả."
+        },
+        {
+          "en": "Report A constrains the leading sorting key and time together.",
+          "vi": "Báo cáo A giới hạn cột đứng đầu khóa sắp xếp và thời gian."
+        }
+      ],
+      "correct": 2,
+      "answer": {
+        "en": "Run EXPLAIN indexes = 1 SELECT count() FROM events WHERE tenant_id = 7 AND event_time >= '2026-10-01 12:00:00' AND event_time < '2026-10-01 13:00:00' in the sample table. Compare with a time-only report using the same partition. For a cross-tenant optimization, compare two layouts against the same query and verify equal counts before evaluating read_rows and read_bytes.",
+        "vi": "Trong bảng mẫu, chạy EXPLAIN indexes = 1 SELECT count() FROM events WHERE tenant_id = 7 AND event_time >= '2026-10-01 12:00:00' AND event_time < '2026-10-01 13:00:00'. So với báo cáo chỉ lọc giờ trong cùng phân vùng. Khi tối ưu báo cáo nhiều tenant, chạy cùng một truy vấn trên hai cách sắp xếp, đối chiếu kết quả rồi mới so read_rows và read_bytes."
+      },
+      "question": {
+        "id": "clickhouse-evidence-primary-key-pruning",
+        "topic": 6,
+        "question": {
+          "en": "A new layout makes the query read 3× fewer rows, but its aggregate is smaller. What is the next step?",
+          "vi": "Cách sắp xếp mới đọc ít dòng hơn 3 lần nhưng kết quả tổng nhỏ hơn. Làm gì tiếp?"
+        },
+        "options": [
+          {
+            "en": "Accept the new layout because read_rows decreased.",
+            "vi": "Chấp nhận vì read_rows giảm."
+          },
+          {
+            "en": "Check input equality and query semantics before claiming an improvement.",
+            "vi": "Kiểm tra dữ liệu đầu vào và ngữ nghĩa truy vấn trước khi kết luận nhanh hơn."
+          },
+          {
+            "en": "Ignore the aggregate difference if runtime is lower.",
+            "vi": "Bỏ qua chênh lệch kết quả nếu chạy nhanh hơn."
+          },
+          {
+            "en": "Increase granule size until the counts happen to match.",
+            "vi": "Tăng kích thước granule đến khi số đếm tình cờ trùng."
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "Read costs are comparable only for equivalent logical work. Validate inputs, filters and aggregates first.",
+          "vi": "Chỉ so chi phí đọc cho công việc tương đương. Kiểm tra dữ liệu đầu vào, bộ lọc và kết quả tổng trước."
+        }
+      }
+    },
+    "topic-8": {
+      "objective": "ReplacingMergeTree · FINAL",
+      "flow": [
+        {
+          "en": "Identify the logical row key",
+          "vi": "Xác định khóa logic của dòng"
+        },
+        {
+          "en": "Read the greatest version per key",
+          "vi": "Đọc phiên bản lớn nhất của mỗi khóa"
+        },
+        {
+          "en": "Verify before background merges",
+          "vi": "Kiểm tra trước khi merge nền hoàn tất"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Table engine",
+            "vi": "Engine bảng"
+          },
+          "value": {
+            "en": "ReplacingMergeTree(ver), ORDER BY tenant_id, item_id.",
+            "vi": "ReplacingMergeTree(ver), ORDER BY tenant_id, item_id."
+          }
+        },
+        {
+          "label": {
+            "en": "Input versions",
+            "vi": "Các phiên bản đầu vào"
+          },
+          "value": {
+            "en": "Tenant 7, item 42: version 2 quota 180 arrived before version 1 quota 100.",
+            "vi": "Tenant 7, item 42: phiên bản 2 quota 180 đến trước phiên bản 1 quota 100."
+          }
+        },
+        {
+          "label": {
+            "en": "Merge state",
+            "vi": "Trạng thái merge"
+          },
+          "value": {
+            "en": "Both versions may still exist in separate parts.",
+            "vi": "Cả hai phiên bản có thể vẫn nằm ở các part khác nhau."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "How do you check the current quota for the key immediately?",
+        "vi": "Làm sao kiểm tra quota hiện tại cho khóa này ngay lập tức?"
+      },
+      "options": [
+        {
+          "en": "Query with FINAL on tenant 7 and item 42. Expect one row with quota 180.",
+          "vi": "Truy vấn FINAL với tenant 7 và item 42. Kỳ vọng một dòng quota 180."
+        },
+        {
+          "en": "Use LIMIT 1 with no ordering. Expect the last insert to win.",
+          "vi": "Dùng LIMIT 1 không sắp xếp. Kỳ vọng dòng chèn sau cùng thắng."
+        },
+        {
+          "en": "Sum quotas for all versions. Expect quota 280.",
+          "vi": "Cộng quota mọi phiên bản. Kỳ vọng quota 280."
+        }
+      ],
+      "correct": 0,
+      "answer": {
+        "en": "Run SELECT quota, ver FROM limits FINAL WHERE tenant_id = 7 AND item_id = 42 in a lab table with the shown engine. Expect (180, 2) regardless of arrival order. Compare with a raw read to see unmerged versions when still present. Compare read cost before applying FINAL to broad reports.",
+        "vi": "Trong bảng lab dùng engine đã nêu, chạy SELECT quota, ver FROM limits FINAL WHERE tenant_id = 7 AND item_id = 42. Kỳ vọng (180, 2) bất kể thứ tự đến. So với truy vấn thô khi các phiên bản chưa merge. Đo chi phí trước khi dùng FINAL cho báo cáo phạm vi rộng."
+      },
+      "question": {
+        "id": "clickhouse-evidence-replacing-version",
+        "topic": 8,
+        "question": {
+          "en": "What happens if mutable quota is added to ORDER BY, while two revisions of one item have different quotas?",
+          "vi": "Nếu thêm quota có thể thay đổi vào ORDER BY và hai bản sửa của cùng mục có quota khác nhau, điều gì xảy ra?"
+        },
+        "options": [
+          {
+            "en": "FINAL always chooses the highest ver for the item regardless of ORDER BY.",
+            "vi": "FINAL luôn chọn ver cao nhất của item bất kể ORDER BY."
+          },
+          {
+            "en": "Part merges restore the original key definition.",
+            "vi": "Merge part tự khôi phục định nghĩa khóa ban đầu."
+          },
+          {
+            "en": "The two revisions have different sorting keys and FINAL can retain both.",
+            "vi": "Hai phiên bản có khóa sắp xếp khác nhau và FINAL có thể giữ cả hai."
+          },
+          {
+            "en": "The row with lower quota is always discarded.",
+            "vi": "Dòng có quota thấp hơn luôn bị loại."
+          }
+        ],
+        "correct": 2,
+        "explanation": {
+          "en": "ReplacingMergeTree identifies duplicates using the entire ORDER BY key. Keep mutable attributes outside that identity unless they deliberately define different rows.",
+          "vi": "ReplacingMergeTree nhận diện dòng trùng theo toàn bộ khóa ORDER BY. Giữ thuộc tính thay đổi ngoài khóa trừ khi chúng thực sự định danh dòng khác nhau."
+        }
+      }
+    }
+  },
+  "oradba1": {
+    "topic-2": {
+      "objective": "Oracle Net · ORA-12514",
+      "flow": [
+        {
+          "en": "Verify which listener answered",
+          "vi": "Xác định listener trả lời"
+        },
+        {
+          "en": "Compare requested and registered services",
+          "vi": "So service yêu cầu và service đăng ký"
+        },
+        {
+          "en": "Verify a fresh client connection",
+          "vi": "Thử kết nối mới từ máy khách"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Client error",
+            "vi": "Lỗi client"
+          },
+          "value": {
+            "en": "Client reaches db-lab:1521 but receives ORA-12514 for SERVICE_NAME=orders.",
+            "vi": "Client tới db-lab:1521 nhưng nhận ORA-12514 với SERVICE_NAME=orders."
+          }
+        },
+        {
+          "label": {
+            "en": "Registered service",
+            "vi": "Service đã đăng ký"
+          },
+          "value": {
+            "en": "lsnrctl services lists orders_lab with status READY.",
+            "vi": "lsnrctl services liệt kê orders_lab có trạng thái READY."
+          }
+        },
+        {
+          "label": {
+            "en": "Lab standard",
+            "vi": "Quy ước lab"
+          },
+          "value": {
+            "en": "Lab connection standard specifies service orders_lab. Other clients are connected successfully.",
+            "vi": "Quy ước kết nối lab dùng service orders_lab. Client khác kết nối thành công."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What is the narrowest correction supported by the evidence?",
+        "vi": "Sửa đổi nhỏ nhất nào được dữ kiện ủng hộ?"
+      },
+      "options": [
+        {
+          "en": "Restart the listener and the database together.",
+          "vi": "Khởi động lại listener và database cùng lúc."
+        },
+        {
+          "en": "Change the client descriptor to use orders_lab and reconnect.",
+          "vi": "Sửa descriptor của client sang orders_lab rồi kết nối lại."
+        },
+        {
+          "en": "Reset the application user's password.",
+          "vi": "Đặt lại mật khẩu tài khoản ứng dụng."
+        }
+      ],
+      "correct": 1,
+      "answer": {
+        "en": "Confirm listener service names with lsnrctl services and the database service list with SELECT name FROM v$services. Connect to db-lab:1521/orders_lab with an approved lab account. Verify SYS_CONTEXT('USERENV','SERVICE_NAME') in the new session.",
+        "vi": "Xác minh tên service qua lsnrctl services và SELECT name FROM v$services trên database. Kết nối db-lab:1521/orders_lab bằng tài khoản lab được cấp. Kiểm tra SYS_CONTEXT('USERENV','SERVICE_NAME') trong phiên mới."
+      },
+      "question": {
+        "id": "oradba1-evidence-listener-service",
+        "topic": 2,
+        "question": {
+          "en": "The correct service appears in V$SERVICES but is absent from lsnrctl services. What should the DBA inspect before changing client credentials?",
+          "vi": "Service đúng có trong V$SERVICES nhưng không xuất hiện ở lsnrctl services. DBA nên kiểm tra gì trước khi đổi thông tin đăng nhập?"
+        },
+        "options": [
+          {
+            "en": "Password expiry for all application users.",
+            "vi": "Hạn mật khẩu của toàn bộ người dùng ứng dụng."
+          },
+          {
+            "en": "Tablespace autoextend size.",
+            "vi": "Dung lượng tự mở rộng tablespace."
+          },
+          {
+            "en": "The client's SQL statement timeout.",
+            "vi": "Timeout câu SQL của client."
+          },
+          {
+            "en": "Listener registration, the configured listener address, and whether the service is started.",
+            "vi": "Đăng ký service với listener, địa chỉ listener được cấu hình và service đã chạy hay chưa."
+          }
+        ],
+        "correct": 3,
+        "explanation": {
+          "en": "The listener must know the requested service before authentication proceeds. Check the service and registration path before resetting credentials.",
+          "vi": "Listener cần biết service được yêu cầu trước bước xác thực. Kiểm tra trạng thái service và đường đăng ký trước khi đặt lại mật khẩu."
+        }
+      }
+    },
+    "topic-7": {
+      "objective": "Oracle sessions · TX lock waits",
+      "flow": [
+        {
+          "en": "Identify the waiting session",
+          "vi": "Xác định phiên đang chờ"
+        },
+        {
+          "en": "Find the transaction holder",
+          "vi": "Tìm phiên giữ giao dịch"
+        },
+        {
+          "en": "Verify resolution with the owner",
+          "vi": "Xác minh xử lý với người phụ trách"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Waiting session",
+            "vi": "Phiên đang chờ"
+          },
+          "value": {
+            "en": "SID 202 is waiting on enq: TX - row lock contention. BLOCKING_SESSION = 101.",
+            "vi": "SID 202 chờ enq: TX - row lock contention. BLOCKING_SESSION = 101."
+          }
+        },
+        {
+          "label": {
+            "en": "Holding session",
+            "vi": "Phiên giữ giao dịch"
+          },
+          "value": {
+            "en": "SID 101 is INACTIVE but has an open transaction after updating the same row.",
+            "vi": "SID 101 INACTIVE nhưng còn giao dịch mở sau khi cập nhật cùng dòng."
+          }
+        },
+        {
+          "label": {
+            "en": "Other session",
+            "vi": "Phiên khác"
+          },
+          "value": {
+            "en": "SID 303 is active on an unrelated reporting query.",
+            "vi": "SID 303 đang chạy báo cáo không liên quan."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "Which action should come first?",
+        "vi": "Nên làm gì trước?"
+      },
+      "options": [
+        {
+          "en": "Cancel SID 202 and assume the lock is gone.",
+          "vi": "Hủy SID 202 và coi như khóa biến mất."
+        },
+        {
+          "en": "Kill SID 303 because it is the only active query.",
+          "vi": "Ngắt SID 303 vì đây là câu truy vấn đang chạy."
+        },
+        {
+          "en": "Confirm SID 101 and its transaction, then coordinate commit or rollback with its owner.",
+          "vi": "Xác minh SID 101 và giao dịch, rồi phối hợp với người phụ trách để commit hoặc rollback."
+        }
+      ],
+      "correct": 2,
+      "answer": {
+        "en": "In two lab sessions, update the same test row without committing in the first. Inspect SELECT sid, serial#, status, event, blocking_session FROM v$session WHERE sid IN (101,202) using the lab SIDs. Commit or roll back the holding session after deciding which data to keep. Confirm the waiter proceeds and verify final row values.",
+        "vi": "Trong hai phiên lab, cập nhật cùng dòng thử nhưng chưa commit ở phiên đầu. Đọc SELECT sid, serial#, status, event, blocking_session FROM v$session WHERE sid IN (101,202), thay bằng SID lab. Sau khi quyết định dữ liệu cần giữ, commit hoặc rollback phiên giữ khóa. Xác minh phiên chờ chạy tiếp và dữ liệu cuối đúng."
+      },
+      "question": {
+        "id": "oradba1-evidence-row-lock-owner",
+        "topic": 7,
+        "question": {
+          "en": "Why can an INACTIVE Oracle session still block another update?",
+          "vi": "Vì sao một phiên Oracle INACTIVE vẫn có thể chặn cập nhật từ phiên khác?"
+        },
+        "options": [
+          {
+            "en": "Its uncommitted transaction can retain row locks while the session is idle.",
+            "vi": "Giao dịch chưa commit vẫn có thể giữ khóa dòng trong lúc phiên rảnh."
+          },
+          {
+            "en": "INACTIVE means Oracle has already rolled back the transaction.",
+            "vi": "INACTIVE có nghĩa Oracle đã rollback giao dịch."
+          },
+          {
+            "en": "A row lock is always owned by the session that waits on it.",
+            "vi": "Khóa dòng luôn thuộc phiên đang chờ khóa."
+          },
+          {
+            "en": "Status INACTIVE indicates an invalid listener registration.",
+            "vi": "INACTIVE cho biết listener đăng ký sai."
+          }
+        ],
+        "correct": 0,
+        "explanation": {
+          "en": "Session activity and transaction lifetime are separate. Inspect the blocking session and transaction evidence rather than inferring ownership from activity state.",
+          "vi": "Trạng thái hoạt động của phiên và vòng đời giao dịch là hai việc riêng. Xem phiên chặn và bằng chứng giao dịch để xác định bên giữ khóa."
+        }
+      }
+    }
+  },
+  "oradba2": {
+    "topic-5": {
+      "objective": "Oracle RMAN · restore readiness",
+      "flow": [
+        {
+          "en": "Identify selected backup pieces",
+          "vi": "Xác định backup piece được chọn"
+        },
+        {
+          "en": "Validate readability and redo coverage",
+          "vi": "Kiểm tra khả năng đọc và độ phủ redo"
+        },
+        {
+          "en": "Prove restoration in isolation",
+          "vi": "Chứng minh phục hồi trong môi trường cô lập"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Preview",
+            "vi": "Xem trước"
+          },
+          "value": {
+            "en": "RESTORE DATABASE PREVIEW lists datafile backup pieces.",
+            "vi": "RESTORE DATABASE PREVIEW liệt kê backup piece của datafile."
+          }
+        },
+        {
+          "label": {
+            "en": "Validation",
+            "vi": "Kiểm tra khả năng đọc"
+          },
+          "value": {
+            "en": "RESTORE DATABASE VALIDATE reports a read error for a selected piece.",
+            "vi": "RESTORE DATABASE VALIDATE báo lỗi đọc một piece được chọn."
+          }
+        },
+        {
+          "label": {
+            "en": "Recovery point",
+            "vi": "Mốc phục hồi"
+          },
+          "value": {
+            "en": "Recovery to the requested SCN also requires archived redo beyond the datafile backup.",
+            "vi": "Phục hồi đến SCN yêu cầu còn cần archived redo sau bản sao datafile."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What evidence is needed before claiming the backup is restorable?",
+        "vi": "Cần bằng chứng gì trước khi công bố bản sao có thể phục hồi?"
+      },
+      "options": [
+        {
+          "en": "Find a readable copy, verify required redo, and prove recovery in an isolated restore drill.",
+          "vi": "Tìm bản đọc được, kiểm tra redo cần thiết và diễn tập khôi phục cô lập."
+        },
+        {
+          "en": "Treat PREVIEW as proof of backup media readability.",
+          "vi": "Coi PREVIEW là bằng chứng đọc được dữ liệu sao lưu."
+        },
+        {
+          "en": "Validate only the control file and ignore archived redo.",
+          "vi": "Chỉ kiểm tra control file và bỏ archived redo."
+        }
+      ],
+      "correct": 0,
+      "answer": {
+        "en": "PREVIEW selects backups from repository metadata. Validate the selected copies and archived logs needed for the recovery point. In an isolated target, run a restore and recovery drill, capture the achieved SCN and elapsed time, and reconcile data with known checks.",
+        "vi": "PREVIEW chọn bản sao theo metadata kho RMAN. Kiểm tra khả năng đọc các bản sao đã chọn và archived log cần cho mốc phục hồi. Diễn tập restore và recover tại đích cô lập, ghi SCN đã đạt và thời gian, rồi đối soát dữ liệu theo tiêu chí đã biết."
+      },
+      "question": {
+        "id": "oradba2-evidence-rman-readability",
+        "topic": 5,
+        "question": {
+          "en": "Which RMAN operation reads backup blocks to test restoration without creating restored datafiles?",
+          "vi": "Tác vụ RMAN nào đọc block của bản sao để kiểm tra phục hồi mà không tạo datafile đã restore?"
+        },
+        "options": [
+          {
+            "en": "RESTORE DATABASE PREVIEW.",
+            "vi": "RESTORE DATABASE PREVIEW."
+          },
+          {
+            "en": "RESTORE DATABASE VALIDATE.",
+            "vi": "RESTORE DATABASE VALIDATE."
+          },
+          {
+            "en": "LIST BACKUP SUMMARY.",
+            "vi": "LIST BACKUP SUMMARY."
+          },
+          {
+            "en": "REPORT OBSOLETE.",
+            "vi": "REPORT OBSOLETE."
+          }
+        ],
+        "correct": 1,
+        "explanation": {
+          "en": "RESTORE VALIDATE tests the restore path by reading the chosen backup blocks. PREVIEW lists selected backups using metadata.",
+          "vi": "RESTORE VALIDATE đọc block của bản sao được chọn để kiểm tra đường phục hồi. PREVIEW liệt kê bản sao được chọn từ metadata."
+        }
+      }
+    },
+    "topic-10": {
+      "objective": "Oracle SQL plans · runtime statistics",
+      "flow": [
+        {
+          "en": "Capture the executed cursor plan",
+          "vi": "Lấy execution plan của cursor đã chạy"
+        },
+        {
+          "en": "Compare estimated and actual rows",
+          "vi": "So số dòng ước tính và thực tế"
+        },
+        {
+          "en": "Retest with representative binds",
+          "vi": "Đo lại với bind đại diện"
+        }
+      ],
+      "evidence": [
+        {
+          "label": {
+            "en": "Runtime",
+            "vi": "Thời gian chạy"
+          },
+          "value": {
+            "en": "A report takes 45 seconds for customer 7 but under 1 second for most customers.",
+            "vi": "Báo cáo mất 45 giây với khách 7 nhưng dưới 1 giây với đa số khách khác."
+          }
+        },
+        {
+          "label": {
+            "en": "Executed plan",
+            "vi": "Kế hoạch thực thi"
+          },
+          "value": {
+            "en": "A nested-loop input estimated 20 rows and produced 48,000 actual rows with Starts=1.",
+            "vi": "Đầu vào nested loop ước tính 20 dòng, thực tế 48.000 dòng với Starts=1."
+          }
+        },
+        {
+          "label": {
+            "en": "Data distribution",
+            "vi": "Phân bố dữ liệu"
+          },
+          "value": {
+            "en": "Most orders belong to a small subset of customers.",
+            "vi": "Phần lớn đơn thuộc một nhóm nhỏ khách hàng."
+          }
+        }
+      ],
+      "prompt": {
+        "en": "What should the DBA analyze before forcing a plan?",
+        "vi": "DBA nên phân tích gì trước khi ép dùng một plan?"
+      },
+      "options": [
+        {
+          "en": "Assume the optimizer estimates are accurate because the plan is cached.",
+          "vi": "Coi ước tính đúng vì plan được cache."
+        },
+        {
+          "en": "Check runtime cardinalities, data skew and relevant optimizer statistics for representative bind values.",
+          "vi": "Kiểm tra cardinality thực tế, độ lệch phân bố và thống kê optimizer với các bind đại diện."
+        },
+        {
+          "en": "Drop all indexes so every bind uses a full scan.",
+          "vi": "Xóa mọi index để tất cả bind dùng full scan."
+        }
+      ],
+      "correct": 1,
+      "answer": {
+        "en": "In a lab session collect row-source statistics, then inspect DBMS_XPLAN.DISPLAY_CURSOR with ALLSTATS LAST. The operation produced 2,400 times its estimate. Compare hot and typical customers, check statistics age and predicate selectivity, and verify actual rows, buffer gets and elapsed time before accepting a change.",
+        "vi": "Trong phiên lab, thu thống kê theo thao tác rồi xem DBMS_XPLAN.DISPLAY_CURSOR với ALLSTATS LAST. Số dòng thực tế gấp 2.400 lần ước tính. So khách có nhiều đơn và khách thông thường, kiểm tra độ mới thống kê cùng độ chọn lọc của điều kiện. Đối chiếu số dòng, buffer get và thời gian trước khi chấp nhận thay đổi."
+      },
+      "question": {
+        "id": "oradba2-evidence-plan-cardinality",
+        "topic": 10,
+        "question": {
+          "en": "What does comparing E-Rows and A-Rows on an operation with Starts=1 reveal?",
+          "vi": "So E-Rows và A-Rows ở thao tác có Starts=1 cho biết gì?"
+        },
+        "options": [
+          {
+            "en": "The exact number of seconds spent waiting on locks.",
+            "vi": "Số giây chính xác chờ khóa."
+          },
+          {
+            "en": "Whether the listener accepts remote connections.",
+            "vi": "Listener có nhận kết nối từ xa hay không."
+          },
+          {
+            "en": "A mismatch between optimizer cardinality estimate and observed rows for the execution.",
+            "vi": "Sai lệch giữa cardinality optimizer ước tính và số dòng quan sát được khi chạy."
+          },
+          {
+            "en": "The size of the latest RMAN backup piece.",
+            "vi": "Kích thước backup piece RMAN mới nhất."
+          }
+        ],
+        "correct": 2,
+        "explanation": {
+          "en": "E-Rows is the estimated cardinality and A-Rows is the measured cardinality for the observed execution when runtime statistics are collected.",
+          "vi": "E-Rows là cardinality ước tính và A-Rows là số dòng đo được của lần chạy khi đã thu thống kê runtime."
+        }
+      }
+    }
+  }
+}

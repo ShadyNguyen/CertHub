@@ -3,11 +3,12 @@ Bản nâng cấp từ CertHub v5, song ngữ Anh – Việt. Tập trung vào t
 
 ## v6.0 — Khu học tập
 - Khung Learning Studio bằng React: tìm kiếm bài theo tên và mục tiêu, điều hướng theo chương, tiến độ, bốn hoạt động trong bài, thông tin môi trường lab và mục tiêu bên cạnh nội dung.
-- Bắt đầu bằng tình huống của bài, sau đó kiến thức, mô hình tương tác, thực hành và kiểm tra. Giữ toàn bộ giáo trình đã có (29 lộ trình, 254 bài và 641 câu trong seed hiện tại).
+- Bắt đầu bằng tình huống của bài, sau đó kiến thức, mô hình tương tác, thực hành và kiểm tra. Giữ toàn bộ giáo trình đã có (30 lộ trình, 264 bài và 675 câu trong seed hiện tại).
 - Chế độ luyện tập và kiểm tra trong bài phản hồi ngay khi chọn; thi thử có thời gian vẫn chỉ hiển thị đáp án sau khi nộp.
 - Ca có dữ kiện và CLI Trainer ghi nhận bước xác minh trong mô hình riêng với tự xác nhận thực hành. Đây chưa phải chấm điểm trên hạ tầng thật; các lab chạy bên ngoài vẫn cần tự đối chiếu.
 - Giữ NestJS, PostgreSQL, ID nội dung, dữ liệu tiến độ người dùng. Các màn hình và engine lab kế thừa được giữ nguyên, chưa di chuyển toàn bộ khỏi JavaScript cũ.
-- SAA/DVA và các khóa nền tảng vẫn cần mở rộng giáo trình trong v6.1; chưa công bố là đủ mục tiêu thi.
+- Có 14 ca phân tích dữ kiện và 14 câu hỏi tình huống Anh–Việt trong các bài hiện có của CCNA, Security+, Network+, CySA+, ClickHouse và Oracle DBA I/II. Mỗi ca có ba dữ kiện, trình tự chẩn đoán và cách xác minh kết quả.
+- AWS Data Engineer – Associate (DEA-C01) có 4 bài và 8 câu tình huống. SAA-C03 và DVA-C03 mỗi lộ trình có thêm 3 bài và 6 câu. Các bài có bài tập, kết quả kỳ vọng và lời giải Anh–Việt. Phạm vi là các chủ đề chọn lọc từ đề cương AWS.
 
 ## Chạy local trên Windows
 Cài Node.js 24 LTS và Docker Desktop (hoặc PostgreSQL 17 tự quản lý). Mở CMD tại thư mục chứa package.json.

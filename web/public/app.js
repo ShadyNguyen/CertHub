@@ -471,7 +471,7 @@ function renderEvidenceLab(lab){
 function renderStudioPractice(c,u){
  const exercise=u.exercise||u,lab=c.id==='ccna'?CLITrainer.get(u.id):null;
  const clickhouse=c.id==='clickhouse',validation=labValidation(c,u);
- const showAssignment=u.task&&(!u.lab||c.id==='ccna'||c.id==='clickhouse');
+ const showAssignment=exercise.task&&(!u.lab||c.id==='ccna'||c.id==='clickhouse'||u.exercise);
  return (u.lab?renderEvidenceLab(u.lab):'')+
  (showAssignment?'<section class="lesson-assignment"><h3>'+tr('Nhiệm vụ thực hành','Lab assignment')+'</h3>'+
   (clickhouse?'<p class="sub">'+tr('Chạy lệnh theo thứ tự. Lệnh PowerShell mở hoặc điều khiển Docker; câu SQL chạy trong clickhouse-client.','Run the steps in order. PowerShell commands start or control Docker; SQL statements run in clickhouse-client.')+'</p>'+renderClickHouseGuide(exercise.task,exercise.answer):lessonBilingual(exercise.task,conceptPoints)+

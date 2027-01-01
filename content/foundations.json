@@ -185,7 +185,373 @@
       }
     ]
   },
+  "awsdea": {
+    "cert": {
+      "order": 29,
+      "meta": {
+        "id": "awsdea",
+        "code": "DEA-C01",
+        "name": "AWS Data Engineer – Associate",
+        "vendor": "Amazon Web Services",
+        "category": "Data",
+        "level": {
+          "en": "Intermediate",
+          "vi": "Trung cấp"
+        },
+        "symbol": "aws",
+        "color": "#c66a09",
+        "bg": "#fff1dd",
+        "desc": {
+          "en": "Build, monitor and govern replayable AWS data pipelines with practical design exercises.",
+          "vi": "Xây dựng, giám sát và quản trị pipeline dữ liệu AWS có thể chạy lại qua bài tập thiết kế."
+        },
+        "source": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      }
+    },
+    "units": [
+      {
+        "chapter": {
+          "en": "Ingestion and transformation",
+          "vi": "Nạp và biến đổi dữ liệu"
+        },
+        "title": {
+          "en": "Streaming replay and event-time deduplication",
+          "vi": "Phát lại luồng và khử trùng theo thời điểm sự kiện"
+        },
+        "body": {
+          "en": "Use Kinesis partition keys to balance throughput while preserving order within a shard. Land immutable raw events in S3 before enrichment. Carry event_id and event_time into the curated dataset so replay uses the same business keys and partitions. Advance checkpoints only after durable output. Track quarantine separately so invalid events stay visible.",
+          "vi": "Dùng khóa phân vùng Kinesis để phân bổ tải và giữ thứ tự trong shard. Ghi sự kiện thô bất biến vào S3 trước khi làm giàu. Giữ event_id và event_time trong dữ liệu đã xử lý để lần chạy lại dùng cùng khóa nghiệp vụ và phân vùng. Chỉ cập nhật checkpoint sau khi đầu ra đã được ghi bền vững. Theo dõi vùng cách ly riêng để phát hiện bản ghi lỗi."
+        },
+        "task": {
+          "en": "On paper, replay these inputs after a failed run: a at 23:59 UTC, b at 00:02 UTC, and a again at 23:59 UTC. The replay occurs at 00:05 UTC. List the curated rows by UTC date and identify the checkpoint commit point.",
+          "vi": "Mô phỏng lần chạy lại sau lỗi với dữ liệu: a lúc 23:59 UTC, b lúc 00:02 UTC và a lặp lại lúc 23:59 UTC. Lần chạy lại diễn ra lúc 00:05 UTC. Liệt kê các dòng đầu ra theo ngày UTC và xác định thời điểm lưu checkpoint."
+        },
+        "answer": {
+          "en": "The previous date contains a exactly once, and the new date contains b exactly once. Commit the checkpoint after the durable write or idempotent upsert succeeds. Replay after a failed checkpoint produces the same two rows.",
+          "vi": "Ngày trước có đúng một dòng a, ngày mới có đúng một dòng b. Lưu checkpoint sau khi ghi bền vững hoặc upsert idempotent thành công. Phát lại sau lỗi lưu checkpoint vẫn cho hai dòng như cũ."
+        },
+        "questions": [
+          {
+            "id": "awsdea-scenario-replay",
+            "question": {
+              "en": "A worker committed curated output and crashed before saving its checkpoint. Which design makes the retry safe?",
+              "vi": "Worker đã ghi đầu ra nhưng dừng trước khi lưu checkpoint. Thiết kế nào cho phép chạy lại an toàn?"
+            },
+            "options": [
+              {
+                "en": "Checkpoint before every write",
+                "vi": "Lưu checkpoint trước mỗi lần ghi"
+              },
+              {
+                "en": "Append all replayed rows",
+                "vi": "Nối tất cả dòng được phát lại"
+              },
+              {
+                "en": "Use an idempotent write keyed by event_id",
+                "vi": "Ghi idempotent theo event_id"
+              },
+              {
+                "en": "Assign a new event_id on each attempt",
+                "vi": "Tạo event_id mới mỗi lần chạy"
+              }
+            ],
+            "correct": 2,
+            "explanation": {
+              "en": "The same event_id resolves to the same logical output on retry. Advancing the checkpoint early could skip work that was never committed.",
+              "vi": "Cùng event_id tạo cùng đầu ra logic khi thử lại. Lưu checkpoint trước có thể bỏ qua dữ liệu chưa được ghi."
+            }
+          },
+          {
+            "id": "awsdea-scenario-event-time",
+            "question": {
+              "en": "Events may arrive after midnight. Which timestamp determines partitions for a daily report of when events happened?",
+              "vi": "Sự kiện có thể đến sau nửa đêm. Dùng mốc thời gian nào để phân vùng báo cáo theo ngày xảy ra?"
+            },
+            "options": [
+              {
+                "en": "Job start time",
+                "vi": "Lúc job bắt đầu"
+              },
+              {
+                "en": "Normalized event time",
+                "vi": "Thời điểm sự kiện đã chuẩn hóa"
+              },
+              {
+                "en": "S3 object modification time",
+                "vi": "Lúc đối tượng S3 được sửa"
+              },
+              {
+                "en": "Checkpoint time",
+                "vi": "Lúc lưu checkpoint"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "Event time preserves the business date even for late data and replays. Normalize time zones and define how late partitions are corrected.",
+              "vi": "Thời điểm sự kiện giữ đúng ngày nghiệp vụ khi dữ liệu đến muộn hoặc chạy lại. Chuẩn hóa múi giờ và quy định cách cập nhật phân vùng cũ."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Data store management",
+          "vi": "Quản lý kho dữ liệu"
+        },
+        "title": {
+          "en": "Athena scan cost and partition design",
+          "vi": "Chi phí quét Athena và thiết kế phân vùng"
+        },
+        "body": {
+          "en": "Athena reads less data when partition filters eliminate unrelated objects and Parquet lets it read selected columns. Partition by common bounded filters such as date; assigning a partition to every customer can create excessive metadata and small objects. Compact files within a partition and compare bytes scanned for equivalent queries.",
+          "vi": "Athena đọc ít dữ liệu hơn khi bộ lọc phân vùng loại đối tượng không liên quan và Parquet cho phép chỉ đọc cột cần. Chọn khóa phân vùng thường lọc và có số giá trị hữu hạn, ví dụ ngày. Chia theo từng khách hàng có thể sinh quá nhiều metadata và tệp nhỏ. Gộp tệp trong từng phân vùng rồi so số byte quét giữa các truy vấn tương đương."
+        },
+        "task": {
+          "en": "Design a table for 90 days of events. Each day has 4 GB of JSON across 4,000 objects. Most reports read two columns for one date. Specify a rewrite and how you would prove the improvement.",
+          "vi": "Thiết kế bảng sự kiện 90 ngày. Mỗi ngày có 4 GB JSON trong 4.000 đối tượng. Phần lớn báo cáo lấy hai cột trong một ngày. Mô tả cách ghi lại dữ liệu và cách đo cải thiện."
+        },
+        "answer": {
+          "en": "Write compacted Parquet partitioned by event_date. Query the two columns with an explicit event_date predicate. Compare rows and aggregates against the original, then compare scanned bytes and runtime with result reuse disabled.",
+          "vi": "Gộp dữ liệu thành Parquet phân vùng theo event_date. Truy vấn hai cột với điều kiện event_date rõ ràng. Đối chiếu số dòng và tổng với bản gốc, rồi đo byte quét và thời gian khi tắt tái sử dụng kết quả."
+        },
+        "questions": [
+          {
+            "id": "awsdea-scenario-partition-filter",
+            "question": {
+              "en": "The raw and curated tables have equal row counts. Which query change most directly enables Athena partition pruning on the curated table?",
+              "vi": "Bảng thô và bảng đã xử lý có cùng số dòng. Sửa truy vấn thế nào để Athena có thể bỏ qua phân vùng không liên quan?"
+            },
+            "options": [
+              {
+                "en": "Filter the partition column event_date for the requested date",
+                "vi": "Lọc cột phân vùng event_date theo ngày yêu cầu"
+              },
+              {
+                "en": "Add ORDER BY event_time",
+                "vi": "Thêm ORDER BY event_time"
+              },
+              {
+                "en": "Use SELECT * with LIMIT 100",
+                "vi": "Dùng SELECT * với LIMIT 100"
+              },
+              {
+                "en": "Increase result retention",
+                "vi": "Tăng thời gian lưu kết quả"
+              }
+            ],
+            "correct": 0,
+            "explanation": {
+              "en": "A predicate on the partition column lets Athena omit unrelated partitions. Sorting, limiting, or retaining results does not select those input partitions.",
+              "vi": "Điều kiện trên cột phân vùng giúp Athena bỏ qua các phân vùng khác. Sắp xếp, giới hạn hoặc lưu kết quả không chọn phân vùng đầu vào."
+            }
+          },
+          {
+            "id": "awsdea-scenario-compaction",
+            "question": {
+              "en": "A date-filtered Parquet query spends most of its time opening thousands of tiny objects in the selected partition. What should the team change first?",
+              "vi": "Truy vấn Parquet lọc theo ngày tốn phần lớn thời gian mở hàng nghìn đối tượng nhỏ trong phân vùng được chọn. Nên thay đổi gì trước?"
+            },
+            "options": [
+              {
+                "en": "Partition by event_id",
+                "vi": "Phân vùng theo event_id"
+              },
+              {
+                "en": "Switch back to uncompressed JSON",
+                "vi": "Chuyển về JSON không nén"
+              },
+              {
+                "en": "Add SELECT DISTINCT",
+                "vi": "Thêm SELECT DISTINCT"
+              },
+              {
+                "en": "Compact objects into fewer Parquet files within each date",
+                "vi": "Gộp đối tượng thành ít tệp Parquet hơn trong từng ngày"
+              }
+            ],
+            "correct": 3,
+            "explanation": {
+              "en": "Compaction reduces per-file overhead while retaining the date filter and column pruning. More granular partitioning would usually increase object counts for this workload.",
+              "vi": "Gộp tệp giảm chi phí mở từng đối tượng, vẫn giữ bộ lọc ngày và khả năng chỉ đọc cột cần. Chia phân vùng nhỏ hơn thường tăng số đối tượng với kiểu truy vấn này."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Operations and support",
+          "vi": "Vận hành và hỗ trợ"
+        },
+        "title": {
+          "en": "Data quality gates and repeatable backfills",
+          "vi": "Kiểm tra chất lượng và chạy bù có thể lặp lại"
+        },
+        "body": {
+          "en": "A successful ETL process can still publish incomplete data. Use a Glue Data Quality rule set to evaluate completeness, uniqueness, or domain constraints. Reconcile source, accepted, and quarantined rows. An orchestrator should only publish partitions after checks pass. Parameterize backfills by business date; replace an affected partition or merge by stable key instead of appending indiscriminately.",
+          "vi": "ETL chạy thành công vẫn có thể xuất dữ liệu thiếu. Dùng bộ quy tắc Glue Data Quality để kiểm tra độ đầy đủ, tính duy nhất hoặc miền giá trị. Đối soát số dòng nguồn, dòng hợp lệ và dòng cách ly. Chỉ công bố phân vùng sau khi kiểm tra đạt. Truyền ngày nghiệp vụ vào lần chạy bù; thay phân vùng bị ảnh hưởng hoặc merge theo khóa ổn định thay vì nối thêm vô điều kiện."
+        },
+        "task": {
+          "en": "A partition receives 10,000 input rows: 9,700 valid, 200 invalid and 100 duplicates. Publication requires at least 99% valid unique rows. Decide whether to publish and describe one safe backfill.",
+          "vi": "Một phân vùng nhận 10.000 dòng, gồm 9.700 dòng hợp lệ, 200 dòng lỗi và 100 dòng trùng. Điều kiện công bố là ít nhất 99% dòng hợp lệ và duy nhất. Quyết định có công bố hay không và mô tả một lần chạy bù an toàn."
+        },
+        "answer": {
+          "en": "Reconcile all 10,000 rows and block publication at a 97% acceptance rate. Keep the invalid and duplicate counts as evidence. After correcting the input, stage a targeted replay, verify counts and uniqueness, then publish the replacement partition.",
+          "vi": "Đối soát đủ 10.000 dòng và chặn công bố vì tỷ lệ đạt chỉ 97%. Giữ số lỗi và số trùng làm bằng chứng. Sau khi sửa đầu vào, chạy lại đúng phân vùng vào vùng tạm, kiểm tra số dòng và tính duy nhất rồi công bố bản thay thế."
+        },
+        "questions": [
+          {
+            "id": "awsdea-scenario-quality-gate",
+            "question": {
+              "en": "A Glue job writes a partition successfully, but quality checks show a 12% drop in unique orders; the release tolerance is 1%. What next?",
+              "vi": "Job Glue ghi phân vùng thành công nhưng kiểm tra phát hiện số đơn hàng duy nhất giảm 12%, vượt ngưỡng 1%. Làm gì tiếp theo?"
+            },
+            "options": [
+              {
+                "en": "Publish because the job exited successfully",
+                "vi": "Công bố vì job chạy thành công"
+              },
+              {
+                "en": "Hold the new partition and investigate source and quarantine counts",
+                "vi": "Giữ phân vùng mới và điều tra số dòng nguồn, dòng cách ly"
+              },
+              {
+                "en": "Raise the missing-order threshold to 15% after the run",
+                "vi": "Tăng ngưỡng thiếu đơn lên 15% sau khi chạy"
+              },
+              {
+                "en": "Copy yesterday's orders into today's partition",
+                "vi": "Chép đơn hôm qua sang phân vùng hôm nay"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "The job status establishes execution health. The quality gate protects consumers from publishing suspect data and preserves evidence for reconciliation.",
+              "vi": "Trạng thái job phản ánh việc thực thi. Cổng chất lượng ngăn công bố dữ liệu đáng ngờ và giữ bằng chứng để đối soát."
+            }
+          },
+          {
+            "id": "awsdea-scenario-backfill",
+            "question": {
+              "en": "Three hourly retries corrupted one historical date in a daily table. Which rerun approach corrects the date with the smallest blast radius?",
+              "vi": "Ba lần thử lại theo giờ làm sai một ngày trong bảng phân vùng theo ngày. Cách chạy lại nào sửa đúng ngày với phạm vi ảnh hưởng nhỏ nhất?"
+            },
+            "options": [
+              {
+                "en": "Append the source rows for the affected date",
+                "vi": "Nối thêm các dòng nguồn của ngày bị ảnh hưởng"
+              },
+              {
+                "en": "Delete all historical partitions",
+                "vi": "Xóa mọi phân vùng lịch sử"
+              },
+              {
+                "en": "Rebuild and validate that date, then replace its partition",
+                "vi": "Dựng lại và xác minh ngày đó, rồi thay phân vùng tương ứng"
+              },
+              {
+                "en": "Restart from the current day",
+                "vi": "Khởi động lại từ ngày hiện tại"
+              }
+            ],
+            "correct": 2,
+            "explanation": {
+              "en": "A validated partition replacement removes stale rows and avoids duplicates without changing unaffected dates. Staging provides a comparison point before publication.",
+              "vi": "Thay phân vùng sau kiểm tra loại dòng cũ và tránh trùng, đồng thời giữ nguyên ngày khác. Vùng tạm cho phép đối chiếu trước khi công bố."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Security and governance",
+          "vi": "Bảo mật và quản trị"
+        },
+        "title": {
+          "en": "Lake Formation boundaries and access tests",
+          "vi": "Phạm vi Lake Formation và kiểm tra quyền"
+        },
+        "body": {
+          "en": "Use Lake Formation permissions for governed Glue Data Catalog tables and columns. Design IAM and S3 policies so readers cannot bypass governance through direct bucket access. Separate ingestion roles from analyst roles; limit access to query results too. Verify permissions with each intended identity, including an explicit negative test for sensitive columns.",
+          "vi": "Dùng quyền Lake Formation trên bảng và cột do Glue Data Catalog quản lý. Thiết kế chính sách IAM và S3 để người đọc không thể đi vòng qua quản trị bằng quyền đọc bucket trực tiếp. Tách vai trò nạp dữ liệu khỏi vai trò phân tích và giới hạn cả quyền đọc kết quả truy vấn. Kiểm tra bằng đúng từng danh tính, gồm thử truy vấn cột nhạy cảm và xác nhận bị từ chối."
+        },
+        "task": {
+          "en": "A finance role needs amount and region. A compliance role additionally needs customer_email. Draft a three-row access matrix for both roles covering safe columns, email and raw S3 objects.",
+          "vi": "Vai trò tài chính cần amount và region. Vai trò tuân thủ cần thêm customer_email. Lập ma trận ba dòng cho hai vai trò gồm cột thông thường, email và đối tượng S3 thô."
+        },
+        "answer": {
+          "en": "Both roles can query amount and region; only compliance can query customer_email. Both are denied direct reads of raw objects. Verify each result under the corresponding role and ensure result buckets cannot expose another role's output.",
+          "vi": "Cả hai vai trò đọc được amount và region; chỉ tuân thủ đọc được customer_email. Cả hai bị từ chối đọc trực tiếp đối tượng thô. Kiểm tra bằng đúng vai trò và bảo đảm bucket kết quả không làm lộ đầu ra của vai trò khác."
+        },
+        "questions": [
+          {
+            "id": "awsdea-scenario-column-permission",
+            "question": {
+              "en": "Analysts must query a subset of columns in one governed table. Which change enforces that restriction at query time?",
+              "vi": "Nhà phân tích chỉ được truy vấn một nhóm cột trên bảng được quản trị. Thay đổi nào thực thi giới hạn khi truy vấn?"
+            },
+            "options": [
+              {
+                "en": "Grant S3 read to the entire bucket",
+                "vi": "Cấp quyền đọc toàn bộ bucket S3"
+              },
+              {
+                "en": "Hide the sensitive column in the UI",
+                "vi": "Ẩn cột nhạy cảm trên giao diện"
+              },
+              {
+                "en": "Set an S3 lifecycle policy on raw data",
+                "vi": "Đặt lifecycle S3 cho dữ liệu thô"
+              },
+              {
+                "en": "Grant Lake Formation SELECT on the permitted columns",
+                "vi": "Cấp SELECT qua Lake Formation cho các cột cho phép"
+              }
+            ],
+            "correct": 3,
+            "explanation": {
+              "en": "Lake Formation supports column-scoped grants in integrated query engines. Remove broader effective grants and prevent direct object access from undermining the policy.",
+              "vi": "Lake Formation hỗ trợ cấp quyền theo cột cho dịch vụ truy vấn tích hợp. Gỡ các quyền rộng hơn và chặn đọc đối tượng trực tiếp để chính sách có hiệu lực."
+            }
+          },
+          {
+            "id": "awsdea-scenario-negative-test",
+            "question": {
+              "en": "The analyst's Athena query for customer_email fails as expected. Which additional check best verifies the data is still protected?",
+              "vi": "Athena từ chối truy vấn customer_email của nhà phân tích như dự kiến. Nên kiểm tra thêm cách nào để xác minh dữ liệu vẫn được bảo vệ?"
+            },
+            "options": [
+              {
+                "en": "Assume the analyst role and try reading the raw object directly",
+                "vi": "Dùng vai trò nhà phân tích và thử đọc trực tiếp đối tượng thô"
+              },
+              {
+                "en": "Run the query as a Lake Formation administrator",
+                "vi": "Chạy truy vấn bằng quản trị viên Lake Formation"
+              },
+              {
+                "en": "Count tables visible to compliance",
+                "vi": "Đếm bảng vai trò tuân thủ nhìn thấy"
+              },
+              {
+                "en": "Confirm that bucket encryption is enabled",
+                "vi": "Xác nhận bucket bật mã hóa"
+              }
+            ],
+            "correct": 0,
+            "explanation": {
+              "en": "Direct S3 permissions form a separate access path. A negative test as the analyst verifies that the raw object cannot disclose the protected field.",
+              "vi": "Quyền đọc trực tiếp S3 là đường truy cập riêng. Kiểm tra bằng vai trò phân tích để xác minh đối tượng thô không làm lộ trường được bảo vệ."
+            }
+          }
+        ]
+      }
+    ]
+  },
   "awssaa": {
+    "exam": {
+      "code": "SAA-C03",
+      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    },
     "units": [
       {
         "title": {
@@ -213,10 +579,266 @@
           "en": "A larger producer instance",
           "vi": "Instance producer lớn hơn"
         }
+      },
+      {
+        "chapter": {
+          "en": "Resilient architectures",
+          "vi": "Kiến trúc có khả năng phục hồi"
+        },
+        "title": {
+          "en": "Recovery strategy from RPO and RTO",
+          "vi": "Chọn chiến lược khôi phục theo RPO và RTO"
+        },
+        "body": {
+          "en": "RPO limits acceptable data loss, while RTO limits the time to restore service. A Regional disaster recovery plan must include data, compute, dependencies, and traffic routing. Backup and restore is cheaper to run but can be slow. A warm standby keeps a scaled-down functional stack ready. Measure both objectives during failover drills and account for replication lag.",
+          "vi": "RPO giới hạn lượng dữ liệu chấp nhận mất; RTO giới hạn thời gian khôi phục dịch vụ. Kế hoạch khôi phục sự cố cấp Region phải tính cả dữ liệu, compute, phụ thuộc và định tuyến. Sao lưu rồi khôi phục thường rẻ hơn nhưng có thể chậm. Warm standby duy trì một stack hoạt động ở quy mô nhỏ. Đo cả hai mục tiêu khi diễn tập và tính độ trễ sao chép."
+        },
+        "task": {
+          "en": "Checkout has RPO 5 minutes and RTO 20 minutes for a Region outage. A restore drill took 54 minutes; replica lag averaged 30 seconds but peaked at 7 minutes. Identify unmet targets and propose evidence for the next drill.",
+          "vi": "Dịch vụ thanh toán đặt RPO 5 phút và RTO 20 phút khi mất Region. Diễn tập phục hồi mất 54 phút; lag bản sao trung bình 30 giây nhưng đỉnh là 7 phút. Xác định mục tiêu chưa đạt và bằng chứng cần thu lần sau."
+        },
+        "answer": {
+          "en": "Both targets were missed under the measured conditions. Measure the age of the last durable transaction at failover and time until healthy checkout traffic returns. Rehearse a smaller ready-to-scale stack and resolve lag spikes before accepting the design.",
+          "vi": "Cả hai mục tiêu đều trượt trong điều kiện đã đo. Đo tuổi giao dịch bền vững cuối cùng lúc failover và thời gian đến khi checkout phục vụ bình thường. Diễn tập với stack nhỏ có thể mở rộng và xử lý lag đỉnh trước khi chấp nhận thiết kế."
+        },
+        "questions": [
+          {
+            "id": "awssaa-scenario-warm-standby",
+            "question": {
+              "en": "Cross-Region data replication meets RPO. Building the recovery stack takes 45 minutes; RTO is 15 minutes. The secondary environment needs to serve limited traffic before scaling. Which strategy fits?",
+              "vi": "Sao chép liên Region đạt RPO. Dựng stack khôi phục mất 45 phút, RTO là 15 phút. Môi trường phụ cần phục vụ lượng truy cập nhỏ trước khi mở rộng. Chiến lược nào phù hợp?"
+            },
+            "options": [
+              {
+                "en": "Backup and restore only",
+                "vi": "Chỉ sao lưu và phục hồi"
+              },
+              {
+                "en": "Warm standby in the recovery Region",
+                "vi": "Warm standby ở Region khôi phục"
+              },
+              {
+                "en": "Add another backup in the primary Region",
+                "vi": "Thêm bản sao lưu trong Region chính"
+              },
+              {
+                "en": "Scale up the primary database",
+                "vi": "Tăng cấu hình cơ sở dữ liệu chính"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "A functional standby removes provisioning from the critical path and can start serving before it scales. Verify the scaling and routing timelines in a drill.",
+              "vi": "Stack dự phòng đang hoạt động giúp bỏ bước dựng mới khỏi luồng khẩn cấp và có thể nhận tải trước khi mở rộng. Cần đo thời gian mở rộng và chuyển tuyến."
+            }
+          },
+          {
+            "id": "awssaa-scenario-measure-rpo",
+            "question": {
+              "en": "The recovery endpoint was healthy after 11 minutes. The last recovered order was committed 6 minutes before the outage. With RTO 15 minutes and RPO 5 minutes, what was the result?",
+              "vi": "Endpoint khôi phục hoạt động sau 11 phút. Đơn cuối cùng phục hồi được ghi nhận 6 phút trước sự cố. Với RTO 15 phút, RPO 5 phút, kết quả thế nào?"
+            },
+            "options": [
+              {
+                "en": "Both targets met",
+                "vi": "Đạt cả hai"
+              },
+              {
+                "en": "Both targets missed",
+                "vi": "Trượt cả hai"
+              },
+              {
+                "en": "RPO met, RTO missed",
+                "vi": "Đạt RPO, trượt RTO"
+              },
+              {
+                "en": "RTO met, RPO missed",
+                "vi": "Đạt RTO, trượt RPO"
+              }
+            ],
+            "correct": 3,
+            "explanation": {
+              "en": "The 11-minute restoration is within RTO. The 6-minute data gap exceeds RPO by one minute.",
+              "vi": "Thời gian khôi phục 11 phút nằm trong RTO; khoảng mất dữ liệu 6 phút vượt RPO một phút."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Secure architectures",
+          "vi": "Kiến trúc an toàn"
+        },
+        "title": {
+          "en": "Private S3 access and endpoint boundaries",
+          "vi": "Truy cập S3 riêng và giới hạn VPC endpoint"
+        },
+        "body": {
+          "en": "An S3 gateway endpoint adds a route for the service prefix list to selected subnet route tables. Use it for private same-Region access from a VPC. Endpoint policies limit what can traverse the endpoint, while IAM and bucket policies determine effective authorization. Check ALB, application and administrative access separately when applying source restrictions.",
+          "vi": "S3 gateway endpoint thêm tuyến đến prefix list của dịch vụ trong các bảng định tuyến được chọn. Dùng endpoint để truy cập riêng trong cùng Region từ VPC. Endpoint policy giới hạn lưu lượng qua endpoint; IAM và bucket policy quyết định quyền hiệu lực. Khi áp điều kiện nguồn, kiểm tra riêng đường truy cập qua ứng dụng và đường quản trị."
+        },
+        "task": {
+          "en": "Two private subnets use separate route tables. Only one reaches an S3 bucket after removing NAT. List network and authorization checks in order and give one negative access test.",
+          "vi": "Hai subnet riêng dùng hai bảng định tuyến. Sau khi bỏ NAT, chỉ một subnet đọc được bucket S3. Liệt kê thứ tự kiểm tra mạng, kiểm tra quyền và một bài thử truy cập bị từ chối."
+        },
+        "answer": {
+          "en": "Associate both route tables with the gateway endpoint and verify the S3 prefix list route. Check endpoint policy, role and bucket policy for the intended object. Confirm a permitted prefix succeeds from both subnets, then verify access to an unrelated prefix is denied.",
+          "vi": "Gắn cả hai bảng định tuyến với gateway endpoint và xác minh tuyến prefix list S3. Kiểm tra endpoint policy, quyền vai trò và bucket policy cho đối tượng cần đọc. Xác nhận prefix được phép đọc từ cả hai subnet, sau đó kiểm tra prefix khác bị từ chối."
+        },
+        "questions": [
+          {
+            "id": "awssaa-scenario-private-routing",
+            "question": {
+              "en": "Instances in private subnets need same-Region S3 without internet access or NAT data processing charges. Which design fits?",
+              "vi": "Instance trong subnet riêng cần truy cập S3 cùng Region, không cần Internet và tránh phí xử lý dữ liệu NAT. Thiết kế nào phù hợp?"
+            },
+            "options": [
+              {
+                "en": "Add an internet gateway route",
+                "vi": "Thêm tuyến qua internet gateway"
+              },
+              {
+                "en": "Assign public IPs to the instances",
+                "vi": "Cấp IP công cộng cho instance"
+              },
+              {
+                "en": "Associate an S3 gateway endpoint with the private route tables",
+                "vi": "Gắn S3 gateway endpoint với các bảng định tuyến subnet riêng"
+              },
+              {
+                "en": "Add an inbound security group rule from S3",
+                "vi": "Thêm inbound rule từ S3"
+              }
+            ],
+            "correct": 2,
+            "explanation": {
+              "en": "A gateway endpoint adds a private path from those route tables to S3 without a NAT gateway. It does not replace IAM permissions.",
+              "vi": "Gateway endpoint tạo đường riêng từ các bảng định tuyến đó đến S3 mà không cần NAT gateway. Quyền IAM vẫn cần thiết."
+            }
+          },
+          {
+            "id": "awssaa-scenario-endpoint-policy",
+            "question": {
+              "en": "An S3 endpoint policy allows access to a specific object. The bucket policy explicitly denies the request from the caller. What happens?",
+              "vi": "Endpoint policy S3 cho phép truy cập một đối tượng. Bucket policy có điều khoản từ chối rõ ràng yêu cầu từ bên gọi. Điều gì xảy ra?"
+            },
+            "options": [
+              {
+                "en": "S3 denies the request",
+                "vi": "S3 từ chối yêu cầu"
+              },
+              {
+                "en": "S3 allows the request because endpoint policies take precedence",
+                "vi": "S3 cho phép vì endpoint policy ưu tiên"
+              },
+              {
+                "en": "The request silently falls back to NAT",
+                "vi": "Yêu cầu tự chuyển sang NAT"
+              },
+              {
+                "en": "The gateway endpoint automatically edits the bucket policy",
+                "vi": "Gateway endpoint tự sửa bucket policy"
+              }
+            ],
+            "correct": 0,
+            "explanation": {
+              "en": "Explicit deny wins in effective AWS authorization. An endpoint policy can restrict the path but cannot override a bucket policy's deny.",
+              "vi": "Điều khoản từ chối rõ ràng thắng khi tính quyền hiệu lực. Endpoint policy có thể giới hạn đường truy cập nhưng không ghi đè điều khoản từ chối của bucket."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Performance and cost",
+          "vi": "Hiệu năng và chi phí"
+        },
+        "title": {
+          "en": "Queue-driven scaling by backlog and latency",
+          "vi": "Co giãn theo tồn đọng và độ trễ hàng đợi"
+        },
+        "body": {
+          "en": "For SQS workers, queue depth alone ignores fleet size and service time. A backlog-per-worker target can be estimated as acceptable queue wait divided by average processing time. Monitor age of the oldest message as an outcome. Confirm the downstream system can handle extra concurrency and isolate repeated failures through a dead-letter queue.",
+          "vi": "Với worker SQS, chỉ số lượng tin nhắn không phản ánh số worker và thời gian xử lý. Mục tiêu backlog trên mỗi worker có thể ước tính bằng thời gian chờ chấp nhận được chia cho thời gian xử lý trung bình. Theo dõi tuổi tin nhắn cũ nhất để kiểm tra kết quả. Xác nhận hệ thống downstream chịu được mức đồng thời tăng lên và tách lỗi lặp lại qua dead-letter queue."
+        },
+        "task": {
+          "en": "A worker averages 4 seconds per message; the acceptable queue wait is 80 seconds. There are 300 messages and 10 workers. Calculate the target and estimated worker count, then name a downstream constraint to check.",
+          "vi": "Một worker xử lý trung bình 4 giây mỗi tin; thời gian chờ cho phép là 80 giây. Hiện có 300 tin và 10 worker. Tính mục tiêu backlog và số worker ước tính, rồi nêu một giới hạn downstream cần kiểm tra."
+        },
+        "answer": {
+          "en": "The target is 20 messages per worker. The current backlog is 30 per worker, and 15 workers would bring it to 20 for that snapshot. Verify database connection limits and watch message age after scaling.",
+          "vi": "Mục tiêu là 20 tin trên mỗi worker. Hiện có 30 tin mỗi worker; 15 worker sẽ đưa tỷ lệ về 20 tại thời điểm đo. Xác minh giới hạn kết nối cơ sở dữ liệu và theo dõi tuổi tin sau khi mở rộng."
+        },
+        "questions": [
+          {
+            "id": "awssaa-scenario-backlog-target",
+            "question": {
+              "en": "The queue wait budget is 60 seconds and a worker handles one message in 3 seconds on average. Which backlog-per-worker target is a reasonable starting point?",
+              "vi": "Thời gian chờ hàng đợi cho phép là 60 giây; một worker xử lý trung bình 3 giây mỗi tin. Backlog mục tiêu ban đầu là bao nhiêu?"
+            },
+            "options": [
+              {
+                "en": "3",
+                "vi": "3"
+              },
+              {
+                "en": "20",
+                "vi": "20"
+              },
+              {
+                "en": "60",
+                "vi": "60"
+              },
+              {
+                "en": "180",
+                "vi": "180"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "The first estimate is 60 divided by 3, or 20. Tune it using observed queue age and variation in service times.",
+              "vi": "Ước tính ban đầu là 60 chia 3, tức 20. Tinh chỉnh bằng tuổi tin thực tế và độ biến động thời gian xử lý."
+            }
+          },
+          {
+            "id": "awssaa-scenario-queue-age",
+            "question": {
+              "en": "Worker CPU is steady, but the age of the oldest message keeps rising during a sale. Which metric most directly tracks the queue wait objective?",
+              "vi": "CPU worker ổn định nhưng tuổi tin nhắn cũ nhất tiếp tục tăng trong đợt khuyến mãi. Chỉ số nào theo sát mục tiêu thời gian chờ nhất?"
+            },
+            "options": [
+              {
+                "en": "NumberOfMessagesDeleted",
+                "vi": "NumberOfMessagesDeleted"
+              },
+              {
+                "en": "EC2 CPUUtilization",
+                "vi": "EC2 CPUUtilization"
+              },
+              {
+                "en": "NumberOfEmptyReceives",
+                "vi": "NumberOfEmptyReceives"
+              },
+              {
+                "en": "ApproximateAgeOfOldestMessage",
+                "vi": "ApproximateAgeOfOldestMessage"
+              }
+            ],
+            "correct": 3,
+            "explanation": {
+              "en": "Oldest message age is the closest of these signals to waiting time. CPU and throughput are useful diagnostic signals but do not measure it directly.",
+              "vi": "Tuổi tin nhắn cũ nhất gần nhất với thời gian chờ. CPU và thông lượng hỗ trợ chẩn đoán nhưng không đo khoảng chờ trực tiếp."
+            }
+          }
+        ]
       }
     ]
   },
   "awsdva": {
+    "exam": {
+      "code": "DVA-C03",
+      "source": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/"
+    },
     "units": [
       {
         "title": {
@@ -244,6 +866,258 @@
           "en": "Increase the candidate traffic to 100%",
           "vi": "Tăng traffic bản mới lên 100%"
         }
+      },
+      {
+        "chapter": {
+          "en": "Event-driven development",
+          "vi": "Phát triển hướng sự kiện"
+        },
+        "title": {
+          "en": "Partial SQS retries and idempotent handlers",
+          "vi": "Thử lại từng mục SQS và handler idempotent"
+        },
+        "body": {
+          "en": "Lambda can receive a batch of SQS records. Enable ReportBatchItemFailures and return the message IDs that failed so successful records do not have to be retried with the batch. Delivery can still repeat, so protect business side effects with stable event identifiers. Use a dead-letter queue to inspect records that exceed the receive limit.",
+          "vi": "Lambda có thể nhận một lô bản ghi SQS. Bật ReportBatchItemFailures và trả ID tin lỗi để những tin đã xử lý không phải thử lại cùng lô. SQS vẫn có thể giao lặp, nên dùng mã sự kiện ổn định để bảo vệ tác vụ nghiệp vụ. Dùng dead-letter queue để xem bản ghi vượt giới hạn số lần nhận."
+        },
+        "task": {
+          "en": "A standard SQS batch contains A, B, and C. A and C complete, B fails validation, and A is later redelivered. Write the failure response and describe how the retry affects business writes.",
+          "vi": "Lô SQS Standard gồm A, B và C. A và C xử lý xong, B lỗi kiểm tra, rồi A được giao lại. Viết phản hồi lỗi và mô tả tác động của lần thử lại lên dữ liệu nghiệp vụ."
+        },
+        "answer": {
+          "en": "Return {\"batchItemFailures\":[{\"itemIdentifier\":\"B\"}]}. The mapping retries B under the redrive policy. A's stable event ID must prevent a second committed business write. Inspect B in the DLQ if its receive limit is exceeded.",
+          "vi": "Trả {\"batchItemFailures\":[{\"itemIdentifier\":\"B\"}]}. Event source mapping cho B thử lại theo redrive policy. Mã sự kiện ổn định của A phải chặn ghi nghiệp vụ lần hai. Xem B trong DLQ nếu vượt giới hạn lần nhận."
+        },
+        "questions": [
+          {
+            "id": "awsdva-scenario-partial-response",
+            "question": {
+              "en": "A handler processes 9 messages and catches an error on the tenth. Which configuration and response retries the failed record without acknowledging it as successful?",
+              "vi": "Handler xử lý thành công 9 tin và bắt được lỗi ở tin thứ 10. Cấu hình và phản hồi nào cho tin lỗi thử lại mà không xác nhận nó thành công?"
+            },
+            "options": [
+              {
+                "en": "Return HTTP 500 inside a successful invocation",
+                "vi": "Trả HTTP 500 bên trong lần gọi thành công"
+              },
+              {
+                "en": "Increase batch size to 100 and return no result",
+                "vi": "Tăng lô lên 100 và không trả kết quả"
+              },
+              {
+                "en": "Enable ReportBatchItemFailures and return the failed message ID",
+                "vi": "Bật ReportBatchItemFailures và trả ID tin lỗi"
+              },
+              {
+                "en": "Use a new random ID for the failed message",
+                "vi": "Tạo ID ngẫu nhiên mới cho tin lỗi"
+              }
+            ],
+            "correct": 2,
+            "explanation": {
+              "en": "With partial batch reporting enabled, the event source mapping uses batchItemFailures to retry the listed records. Returning a generic response does not report the failed record.",
+              "vi": "Khi bật báo lỗi từng phần, event source mapping dựa vào batchItemFailures để thử lại tin được liệt kê. Phản hồi chung không chỉ ra tin nào lỗi."
+            }
+          },
+          {
+            "id": "awsdva-scenario-idempotency",
+            "question": {
+              "en": "Two deliveries for the same order race to insert the initial DynamoDB order row. Which write ensures only the first succeeds?",
+              "vi": "Hai lần giao cùng sự kiện đơn hàng cạnh tranh ghi dòng đầu tiên vào DynamoDB. Cách ghi nào chỉ cho lần đầu thành công?"
+            },
+            "options": [
+              {
+                "en": "Use PutItem with attribute_not_exists on the primary key",
+                "vi": "Dùng PutItem với attribute_not_exists trên khóa chính"
+              },
+              {
+                "en": "Run an eventually consistent GetItem, then an unconditional write",
+                "vi": "Dùng GetItem nhất quán cuối cùng rồi ghi vô điều kiện"
+              },
+              {
+                "en": "Use a different key per invocation",
+                "vi": "Dùng khóa riêng cho mỗi lần gọi"
+              },
+              {
+                "en": "Increase provisioned write capacity",
+                "vi": "Tăng dung lượng ghi provisioned"
+              }
+            ],
+            "correct": 0,
+            "explanation": {
+              "en": "A conditional write makes the existence check and insert atomic for that key. A separate read and write leaves a race between deliveries.",
+              "vi": "Ghi có điều kiện thực hiện kiểm tra tồn tại và ghi nguyên tử cho khóa đó. Đọc rồi ghi riêng rẽ vẫn có thể xung đột."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Testing and deployment",
+          "vi": "Kiểm thử và triển khai"
+        },
+        "title": {
+          "en": "Canary alarms and safe rollback conditions",
+          "vi": "Cảnh báo canary và điều kiện rollback an toàn"
+        },
+        "body": {
+          "en": "Use a versioned Lambda alias so a deployment can send a small percentage of traffic to the candidate. Set CloudWatch alarms on the candidate's impact, such as errors or latency, and connect them to the deployment rollback policy. Check data compatibility separately: redirecting traffic cannot undo a schema or data change.",
+          "vi": "Dùng Lambda alias theo phiên bản để chuyển một phần nhỏ traffic sang bản ứng viên. Đặt cảnh báo CloudWatch cho lỗi hoặc độ trễ của bản ứng viên và nối với chính sách rollback triển khai. Kiểm tra tương thích dữ liệu riêng vì chuyển tuyến không hoàn tác thay đổi schema hoặc dữ liệu."
+        },
+        "task": {
+          "en": "During a 10% canary, the candidate reports 14 errors over 200 invocations; stable reports 18 over 1,800. Candidate rollback threshold is 3%. Calculate the rates and specify the rollback plus a database compatibility check.",
+          "vi": "Khi canary nhận 10% tải, bản mới có 14 lỗi trên 200 lượt gọi; bản ổn định có 18 lỗi trên 1.800 lượt. Ngưỡng rollback bản mới là 3%. Tính hai tỷ lệ, nêu cách rollback và một kiểm tra tương thích cơ sở dữ liệu."
+        },
+        "answer": {
+          "en": "The candidate error rate is 7%; stable is 1%. Halt the rollout and send the alias back to stable. Verify the stable version can still read any records written by the candidate and confirm errors return to baseline.",
+          "vi": "Tỷ lệ lỗi bản ứng viên là 7%, bản ổn định là 1%. Dừng triển khai và đưa alias về bản ổn định. Xác minh bản ổn định vẫn đọc được bản ghi do ứng viên ghi và tỷ lệ lỗi trở về mức chuẩn."
+        },
+        "questions": [
+          {
+            "id": "awsdva-scenario-canary-signal",
+            "question": {
+              "en": "A 5% Lambda canary has a 10% error rate, but the aggregate alias error rate stays below the alarm. Which signal better protects the deployment?",
+              "vi": "Canary Lambda nhận 5% tải có tỷ lệ lỗi 10%, nhưng tỷ lệ lỗi tổng của alias vẫn dưới ngưỡng. Tín hiệu nào bảo vệ triển khai tốt hơn?"
+            },
+            "options": [
+              {
+                "en": "Count of active aliases",
+                "vi": "Số alias đang hoạt động"
+              },
+              {
+                "en": "Total invokes across all environments",
+                "vi": "Tổng lượt gọi mọi môi trường"
+              },
+              {
+                "en": "Monthly function cost",
+                "vi": "Chi phí hàm hàng tháng"
+              },
+              {
+                "en": "Candidate error rate with an appropriate traffic threshold",
+                "vi": "Tỷ lệ lỗi của bản ứng viên với ngưỡng lưu lượng phù hợp"
+              }
+            ],
+            "correct": 3,
+            "explanation": {
+              "en": "The stable version can dilute the candidate signal. A version-specific rate with enough requests helps detect regressions without treating one low-volume error as conclusive.",
+              "vi": "Bản ổn định có thể làm loãng tín hiệu lỗi. Tỷ lệ theo phiên bản với đủ lượt gọi giúp phát hiện hồi quy và tránh kết luận từ một lỗi lẻ."
+            }
+          },
+          {
+            "id": "awsdva-scenario-contract",
+            "question": {
+              "en": "The new function writes a field the old function cannot parse. How should a team prepare before using automated rollback?",
+              "vi": "Hàm mới ghi một trường mà hàm cũ không đọc được. Cần chuẩn bị gì trước khi bật rollback tự động?"
+            },
+            "options": [
+              {
+                "en": "Increase the canary allocation",
+                "vi": "Tăng tỷ trọng canary"
+              },
+              {
+                "en": "Verify a backward-compatible data contract before shifting traffic",
+                "vi": "Xác minh hợp đồng dữ liệu tương thích ngược trước khi chuyển tải"
+              },
+              {
+                "en": "Disable the candidate's alarms",
+                "vi": "Tắt cảnh báo của bản ứng viên"
+              },
+              {
+                "en": "Lower the Lambda function timeout",
+                "vi": "Giảm timeout hàm Lambda"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "An alias rollback moves traffic only. Compatibility tests should prove that the stable version can handle persisted data from the candidate.",
+              "vi": "Rollback alias chỉ chuyển traffic. Kiểm thử tương thích phải chứng minh bản ổn định xử lý được dữ liệu ứng viên đã ghi."
+            }
+          }
+        ]
+      },
+      {
+        "chapter": {
+          "en": "Secure development",
+          "vi": "Phát triển an toàn"
+        },
+        "title": {
+          "en": "Privacy and regression tests for AI-assisted changes",
+          "vi": "Riêng tư và kiểm thử hồi quy với thay đổi có AI hỗ trợ"
+        },
+        "body": {
+          "en": "Treat suggestions and generated tests as code requiring human review. Give the assistant synthesized samples and the data contract, withhold customer identifiers and secrets, and run tests in an isolated environment. Add regression tests for malformed, missing, and boundary values. Check logs and errors for accidentally exposed request fields.",
+          "vi": "Xem đề xuất và test sinh tự động là mã cần người rà soát. Cung cấp dữ liệu giả lập và hợp đồng dữ liệu, giữ lại định danh khách hàng cùng bí mật, và chạy test trong môi trường cô lập. Thêm test cho dữ liệu sai định dạng, thiếu trường và giá trị biên. Kiểm tra log và lỗi để phát hiện trường yêu cầu bị lộ."
+        },
+        "task": {
+          "en": "A generated change validates a payment amount. The API accepts integer cents from 1 to 100,000. Build a minimal test matrix and state what can safely appear in logs when validation fails.",
+          "vi": "Một thay đổi do AI gợi ý xác thực số tiền thanh toán. API nhận số nguyên theo cent từ 1 đến 100.000. Lập ma trận kiểm thử tối thiểu và nêu dữ liệu có thể ghi log khi xác thực thất bại."
+        },
+        "answer": {
+          "en": "Accept 1 and 100,000. Reject 0, 100,001, a string, a fractional amount and a missing value. Log an error type and request correlation ID while redacting payment payloads and customer data.",
+          "vi": "Chấp nhận 1 và 100.000. Từ chối 0, 100.001, chuỗi, số thập phân và giá trị thiếu. Ghi loại lỗi và mã tương quan yêu cầu, đồng thời che payload thanh toán và dữ liệu khách hàng."
+        },
+        "questions": [
+          {
+            "id": "awsdva-scenario-test-fixture",
+            "question": {
+              "en": "A production payload triggered a parser regression and contains account identifiers. What input should be given to an AI coding assistant to reproduce the case?",
+              "vi": "Một payload production gây lỗi hồi quy parser và chứa định danh tài khoản. Nên cung cấp dữ liệu gì cho trợ lý lập trình AI để tái hiện ca lỗi?"
+            },
+            "options": [
+              {
+                "en": "The full production request plus its authentication header",
+                "vi": "Toàn bộ yêu cầu production cùng header xác thực"
+              },
+              {
+                "en": "A synthetic fixture with equivalent structure and triggering values",
+                "vi": "Fixture giả lập có cấu trúc tương đương và giá trị gây lỗi"
+              },
+              {
+                "en": "An unfiltered log export from the affected day",
+                "vi": "Bản xuất log chưa lọc của ngày xảy ra lỗi"
+              },
+              {
+                "en": "Production database credentials for read-only access",
+                "vi": "Thông tin xác thực chỉ đọc của cơ sở dữ liệu production"
+              }
+            ],
+            "correct": 1,
+            "explanation": {
+              "en": "A synthetic fixture preserves the behavior needed for testing while keeping customer data and credentials out of the workflow.",
+              "vi": "Fixture giả lập giữ đặc điểm cần để kiểm thử, đồng thời tách dữ liệu khách hàng và thông tin xác thực khỏi quy trình."
+            }
+          },
+          {
+            "id": "awsdva-scenario-boundary-review",
+            "question": {
+              "en": "An AI-generated test only checks amount=500. The valid range is 1 to 100,000 integer cents. Which test set best catches off-by-one errors in both directions?",
+              "vi": "Test do AI tạo chỉ kiểm tra amount=500. Miền hợp lệ là số nguyên từ 1 đến 100.000 cent. Bộ test nào dễ phát hiện sai lệch một đơn vị ở cả hai biên?"
+            },
+            "options": [
+              {
+                "en": "400, 500, 600",
+                "vi": "400, 500, 600"
+              },
+              {
+                "en": "1, 1, 1",
+                "vi": "1, 1, 1"
+              },
+              {
+                "en": "0, 1, 100,000, 100,001",
+                "vi": "0, 1, 100.000, 100.001"
+              },
+              {
+                "en": "100,001, 200,000",
+                "vi": "100.001, 200.000"
+              }
+            ],
+            "correct": 2,
+            "explanation": {
+              "en": "This tests each valid endpoint and the nearest invalid value outside it. It catches inclusive and exclusive comparison mistakes at both boundaries.",
+              "vi": "Bộ này kiểm tra từng đầu mút hợp lệ và giá trị không hợp lệ gần nhất. Nó phát hiện lỗi dùng phép so sánh bao gồm hoặc loại trừ tại cả hai biên."
+            }
+          }
+        ]
       }
     ]
   },
