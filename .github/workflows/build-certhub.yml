@@ -1,0 +1,104 @@
+name: Build CertHub production
+on:
+  push:
+    branches: ['build/certhub-a58ccb8']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: certhub
+          POSTGRES_PASSWORD: certhub_local_dev
+          POSTGRES_DB: certhub
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U certhub -d certhub"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a58ccb8c3598ce88781fac257ec660d7c4e1b657'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        id: install
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Build production app
+        id: production
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+      - name: Package production app and question data
+        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
+        run: |
+          git archive --format=tar --output="$RUNNER_TEMP/certhub-production.tar" HEAD
+          tar --append --file="$RUNNER_TEMP/certhub-production.tar" --exclude=web/.next/cache web/.next
+          gzip -c "$RUNNER_TEMP/certhub-production.tar" > certhub-production-a58ccb8.tgz
+      - name: Verify packaged AWS scenarios against PostgreSQL
+        id: smoke
+        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
+        run: |
+          mkdir "$RUNNER_TEMP/certhub-smoke"
+          tar -xzf certhub-production-a58ccb8.tgz -C "$RUNNER_TEMP/certhub-smoke"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/certhub-smoke/node_modules"
+          cd "$RUNNER_TEMP/certhub-smoke"
+          cp .env.example .env
+          npm start > "$RUNNER_TEMP/certhub-smoke.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/certhub-smoke.log"' EXIT
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {setTimeout as wait} from 'node:timers/promises';
+          const origin='http://127.0.0.1:3000';
+          let healthy=false;
+          for(let i=0;i<45;i++){
+            healthy=await fetch(origin+'/api/health').then(async r=>r.ok&&(await r.json()).database==='postgresql').catch(()=>false);
+            if(healthy)break;
+            await wait(1000);
+          }
+          assert.ok(healthy,'Production API must connect to PostgreSQL');
+          assert.equal((await fetch(origin)).status,200);
+          const registration=await fetch(origin+'/api/register',{
+            method:'POST',headers:{'content-type':'application/json',origin},
+            body:JSON.stringify({email:'smoke@example.test',name:'CI smoke',password:'TestPassword42!'})
+          });
+          assert.equal(registration.status,201);
+          const cookie=registration.headers.get('set-cookie').split(';')[0];
+          const catalog=await fetch(origin+'/api/bootstrap',{headers:{cookie}}).then(r=>r.json());
+          assert.equal(catalog.certifications.length,30);
+          for(const [id,n] of [['awsdea',8],['awssaa',6],['awsdva',6]]) {
+            const cert=catalog.certifications.find(c=>c.id===id);
+            assert.equal(cert.questions.filter(q=>q.id.startsWith(id+'-scenario-')).length,n);
+          }
+          for(const [cert,expected] of [['awsdea',8]]){
+            const res=await fetch(origin+'/api/questions?cert='+cert+'&size=100',{headers:{cookie}});
+            assert.equal(res.status,200);
+            const bank=await res.json();
+            assert.equal(bank.total,expected);
+            assert.equal(bank.items.length,expected);
+            assert.ok(bank.items.every(q=>q.cert===cert&&q.options[q.correct]?.en&&q.options[q.correct]?.vi));
+            console.log(cert+' '+bank.total+' questions');
+          }
+          NODE
+      - name: Upload verified production app
+        if: ${{ !cancelled() && steps.smoke.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: certhub-production-a58ccb8
+          path: certhub-production-a58ccb8.tgz
+          if-no-files-found: error
+          retention-days: 14
