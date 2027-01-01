@@ -30,11 +30,14 @@ export async function initialize(db){
    const base = seed.find(c => c.id === id);
    if (entry.exam) await tx.query("UPDATE certifications SET json=json || $2::jsonb WHERE id=$1 AND NOT (json @> $2::jsonb)", [id, JSON.stringify(entry.exam)]);
    if (entry.cert) await tx.query("INSERT INTO certifications VALUES($1,$2,$3) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE certifications.json IS DISTINCT FROM EXCLUDED.json", [id, entry.cert.order - 2, JSON.stringify(entry.cert.meta)]);
-   for (const [index, {key, alternative, ...lesson}] of entry.units.entries()) {
+   let sort = base?.questions.length ?? 0;
+   for (const [index, {key, alternative, questions, ...lesson}] of entry.units.entries()) {
     const topic = (base?.lessons.length || 0) + index;
     await tx.query("INSERT INTO lessons VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE lessons.json IS DISTINCT FROM EXCLUDED.json", [id+"-"+topic, id, topic, JSON.stringify(lesson)]);
-    const question = {id:key, cert:id, topic, question:lesson.task, options:[lesson.answer, alternative], correct:0, explanation:lesson.body};
-    await tx.query("INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE questions.json IS DISTINCT FROM EXCLUDED.json", [key, id, topic, (base?.questions.length || 0) + index, JSON.stringify(question)]);
+    for (const question of questions ?? [{id:key, question:lesson.task, options:[lesson.answer, alternative], correct:0, explanation:lesson.body}]) {
+     const stored = {...question, cert:id, topic};
+     await tx.query("INSERT INTO questions VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET json=EXCLUDED.json WHERE questions.json IS DISTINCT FROM EXCLUDED.json", [question.id, id, topic, sort++, JSON.stringify(stored)]);
+    }
    }
   }
   // Keep seed updates and admin imports serialized without replacing their question IDs.
